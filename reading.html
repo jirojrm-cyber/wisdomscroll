@@ -81,6 +81,7 @@ main { position: relative; flex: 1; min-height: 0; }
   isolation: isolate;
 }
 .card::before, .card::after { content: ""; position: absolute; z-index: -1; pointer-events: none; }
+.card::before { inset:0; background:linear-gradient(180deg,rgba(7,13,23,.56),rgba(7,13,23,.82)),url("./assets/photo-reading.webp") center/cover no-repeat; opacity:.34; }
 /* a thin gold arc, placed differently per variant */
 .card::after {
   width: 130vmin; height: 130vmin; max-width: 760px; max-height: 760px;

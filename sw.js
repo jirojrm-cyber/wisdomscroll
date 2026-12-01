@@ -1,9 +1,12 @@
 /* WisdomScroll app shell: cache every module separately for offline navigation. */
-const SHELL = "wisdomscroll-shell-v5";
+const SHELL = "wisdomscroll-shell-v6";
 const FONTS = "wisdomscroll-fonts-v1";
 const FILES = [
   "./", "index.html", "settings.html", "reading.html", "body-growth.html", "home.html",
-  "manifest.webmanifest", "icon-180.png", "icon-192.png",
+  "manifest.webmanifest",
+  "assets/photo-reading.webp", "assets/photo-body.webp", "assets/photo-ai.webp",
+  "assets/photo-daily-life.webp", "assets/photo-goals-habits.webp", "assets/photo-my-growth.webp",
+  "icon-180.png", "icon-192.png",
   "icon-512.png", "icon-maskable-512.png"
 ];
 
