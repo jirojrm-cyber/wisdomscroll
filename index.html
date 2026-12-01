@@ -11,8 +11,8 @@
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:radial-gradient(#d9b777 0.55px,transparent .55px);background-size:17px 17px;mask-image:linear-gradient(to bottom,black,transparent 75%)}
 .wrap{position:relative;max-width:820px;margin:auto}
 .topbar{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px}.brandmark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#e5c98e,#b68c4f);color:#172238;font:21px Georgia,serif;box-shadow:0 5px 18px #0003}.brandname{font-size:11px;letter-spacing:.2em;font-weight:850;color:var(--cream)}
-.profile-link{width:42px;height:42px;border:1px solid #d9b77770;border-radius:50%;display:grid;place-items:center;background:#d9b77712;color:var(--gold);text-decoration:none;transition:.18s}.profile-link:hover{background:#d9b77725;transform:translateY(-1px)}.profile-link svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.brand{display:flex;align-items:center;gap:10px}.brandmark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#e5c98e,#b68c4f);color:#172238;font:21px Georgia,serif;box-shadow:0 5px 18px #0003}.brandmark svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.brandname{font-size:11px;letter-spacing:.2em;font-weight:850;color:var(--cream)}
+.profile-link{width:42px;height:42px;border:1px solid #d9b77770;border-radius:50%;display:grid;place-items:center;background:#d9b77712;color:var(--gold);text-decoration:none;transition:.18s}.profile-link:hover{background:#d9b77725;transform:translateY(-1px)}.profile-link svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.profile-link img{width:100%;height:100%;object-fit:cover;border-radius:50%}.profile-link.has-photo{overflow:hidden;padding:0;border-color:#d9b777a0}
 .hero{position:relative;overflow:hidden;margin:24px 0 26px;padding:29px 25px 25px;min-height:285px;display:flex;flex-direction:column;justify-content:center;border:1px solid #d9b77748;border-radius:25px;background-image:linear-gradient(90deg,rgba(7,14,24,.94) 0%,rgba(7,14,24,.76) 44%,rgba(7,14,24,.24) 100%),url("./assets/photo-my-growth.webp");background-size:cover;background-position:center 48%;box-shadow:0 22px 50px #0005}
 .hero:before{content:"";position:absolute;width:235px;height:235px;border:1px solid #d9b77728;border-radius:50%;right:-77px;top:-100px;box-shadow:0 0 0 18px #d9b77708,0 0 0 39px #d9b77706,0 0 0 65px #d9b77704}
 .hero:after{content:"";position:absolute;width:95px;height:95px;border:1px solid #d9b77724;border-radius:50%;right:35px;bottom:-63px}
@@ -80,8 +80,8 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 <body>
 <main class="wrap">
 <header class="topbar">
-  <div class="brand"><span class="brandmark">W</span><span class="brandname">WISDOMSCROLL</span></div>
-  <a class="profile-link" href="./settings.html" aria-label="Open your profile and global settings" title="Profile & Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.4 3-5 7-5s6.3 1.6 7 5"/></svg></a>
+  <div class="brand"><span class="brandmark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 5.5c3.4-.9 6.2-.2 8.5 1.7v13c-2.3-1.9-5.1-2.6-8.5-1.7z"/><path d="M20.5 5.5c-3.4-.9-6.2-.2-8.5 1.7v13c2.3-1.9 5.1-2.6 8.5-1.7z"/></svg></span><span class="brandname">WISDOMSCROLL</span></div>
+  <a class="profile-link" id="home-profile-link" href="./settings.html" aria-label="Open your profile and account settings" title="Profile & Account"><img id="home-avatar-image" alt="" hidden><svg id="home-avatar-fallback" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.4 3-5 7-5s6.3 1.6 7 5"/></svg></a>
 </header>
 
 <section class="app-view" id="home-view" aria-label="Home">
@@ -91,7 +91,7 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
     <p>A personal platform for learning, health, discipline and intentional living. Small choices, repeated daily, shape who you become.</p>
     <div class="hero-foot">Your next chapter starts here</div>
   </section>
-  <div class="home-actions"><div class="section">Your experiences</div><button class="text-link" type="button" data-go="modules-view">Explore all modules →</button></div>
+  <div class="home-actions"><div class="section">Your experiences</div><button class="text-link" type="button" data-go="modules-view">See all →</button></div>
   <section class="grid" aria-label="Active experiences">
     <a class="tile active reading" href="./reading.html">
       <span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H20v17H7.5A3.5 3.5 0 0 0 4 22z"/><path d="M4 5.5v13A3.5 3.5 0 0 1 7.5 15H20"/></svg></span>
@@ -101,6 +101,14 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
       <span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/></svg></span>
       <span class="tile-copy"><b>Body Growth</b><small>Track fat loss, weight, nutrition, workouts and daily activity.</small><span class="status">Available · Open experience</span></span>
     </a>
+    <button class="tile disabled ai" type="button" disabled aria-disabled="true">
+      <span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.5a3 3 0 0 0-5.5 1.7A3.5 3.5 0 0 0 4 13a3 3 0 0 0 5 2.2M15 4.5a3 3 0 0 1 5.5 1.7A3.5 3.5 0 0 1 20 13a3 3 0 0 1-5 2.2M9 4.5a3 3 0 0 1 6 0M9 4.5v14a3 3 0 0 0 6 0v-14"/></svg></span>
+      <span class="tile-copy"><b>AI Assistant</b><small>Your personal thinking partner for reflection, decisions and learning.</small><span class="status">Coming soon</span></span>
+    </button>
+    <button class="tile disabled daily" type="button" disabled aria-disabled="true">
+      <span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h7"/></svg></span>
+      <span class="tile-copy"><b>Daily Life</b><small>Plan your day, organize priorities and build consistent routines.</small><span class="status">Coming soon</span></span>
+    </button>
   </section>
   <div class="metric-bottom" style="margin:22px 2px 0"><span class="metric-note">Your progress is built from the records you add inside each experience.</span><button class="text-link" type="button" data-go="progress-view">View progress →</button></div>
 </section>
@@ -197,11 +205,16 @@ function renderProgress(){
  $('body-activity-note').textContent=acts.length?distance.toFixed(1)+' km recorded today':'Daily steps appear here when you record or import activity.';
 }
 function renderProfile(){
- var s=read('wisdomscroll.settings.v1'),name=s&&s.profile&&s.profile.displayName;
- if(name){$('welcome-eyebrow').textContent='WELCOME BACK, '+String(name).toUpperCase();}
+ var s=read('wisdomscroll.settings.v1'),p=s&&s.profile||{},name=p.displayName||'';
+ $('welcome-eyebrow').textContent=name?'WELCOME BACK, '+String(name).toUpperCase():'A PERSONAL GROWTH COMPANION';
+ var img=$('home-avatar-image'),fallback=$('home-avatar-fallback'),link=$('home-profile-link');
+ if(p.avatarData){img.src=p.avatarData;img.hidden=false;fallback.hidden=true;link.classList.add('has-photo');}
+ else{img.removeAttribute('src');img.hidden=true;fallback.hidden=false;link.classList.remove('has-photo');}
 }
 document.querySelectorAll('.bottom-nav [data-view], [data-go]').forEach(function(b){b.addEventListener('click',function(){var id=b.getAttribute('data-view')||b.getAttribute('data-go');if(id)showView(id);});});
 window.addEventListener('storage',function(e){if(e.key==='wisdomscroll.settings.v1')renderProfile();});
+window.addEventListener('pageshow',renderProfile);
+window.addEventListener('focus',renderProfile);
 renderProfile();
 if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){var wsRefreshing=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(wsRefreshing)return;wsRefreshing=true;window.location.reload();});window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(function(reg){return reg.update();}).catch(function(){});});}
 })();

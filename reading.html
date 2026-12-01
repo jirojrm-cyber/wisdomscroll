@@ -623,6 +623,14 @@ html[data-motion="reduced"] #listen-btn svg { animation: none; }
 @media (prefers-reduced-motion: reduce) { .player, .pl-dot { animation: none !important; } }
 html[data-motion="reduced"] .player, html[data-motion="reduced"] .pl-dot { animation: none !important; }
 
+
+/* Account access is centralized in the mother app. Keep the existing sync engine, not a second login screen. */
+.spage[data-page="account"] #acct-out .field,
+.spage[data-page="account"] #acct-out .actions,
+.spage[data-page="account"] #acct-out .note.small,
+.spage[data-page="account"] #acct-forgot,
+.spage[data-page="account"] #acct-password,
+.spage[data-page="account"] #acct-signout{display:none!important}
 </style>
 </head>
 <body>
@@ -714,7 +722,7 @@ html[data-motion="reduced"] .player, html[data-motion="reduced"] .pl-dot { anima
 
       <!-- ===== Account ===== -->
       <div class="spage" data-page="account">
-        <header class="shead"><button type="button" class="sback" data-back><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg><span>Settings</span></button><h2>Reading sync</h2></header>
+        <header class="shead"><button type="button" class="sback" data-back><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg><span>Settings</span></button><h2>WisdomScroll account</h2></header>
         <div class="page">
           <div class="sgroup pad">
             <div class="profile">
@@ -731,7 +739,7 @@ html[data-motion="reduced"] .player, html[data-motion="reduced"] .pl-dot { anima
           <div class="sgroup pad">
             <div class="status"><span class="dot" id="acct-dot"></span><span id="acct-status">Not signed in</span></div>
             <div class="stack" id="acct-out">
-              <p class="note">Sign in to sync your Reading library, Reading preferences and encrypted provider keys across devices. This is not a platform-wide WisdomScroll account.</p>
+              <p class="note">Your WisdomScroll account is managed centrally by the main app. Sign in or create an account in Profile &amp; Settings; this module will use that same account to sync your Reading library and preferences.</p><a class="btn solid" href="./settings.html#account">Open WisdomScroll account settings ↗</a>
               <div class="field">
                 <label for="acct-email">Email</label>
                 <input type="email" id="acct-email" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="you@example.com" inputmode="email">
@@ -752,11 +760,11 @@ html[data-motion="reduced"] .player, html[data-motion="reduced"] .pl-dot { anima
                 <div class="pname" id="acct-name"></div>
                 <div class="note" id="acct-sub"></div>
               </div>
-              <p class="note">Your saved ideas, collections, topics and API keys stay in sync on all your devices. Signing out removes your keys from this device.</p>
+              <p class="note">Your Reading library, collections and preferences sync through your WisdomScroll account. Manage your account and password from the main app settings.</p>
               <div class="actions">
                 <button type="button" class="btn" id="acct-sync">Sync now</button>
                 <button type="button" class="btn" id="acct-password">Change password</button>
-                <button type="button" class="btn" id="acct-signout">Sign out</button>
+                <a class="btn" href="./settings.html#account">Manage account ↗</a><button type="button" class="btn" id="acct-signout" hidden>Sign out</button>
               </div>
             </div>
             <p class="note" id="acct-msg" role="status"></p>

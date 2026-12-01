@@ -52,6 +52,21 @@ button,a,summary{-webkit-tap-highlight-color:transparent}.item{transition:backgr
 .contact-btn:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:14px}
 @media(hover:hover){.contact-btn:hover i{background:#20324a;transform:translateY(-1px)}}
 
+
+.avatar{position:relative;overflow:hidden;padding:0;border:2px solid #d9b77770;cursor:pointer;flex-shrink:0}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.avatar-camera{position:absolute;right:-1px;bottom:-1px;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;background:#18263a;border:1px solid #d9b77790;color:#f0d7a5;font:17px/1 system-ui}
+.account-group .panel{padding:17px 18px 18px}
+.account-group .field{margin:10px 0}
+.account-group .field input{min-height:46px}
+.account-link{border:0;background:none;color:#e2c58d;padding:5px 0;font-size:11px;text-decoration:underline;text-underline-offset:3px}
+.auth-message{min-height:0;margin:10px 0 0!important;color:#a8d5b7!important;font-size:11px!important}
+.auth-message:empty{display:none}
+.auth-message.bad{color:#f0a4a4!important}
+.signed-in-line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.signed-in-line b{font-size:12px;overflow-wrap:anywhere}
+@media(max-width:520px){.local-pill{white-space:normal;text-align:center}.profile-card{gap:12px}.profile-copy h2{font-size:19px}.account-group .panel{padding:14px}}
+
 </style>
 </head>
 <body>
@@ -59,22 +74,41 @@ button,a,summary{-webkit-tap-highlight-color:transparent}.item{transition:backgr
 <header class="topbar"><a class="back" href="./index.html">← Home</a><div class="brand">WISDOMSCROLL</div><span style="width:62px"></span></header>
 <section class="intro"><div class="eyebrow">YOUR PERSONAL SPACE</div><h1>Profile & Settings</h1><p>One place to manage your identity, preferences, connected experiences and personal data.</p></section>
 <section class="profile-card" aria-label="Local profile">
-  <div class="avatar" id="avatar">W</div>
-  <div class="profile-copy"><h2 id="profile-name">Your profile</h2><p>Shared WisdomScroll profile · This device</p></div>
-  <span class="local-pill">Local profile</span>
+  <button class="avatar" id="avatar-trigger" type="button" aria-label="Change profile picture" title="Change profile picture"><span id="avatar-initials">W</span><img id="avatar-image" alt="" hidden><span class="avatar-camera" aria-hidden="true">＋</span></button>
+  <input id="avatar-file" type="file" accept="image/*" hidden>
+  <div class="profile-copy"><h2 id="profile-name">Your profile</h2><p id="profile-email">Personal growth workspace · This device</p></div>
+  <span class="local-pill" id="account-pill">LOCAL PROFILE</span>
 </section>
+<div class="group-label">Account</div>
+<section class="group account-group" id="account-group" aria-label="WisdomScroll account">
+  <div class="panel" id="account-signed-out">
+    <p>Sign in to use the same WisdomScroll identity on your other devices. Your profile name and picture sync with your account. Reading library sync uses this same account.</p>
+    <div class="field"><label for="account-email">Email address</label><input id="account-email" type="email" autocomplete="username" autocapitalize="off" placeholder="you@example.com"></div>
+    <div class="field"><label for="account-password">Password</label><input id="account-password" type="password" autocomplete="current-password" placeholder="At least 8 characters for a new account"></div>
+    <div class="actions"><button class="action" id="account-signin" type="button">Sign in</button><button class="action secondary" id="account-signup" type="button">Create account</button></div>
+    <div class="actions"><button class="account-link" id="account-forgot" type="button">Forgot password?</button></div>
+    <p class="auth-message" id="account-message" role="status" aria-live="polite"></p>
+  </div>
+  <div class="panel" id="account-signed-in" hidden>
+    <div class="signed-in-line"><span class="status good">ACCOUNT CONNECTED</span><b id="account-email-label"></b></div>
+    <p>Your WisdomScroll identity is available on this device. Your Reading library can sync through this account. Body Growth records remain stored locally in this version.</p>
+    <div class="actions"><button class="action secondary" id="account-signout" type="button">Sign out</button><a class="action" href="./reading.html">Open Reading & Learning ↗</a></div>
+    <p class="auth-message" id="account-message-in" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
 <div class="stats">
   <div class="stat"><b>02</b><span>Active modules</span></div>
   <div class="stat"><b id="storage-size">—</b><span>Local data used</span></div>
   <div class="stat"><b>01</b><span>Personal profile</span></div>
 </div>
 
-<div class="group-label">Account & preferences</div>
+<div class="group-label">Preferences</div>
 <section class="group">
 <details open>
   <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.4 3-5 7-5s6.3 1.6 7 5"/></svg></span><span class="item-copy"><b>Personal information</b><small>Your shared WisdomScroll identity</small></span><span class="chev">›</span></summary>
   <div class="panel">
-    <p>This is your shared local WisdomScroll profile. Your display name is used across the main hub and connected experiences on this device.</p>
+    <p>This is your shared local WisdomScroll profile. Your display name and picture appear across the main hub and connected experiences on this device. When signed in, they sync with your WisdomScroll account.</p>
     <div class="field"><label for="display-name">Display name</label><input id="display-name" maxlength="40" autocomplete="nickname" placeholder="What should WisdomScroll call you?"></div>
     <div class="actions"><button class="action" id="save-profile" type="button">Save profile</button></div>
   </div>
@@ -108,7 +142,7 @@ button,a,summary{-webkit-tap-highlight-color:transparent}.item{transition:backgr
 <section class="group"><details>
   <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 9h8M8 13h5"/></svg></span><span class="item-copy"><b>Connections &amp; integrations</b><small>AI providers, wearables and external platforms</small></span><span class="chev">›</span></summary>
   <div class="panel"><p>Connections are managed centrally here. Some provider-specific controls open the experience that currently uses them.</p><div class="service"><span><b>AI provider connection</b><small>Manage the provider and API key used for AI-generated reading ideas</small></span><a class="action" href="./reading.html?open=ai">Manage ↗</a></div>
-    <div class="service"><span><b>Reading library sync</b><small>Optional cloud sync for Reading data only; not a platform-wide account</small></span><a class="action secondary" href="./reading.html?open=account">Manage ↗</a></div>
+    <div class="service"><span><b>Reading library sync</b><small>Uses your central WisdomScroll sign-in for Reading library sync</small></span><a class="action secondary" href="./reading.html?open=account">Manage ↗</a></div>
     
     <div class="service"><span><b>Wearable data imports</b><small>Apple Health exports and compatible activity files</small></span><span class="status good">File import</span></div>
     <div class="service"><span><b>Live Apple Health / Health Connect sync</b><small>Requires a native integration</small></span><span class="status soon">Not connected</span></div>
@@ -129,7 +163,7 @@ button,a,summary{-webkit-tap-highlight-color:transparent}.item{transition:backgr
 <details>
   <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg></span><span class="item-copy"><b>Privacy & security</b><small>Understand where your information is stored</small></span><span class="chev">›</span></summary>
   <div class="panel">
-    <p><b>Shared local profile.</b> Your WisdomScroll profile and Body Growth records are stored in this browser on this device. Reading has a separate optional sync service for Reading library data only; it is not a platform-wide WisdomScroll account.</p>
+    <p><b>WisdomScroll account.</b> Account sign-in is handled by Supabase. Your email is used for authentication and password recovery; your display name and compressed profile picture are stored in account metadata so they can appear on other devices. The browser stores the active sign-in session locally. Reading library data can sync through the same account. Body Growth records are currently stored locally on each device and are not yet cloud-synced.</p>
     <p><b>AI providers.</b> When you use AI features, the relevant prompt or content is sent to the AI provider configured in Reading. Review that provider's privacy terms before sending sensitive information.</p>
     <p><b>API credentials.</b> Reading's current browser-based AI connection stores provider credentials in browser storage. This is not equivalent to encrypted credential storage. Avoid using personal API keys on shared devices, and remove them in Reading settings when no longer needed.</p>
     <p><b>Backups.</b> Export files can contain personal and health-related records. Keep them somewhere private.</p>
@@ -138,7 +172,7 @@ button,a,summary{-webkit-tap-highlight-color:transparent}.item{transition:backgr
 <details>
   <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg></span><span class="item-copy"><b>Data & backup</b><small>Export, restore or clear your local information</small></span><span class="chev">›</span></summary>
   <div class="panel">
-    <p>Export includes your shared profile, Reading library/settings and Body Growth records. AI provider credentials and temporary audio cache are excluded.</p>
+    <p>Export includes your profile, Reading library/settings and Body Growth records from this device. Account credentials, AI provider keys and temporary audio cache are excluded.</p>
     <div class="row"><span class="tiny">Estimated local browser storage</span><b id="storage-detail" style="font-size:11px">Calculating…</b></div>
     <div class="actions">
       <button class="action" id="export-data" type="button">Export backup</button>
@@ -186,24 +220,179 @@ button,a,summary{-webkit-tap-highlight-color:transparent}.item{transition:backgr
 'use strict';
 var SETTINGS_KEY='wisdomscroll.settings.v1';
 var EXPORT_KEYS=['wisdomscroll.settings.v1','wisdomscroll.v1','wisdomscroll.bodyGrowth.v1'];
+var SB_URL='https://ovnnpyxliekeoddcsalm.supabase.co';
+var SB_KEY='sb_publishable_HrZwF0Rm4gdEJNUR3Mfkwg_h9NAu_zQ';
+var SESSION_KEY='wisdomscroll.session',VAULT_KEY='wisdomscroll.vault';
 var $=function(id){return document.getElementById(id);};
-var settings={profile:{displayName:''},preferences:{language:'en',units:'metric'}};
+var settings={profile:{displayName:'',avatarData:''},preferences:{language:'en',units:'metric'}};
+var accountSession=null,accountUser=null,accountBusy=false;
 function readSettings(){try{var s=JSON.parse(localStorage.getItem(SETTINGS_KEY)||'null');if(s&&typeof s==='object'){settings.profile=Object.assign(settings.profile,s.profile||{});settings.preferences=Object.assign(settings.preferences,s.preferences||{});}}catch(e){}}
 function saveSettings(){try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));return true;}catch(e){toast('Could not save. Browser storage may be full.');return false;}}
-function toast(message){var el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(function(){el.classList.remove('show');},2600);}
-function initials(name){var words=String(name||'').trim().split(/\s+/).filter(Boolean);return words.length>1?(words[0][0]+words[words.length-1][0]).toUpperCase():(words[0]?words[0].slice(0,1).toUpperCase():'W');}
-function renderProfile(){var name=settings.profile.displayName||'Your profile';$('profile-name').textContent=name;$('avatar').textContent=initials(settings.profile.displayName);$('display-name').value=settings.profile.displayName||'';$('language').value=settings.preferences.language||'en';$('units').value='metric';}
+function toast(message){var el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(function(){el.classList.remove('show');},2800);}
+function initials(name){var words=String(name||'').trim().split(' ').filter(Boolean);return words.length>1?(words[0][0]+words[words.length-1][0]).toUpperCase():(words[0]?words[0].slice(0,1).toUpperCase():'W');}
+function renderProfile(){
+ var name=settings.profile.displayName||'Your profile',img=$('avatar-image'),fallback=$('avatar-initials');
+ $('profile-name').textContent=name;$('display-name').value=settings.profile.displayName||'';
+ $('profile-email').textContent=accountUser&&accountUser.email?accountUser.email:'Personal growth workspace · Sign in to sync across devices';
+ $('account-pill').textContent=accountSession?'ACCOUNT CONNECTED':'LOCAL PROFILE';
+ if(settings.profile.avatarData){img.src=settings.profile.avatarData;img.hidden=false;fallback.hidden=true;}
+ else{img.removeAttribute('src');img.hidden=true;fallback.hidden=false;fallback.textContent=initials(settings.profile.displayName);}
+ $('language').value=settings.preferences.language||'en';$('units').value='metric';
+}
+function renderAccount(){
+ var signed=!!accountSession;
+ $('account-signed-out').hidden=signed;$('account-signed-in').hidden=!signed;
+ if(signed){$('account-email-label').textContent=(accountUser&&accountUser.email)||accountSession.email||'Signed in';}
+ ['account-signin','account-signup','account-forgot','account-signout'].forEach(function(id){if($(id))$(id).disabled=accountBusy;});
+ renderProfile();
+}
+function setAccountMessage(message,bad){
+ var out=accountSession?$('account-message-in'):$('account-message');
+ out.textContent=message||'';out.classList.toggle('bad',!!bad);
+}
+function b64(buf){var b=new Uint8Array(buf),out='';for(var i=0;i<b.length;i++)out+=String.fromCharCode(b[i]);return btoa(out);}
+function unb64(t){var bin=atob(t),b=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);return b;}
+function setSession(d){
+ accountSession={at:d.access_token,rt:d.refresh_token,exp:Date.now()+(d.expires_in||3600)*1000,uid:(d.user&&d.user.id)||(accountSession&&accountSession.uid),email:(d.user&&d.user.email)||(accountSession&&accountSession.email)};
+ localStorage.setItem(SESSION_KEY,JSON.stringify(accountSession));
+}
+async function api(path,opts,token){
+ opts=opts||{};var headers={apikey:SB_KEY,'content-type':'application/json'};
+ if(token)headers.Authorization='Bearer '+token;
+ var response=await fetch(SB_URL+path,{method:opts.method||'GET',headers:headers,body:opts.body?JSON.stringify(opts.body):undefined});
+ var raw=await response.text(),data=null;try{data=raw?JSON.parse(raw):null;}catch(e){}
+ if(!response.ok){var err=new Error((data&&(data.msg||data.message||data.error_description||data.error))||('Request failed ('+response.status+')'));err.status=response.status;err.code=data&&(data.error_code||data.code||data.error)||'';throw err;}
+ return data;
+}
+async function refreshSession(){
+ if(!accountSession)throw new Error('Not signed in');
+ if(accountSession.exp-Date.now()>60000)return;
+ var d=await api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:accountSession.rt}});
+ setSession(d);
+}
+async function apiAsUser(path,opts){
+ await refreshSession();return api(path,opts,accountSession.at);
+}
+async function prepareReadingVault(password){
+ var rows=await apiAsUser('/rest/v1/wisdomscroll_sync?select=data,updated_at&user_id=eq.'+encodeURIComponent(accountSession.uid));
+ var row=rows&&rows[0],salt=row&&row.data&&row.data.salt?row.data.salt:b64(crypto.getRandomValues(new Uint8Array(16)));
+ var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);
+ var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:unb64(salt),iterations:210000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},true,['encrypt','decrypt']);
+ var vault={k:b64(await crypto.subtle.exportKey('raw',key)),salt:salt,syncedAt:row&&row.updated_at?(Date.parse(row.updated_at)||0):0,dirty:!row};
+ localStorage.setItem(VAULT_KEY,JSON.stringify(vault));
+}
+function applyCloudProfile(user){
+ accountUser=user||accountUser||{};
+ var meta=accountUser.user_metadata||{};
+ if(typeof meta.wisdomscroll_display_name==='string')settings.profile.displayName=meta.wisdomscroll_display_name.slice(0,40);
+ if(typeof meta.wisdomscroll_avatar==='string')settings.profile.avatarData=meta.wisdomscroll_avatar;
+ saveSettings();renderAccount();
+}
+function authError(e){
+ if(e&&e.status===400&&/invalid login|invalid credentials/i.test(e.message))return 'Email or password is incorrect. Use Forgot password if needed.';
+ if(e&&e.status===422&&/already registered|already been registered/i.test(e.message))return 'This email already has an account. Sign in instead.';
+ if(e&&e.status===429)return 'Too many attempts. Wait a few minutes and try again.';
+ if(e&&e.status===422&&/password/i.test(e.message))return 'Choose a stronger password of at least 8 characters.';
+ return (e&&e.message)||'Could not reach the account service. Check your connection.';
+}
+async function signIn(create){
+ if(accountBusy)return;
+ var typed=$('account-email').value.trim().toLowerCase(),email=typed,password=$('account-password').value,legacyName=false;
+ if(email.indexOf('@')<0&&/^[a-z0-9][a-z0-9._-]{2,29}$/.test(email)){email=email+'@jirojrm-cyber.github.io';legacyName=true;}
+ if(!(email.indexOf('@')>0&&email.split('@')[1].indexOf('.')>0&&!email.includes(' '))){setAccountMessage('Enter a valid email address or your previous username.',true);return;}
+ if(create&&legacyName){setAccountMessage('New accounts require an email address. Use your email to create an account.',true);return;}
+ if(password.length<(create?8:6)){setAccountMessage(create?'Use a password with at least 8 characters.':'Enter your password.',true);return;}
+ if(!window.crypto||!crypto.subtle){setAccountMessage('This browser does not support the secure account setup required for cross-device sync.',true);return;}
+ accountBusy=true;renderAccount();setAccountMessage(create?'Creating your account…':'Signing in…',false);
+ try{
+  var d=create?await api('/auth/v1/signup',{method:'POST',body:{email:email,password:password}}):await api('/auth/v1/token?grant_type=password',{method:'POST',body:{email:email,password:password}});
+  if(!d||!d.access_token){setAccountMessage('Account created. Check your email to confirm it, then sign in here.',false);return;}
+  setSession(d);await prepareReadingVault(password);
+  accountUser=await apiAsUser('/auth/v1/user');
+  applyCloudProfile(accountUser);
+  var cloudMeta=accountUser.user_metadata||{};
+  if(!cloudMeta.wisdomscroll_display_name&&!cloudMeta.wisdomscroll_avatar&&(settings.profile.displayName||settings.profile.avatarData))await saveCloudProfile();
+  $('account-password').value='';
+  setAccountMessage(create?'Your WisdomScroll account is ready.':'Signed in successfully.',false);
+ }catch(e){setAccountMessage(authError(e),true);}
+ finally{accountBusy=false;renderAccount();}
+}
+async function initAccount(){
+ try{
+  accountSession=JSON.parse(localStorage.getItem(SESSION_KEY)||'null');
+  if(!accountSession||!accountSession.rt){accountSession=null;renderAccount();return;}
+  await refreshSession();
+  accountUser=await apiAsUser('/auth/v1/user');
+  applyCloudProfile(accountUser);
+  var meta=accountUser.user_metadata||{};
+  if(!meta.wisdomscroll_display_name&&!meta.wisdomscroll_avatar&&(settings.profile.displayName||settings.profile.avatarData))await saveCloudProfile();
+  if(!localStorage.getItem(VAULT_KEY))setAccountMessage('Your account is connected. Sign in again with your password to enable Reading library sync on this device.',false);
+ }catch(e){
+  if(e&&e.status===401){accountSession=null;localStorage.removeItem(SESSION_KEY);}
+  renderAccount();
+ }
+}
+async function signOut(){
+ if(!accountSession)return;
+ if(!window.confirm('Sign out of WisdomScroll on this device? Your local Reading and Body Growth records will remain here.'))return;
+ try{await apiAsUser('/auth/v1/logout',{method:'POST'});}catch(e){}
+ localStorage.removeItem(SESSION_KEY);localStorage.removeItem(VAULT_KEY);
+ accountSession=null;accountUser=null;renderAccount();setAccountMessage('You have signed out. Your local records have not been deleted.',false);
+}
+async function saveCloudProfile(){
+ if(!accountSession)return false;
+ try{
+  accountUser=await apiAsUser('/auth/v1/user',{method:'PUT',body:{data:{wisdomscroll_display_name:settings.profile.displayName||'',wisdomscroll_avatar:settings.profile.avatarData||''}}});
+  applyCloudProfile(accountUser);return true;
+ }catch(e){setAccountMessage('Saved on this device, but cloud profile sync failed: '+authError(e),true);return false;}
+}
+function compressAvatar(file){
+ return new Promise(function(resolve,reject){
+  if(!file||file.type.indexOf('image/')!==0){reject(new Error('Choose an image file.'));return;}
+  var reader=new FileReader();
+  reader.onerror=function(){reject(new Error('Could not read that image.'));};
+  reader.onload=function(){
+   var image=new Image();image.onerror=function(){reject(new Error('That image could not be opened.'));};
+   image.onload=function(){
+    var side=256,scale=Math.min(1,side/Math.max(image.width,image.height)),w=Math.max(1,Math.round(image.width*scale)),h=Math.max(1,Math.round(image.height*scale));
+    var canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
+    var ctx=canvas.getContext('2d');ctx.drawImage(image,0,0,w,h);
+    try{resolve(canvas.toDataURL('image/jpeg',0.78));}catch(e){reject(new Error('Could not process that image.'));}
+   };image.src=String(reader.result||'');
+  };reader.readAsDataURL(file);
+ });
+}
 function storageBytes(){var n=0;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||'';if(k.indexOf('wisdomscroll')===0)n+=(k.length+(localStorage.getItem(k)||'').length)*2;}}catch(e){}return n;}
 function prettyBytes(n){if(n<1024)return n+' B';if(n<1048576)return(n/1024).toFixed(1)+' KB';return(n/1048576).toFixed(2)+' MB';}
 function updateStorage(){var b=storageBytes(),s=prettyBytes(b);$('storage-size').textContent=s;$('storage-detail').textContent=s;}
 function download(name,text){var blob=new Blob([text],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);}
-$('save-profile').addEventListener('click',function(){settings.profile.displayName=$('display-name').value.trim().slice(0,40);if(saveSettings()){renderProfile();updateStorage();toast('Profile saved on this device.');}});
+$('avatar-trigger').addEventListener('click',function(){$('avatar-file').click();});
+$('avatar-file').addEventListener('change',async function(){
+ var file=this.files&&this.files[0];if(!file)return;
+ try{settings.profile.avatarData=await compressAvatar(file);if(saveSettings()){renderProfile();var ok=await saveCloudProfile();updateStorage();toast(ok?'Profile picture updated and synced.':(accountSession?'Picture saved locally; cloud sync needs attention.':'Picture saved on this device. Sign in to sync it.'));}}
+ catch(e){toast(e.message||'Could not update profile picture.');}finally{this.value='';}
+});
+$('save-profile').addEventListener('click',async function(){
+ settings.profile.displayName=$('display-name').value.trim().slice(0,40);
+ if(saveSettings()){renderProfile();updateStorage();if(accountSession){var ok=await saveCloudProfile();if(ok)toast('Profile updated and synced across devices.');}else toast('Profile saved on this device. Sign in to sync across devices.');}
+});
 $('save-preferences').addEventListener('click',function(){settings.preferences.language=$('language').value;settings.preferences.units='metric';if(saveSettings()){toast('Preferences saved.');updateStorage();}});
+$('account-signin').addEventListener('click',function(){signIn(false);});
+$('account-signup').addEventListener('click',function(){signIn(true);});
+$('account-forgot').addEventListener('click',async function(){
+ var typed=$('account-email').value.trim().toLowerCase(),email=typed;
+ if(email.indexOf('@')<0&&/^[a-z0-9][a-z0-9._-]{2,29}$/.test(email)){setAccountMessage('Password reset for older username accounts is not available by email. Contact support or use the email linked to the account.',true);return;}
+ if(!(email.indexOf('@')>0&&email.split('@')[1].indexOf('.')>0&&!email.includes(' '))){setAccountMessage('Enter your email address first.',true);return;}
+ try{var target=location.origin+location.pathname.replace('settings.html','reading.html');await api('/auth/v1/recover?redirect_to='+encodeURIComponent(target),{method:'POST',body:{email:email}});setAccountMessage('If this email belongs to an account, a password reset link has been sent. Open it to reset your password.',false);}
+ catch(e){setAccountMessage(authError(e),true);}
+});
+$('account-signout').addEventListener('click',signOut);
+
 $('export-data').addEventListener('click',function(){
  var data={};try{EXPORT_KEYS.forEach(function(k){var v=localStorage.getItem(k);if(v!==null)data[k]=JSON.parse(v);});}catch(e){toast('Could not read local data for backup.');return;}
- var backup={app:'WisdomScroll',formatVersion:1,exportedAt:new Date().toISOString(),includedKeys:Object.keys(data),data:data,excluded:['AI provider API credentials','temporary audio cache']};
+ var backup={app:'WisdomScroll',formatVersion:1,exportedAt:new Date().toISOString(),includedKeys:Object.keys(data),data:data,excluded:['Account session tokens','AI provider API credentials','temporary audio cache']};
  download('wisdomscroll-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(backup,null,2));
- $('backup-status').textContent='Backup exported. Keep the JSON file somewhere private.';toast('WisdomScroll backup exported.');
+ $('backup-status').textContent='Backup exported. Keep the JSON file somewhere private.';toast('WisdomScroll backup exported.');updateStorage();
 });
 $('import-trigger').addEventListener('click',function(){$('import-file').click();});
 $('import-file').addEventListener('change',function(){
@@ -222,7 +411,8 @@ $('clear-data').addEventListener('click',function(){
  try{if(window.indexedDB)indexedDB.deleteDatabase('wisdomscroll-audio');}catch(e){}
  toast('Local app data cleared. Returning home…');setTimeout(function(){location.href='./index.html';},900);
 });
-readSettings();renderProfile();updateStorage();
+readSettings();renderProfile();updateStorage();initAccount();
+if(location.hash==='#account'){setTimeout(function(){$('account-group').scrollIntoView({behavior:'smooth',block:'center'});},150);}
 if(navigator.storage&&navigator.storage.estimate){navigator.storage.estimate().then(function(v){if(v&&typeof v.usage==='number'){$('storage-detail').textContent=prettyBytes(v.usage)+' browser storage';}}).catch(function(){});}
 if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){var wsRefreshing=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(wsRefreshing)return;wsRefreshing=true;window.location.reload();});window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(function(reg){return reg.update();}).catch(function(){});});}
 })();
