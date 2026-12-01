@@ -229,7 +229,7 @@ var accountSession=null,accountUser=null,accountBusy=false;
 function readSettings(){try{var s=JSON.parse(localStorage.getItem(SETTINGS_KEY)||'null');if(s&&typeof s==='object'){settings.profile=Object.assign(settings.profile,s.profile||{});settings.preferences=Object.assign(settings.preferences,s.preferences||{});}}catch(e){}}
 function saveSettings(){try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));return true;}catch(e){toast('Could not save. Browser storage may be full.');return false;}}
 function toast(message){var el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(function(){el.classList.remove('show');},2800);}
-function initials(name){var words=String(name||'').trim().split(/\\s+/).filter(Boolean);return words.length>1?(words[0][0]+words[words.length-1][0]).toUpperCase():(words[0]?words[0].slice(0,1).toUpperCase():'W');}
+function initials(name){var words=String(name||'').trim().split(' ').filter(Boolean);return words.length>1?(words[0][0]+words[words.length-1][0]).toUpperCase():(words[0]?words[0].slice(0,1).toUpperCase():'W');}
 function renderProfile(){
  var name=settings.profile.displayName||'Your profile',img=$('avatar-image'),fallback=$('avatar-initials');
  $('profile-name').textContent=name;$('display-name').value=settings.profile.displayName||'';
@@ -298,7 +298,7 @@ function authError(e){
 async function signIn(create){
  if(accountBusy)return;
  var email=$('account-email').value.trim().toLowerCase(),password=$('account-password').value;
- if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){setAccountMessage('Enter a valid email address.',true);return;}
+ if(!(email.indexOf('@')>0&&email.split('@')[1].indexOf('.')>0&&!email.includes(' '))){setAccountMessage('Enter a valid email address.',true);return;}
  if(password.length<(create?8:6)){setAccountMessage(create?'Use a password with at least 8 characters.':'Enter your password.',true);return;}
  if(!window.crypto||!crypto.subtle){setAccountMessage('This browser does not support the secure account setup required for cross-device sync.',true);return;}
  accountBusy=true;renderAccount();setAccountMessage(create?'Creating your account…':'Signing in…',false);
@@ -376,11 +376,11 @@ $('account-signup').addEventListener('click',function(){signIn(true);});
 $('account-forgot').addEventListener('click',async function(){
  var email=$('account-email').value.trim().toLowerCase();
  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){setAccountMessage('Enter your email address first.',true);return;}
- try{var target=location.origin+location.pathname.replace(/settings\\.html$/,'reading.html');await api('/auth/v1/recover?redirect_to='+encodeURIComponent(target),{method:'POST',body:{email:email}});setAccountMessage('If this email belongs to an account, a password reset link has been sent. Open it to reset your password.',false);}
+ try{var target=location.origin+location.pathname.replace('settings.html','reading.html');await api('/auth/v1/recover?redirect_to='+encodeURIComponent(target),{method:'POST',body:{email:email}});setAccountMessage('If this email belongs to an account, a password reset link has been sent. Open it to reset your password.',false);}
  catch(e){setAccountMessage(authError(e),true);}
 });
 $('account-signout').addEventListener('click',signOut);
-$('save-preferences').addEventListener('click',function(){settings.preferences.language=$('language').value;settings.preferences.units='metric';if(saveSettings()){toast('Preferences saved.');updateStorage();}});
+
 $('export-data').addEventListener('click',function(){
  var data={};try{EXPORT_KEYS.forEach(function(k){var v=localStorage.getItem(k);if(v!==null)data[k]=JSON.parse(v);});}catch(e){toast('Could not read local data for backup.');return;}
  var backup={app:'WisdomScroll',formatVersion:1,exportedAt:new Date().toISOString(),includedKeys:Object.keys(data),data:data,excluded:['Account session tokens','AI provider API credentials','temporary audio cache']};
