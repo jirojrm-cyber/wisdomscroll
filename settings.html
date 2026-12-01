@@ -77,6 +77,27 @@ button,a,summary{-webkit-tap-highlight-color:transparent}.item{transition:backgr
 .account-group[open]>.account-summary{background:#ffffff05;border-bottom:1px solid var(--line)}
 .account-summary:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
 @media(max-width:520px){.account-group .panel{padding:14px}.account-summary{gap:11px}.account-summary .iconbox{width:35px;height:35px;flex-basis:35px}}
+
+/* Settings information architecture: four calm groups, one expanded item per group. */
+.group-label{margin:25px 3px 10px;color:var(--gold);font-size:9px;letter-spacing:.19em}
+.account-group{margin-bottom:4px}
+.settings-section{margin-bottom:5px;border-radius:18px}
+.settings-section>details+details{border-top:1px solid var(--line)}
+.settings-section>details>.item{min-height:68px;padding:13px 15px;border-bottom:0}
+.settings-section>details[open]>.item{background:#ffffff05}
+.settings-section>details>.panel{border-bottom:0;padding:15px 16px 17px}
+.settings-section>details:last-child>.item{border-bottom:0}
+.settings-section .item-copy b{font-size:13px}
+.settings-section .item-copy small{font-size:10px}
+.settings-section .chev{font-size:21px}
+.intro{padding:25px 0 16px}
+.intro p{max-width:500px}
+.stats{display:none}
+@media(max-width:520px){
+ .group-label{margin-top:22px}
+ .settings-section>details>.item{min-height:66px;padding:12px 13px}
+ .settings-section>details>.panel{padding:14px}
+}
 </style>
 </head>
 <body>
@@ -112,15 +133,9 @@ button,a,summary{-webkit-tap-highlight-color:transparent}.item{transition:backgr
   </div>
 </details>
 
-<div class="stats">
-  <div class="stat"><b>02</b><span>Active modules</span></div>
-  <div class="stat"><b id="storage-size">—</b><span>Local data used</span></div>
-  <div class="stat"><b>01</b><span>Personal profile</span></div>
-</div>
-
-<div class="group-label">Preferences</div>
-<section class="group">
-<details open>
+<div class="group-label">Personalise</div>
+<section class="group settings-section">
+<details>
   <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.4 3-5 7-5s6.3 1.6 7 5"/></svg></span><span class="item-copy"><b>Personal information</b><small>Your shared WisdomScroll identity</small></span><span class="chev">›</span></summary>
   <div class="panel">
     <p>This is your shared local WisdomScroll profile. Your display name and picture appear across the main hub and connected experiences on this device. When signed in, they sync with your WisdomScroll account.</p>
@@ -137,10 +152,6 @@ button,a,summary{-webkit-tap-highlight-color:transparent}.item{transition:backgr
     <div class="actions"><button class="action" id="save-preferences" type="button">Save preferences</button></div>
   </div>
 </details>
-</section>
-
-<div class="group-label">Mini-app preferences</div>
-<section class="group">
 <details>
   <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H20v17H7.5A3.5 3.5 0 0 0 4 22z"/><path d="M4 5.5v13A3.5 3.5 0 0 1 7.5 15H20"/></svg></span><span class="item-copy"><b>Reading & Learning</b><small>Topics, reading voice, display and saved ideas</small></span><span class="chev">›</span></summary>
   <div class="panel"><p>Reading has its own controls for AI connections, voice selection, audio playback and saved ideas. Open the module to manage those settings.</p><div class="actions"><a class="action" href="./reading.html">Open Reading & Learning ↗</a></div></div>
@@ -149,12 +160,10 @@ button,a,summary{-webkit-tap-highlight-color:transparent}.item{transition:backgr
   <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><path d="m6 4 4 4-4 4-4-4zM18 12l4 4-4 4-4-4z"/><path d="m10 8 4 8M14 8l-4 8"/></svg></span><span class="item-copy"><b>Body Growth</b><small>Fitness goals, nutrition, workouts and measurements</small></span><span class="chev">›</span></summary>
   <div class="panel"><p>Body measurements, fat-loss goals, workouts, meals and activity records remain managed inside Body Growth.</p><div class="actions"><a class="action" href="./body-growth.html">Open Body Growth ↗</a></div></div>
 </details>
-
-
 </section>
 
-<div class="group-label">Connections & integrations</div>
-<section class="group"><details>
+<div class="group-label">Connected services</div>
+<section class="group settings-section"><details>
   <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 9h8M8 13h5"/></svg></span><span class="item-copy"><b>Connections &amp; integrations</b><small>AI providers, wearables and external platforms</small></span><span class="chev">›</span></summary>
   <div class="panel"><p>Connections are managed centrally here. Some provider-specific controls open the experience that currently uses them.</p><div class="service"><span><b>AI provider connection</b><small>Manage the provider and API key used for AI-generated reading ideas</small></span><a class="action" href="./reading.html?open=ai">Manage ↗</a></div>
     <div class="service"><span><b>Reading library sync</b><small>Uses your central WisdomScroll sign-in for Reading library sync</small></span><a class="action secondary" href="./reading.html?open=account">Manage ↗</a></div>
@@ -165,16 +174,15 @@ button,a,summary{-webkit-tap-highlight-color:transparent}.item{transition:backgr
     <div class="service"><span><b>Spotify playlist playback</b><small>Not part of the current connected-services build</small></span><span class="status soon">Unavailable</span></div>
     <p class="notice">A status label is not a live connection. File-based wearable imports are available in Body Growth; direct account synchronization is not yet implemented.</p>
   </div>
-</details></section>
-
-<div class="group-label">Notifications</div>
-<section class="group"><details>
+</details>
+<details>
   <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="item-copy"><b>Notifications</b><small>Reminders and personal growth check-ins</small></span><span class="chev">›</span></summary>
   <div class="panel"><p>Scheduled reminders and a unified notification centre are planned. No reminders are being sent by this version.</p><span class="status soon">Coming in a future update</span></div>
-</details></section>
+</details>
+</section>
 
 <div class="group-label">Privacy & data</div>
-<section class="group">
+<section class="group settings-section">
 <details>
   <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg></span><span class="item-copy"><b>Privacy & security</b><small>Understand where your information is stored</small></span><span class="chev">›</span></summary>
   <div class="panel">
@@ -202,7 +210,7 @@ button,a,summary{-webkit-tap-highlight-color:transparent}.item{transition:backgr
 </section>
 
 <div class="group-label">About & support</div>
-<section class="group">
+<section class="group settings-section">
 <details>
   <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><span class="item-copy"><b>About WisdomScroll</b><small>Product information and version</small></span><span class="chev">›</span></summary>
   <div class="panel"><p><b>WisdomScroll</b> is a personal growth hub for learning, fitness and everyday progress.</p><div class="service"><span><b>Application</b><small>WisdomScroll Web App</small></span><span class="tiny">Phase 3.0 · Unified platform</span></div><div class="service"><span><b>Architecture</b><small>Installable browser application</small></span><span class="tiny">PWA</span></div><div class="actions"><a class="action secondary" href="https://github.com/jirojrm-cyber/wisdomscroll" target="_blank" rel="noopener">GitHub repository ↗</a></div></div>
@@ -380,7 +388,7 @@ function compressAvatar(file){
 }
 function storageBytes(){var n=0;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||'';if(k.indexOf('wisdomscroll')===0)n+=(k.length+(localStorage.getItem(k)||'').length)*2;}}catch(e){}return n;}
 function prettyBytes(n){if(n<1024)return n+' B';if(n<1048576)return(n/1024).toFixed(1)+' KB';return(n/1048576).toFixed(2)+' MB';}
-function updateStorage(){var b=storageBytes(),s=prettyBytes(b);$('storage-size').textContent=s;$('storage-detail').textContent=s;}
+function updateStorage(){var b=storageBytes(),s=prettyBytes(b);$('storage-detail').textContent=s;}
 function download(name,text){var blob=new Blob([text],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);}
 $('avatar-trigger').addEventListener('click',function(){$('avatar-file').click();});
 $('avatar-file').addEventListener('change',async function(){
@@ -426,6 +434,13 @@ $('clear-data').addEventListener('click',function(){
  try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i)||'';if(k.indexOf('wisdomscroll')===0)localStorage.removeItem(k);}}catch(e){toast('Some browser data could not be cleared.');return;}
  try{if(window.indexedDB)indexedDB.deleteDatabase('wisdomscroll-audio');}catch(e){}
  toast('Local app data cleared. Returning home…');setTimeout(function(){location.href='./index.html';},900);
+});
+document.querySelectorAll('.settings-section').forEach(function(section){
+ var menus=Array.from(section.children).filter(function(el){return el.tagName==='DETAILS';});
+ menus.forEach(function(detail){detail.addEventListener('toggle',function(){
+  if(!detail.open)return;
+  menus.forEach(function(other){if(other!==detail)other.open=false;});
+ });});
 });
 readSettings();renderProfile();updateStorage();initAccount();
 if(location.hash==='#account'){setTimeout(function(){$('account-group').open=true;$('account-group').scrollIntoView({behavior:'smooth',block:'center'});},150);}
