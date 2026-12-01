@@ -48,7 +48,7 @@ button,a,summary{-webkit-tap-highlight-color:transparent}.item{transition:backgr
 <section class="intro"><div class="eyebrow">YOUR PERSONAL SPACE</div><h1>Profile & Settings</h1><p>One place to manage your identity, preferences, connected experiences and personal data.</p></section>
 <section class="profile-card" aria-label="Local profile">
   <div class="avatar" id="avatar">W</div>
-  <div class="profile-copy"><h2 id="profile-name">Your profile</h2><p>Personal growth workspace · This device</p></div>
+  <div class="profile-copy"><h2 id="profile-name">Your profile</h2><p>Shared WisdomScroll profile · This device</p></div>
   <span class="local-pill">Local profile</span>
 </section>
 <div class="stats">
@@ -57,17 +57,57 @@ button,a,summary{-webkit-tap-highlight-color:transparent}.item{transition:backgr
   <div class="stat"><b>01</b><span>Personal profile</span></div>
 </div>
 
-<div class="group-label">Account</div>
+<div class="group-label">Account & preferences</div>
 <section class="group">
 <details open>
-  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.4 3-5 7-5s6.3 1.6 7 5"/></svg></span><span class="item-copy"><b>Personal information</b><small>Your display name and personal preferences</small></span><span class="chev">›</span></summary>
+  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.4 3-5 7-5s6.3 1.6 7 5"/></svg></span><span class="item-copy"><b>Personal information</b><small>Your shared WisdomScroll identity</small></span><span class="chev">›</span></summary>
   <div class="panel">
-    <p>This is a local profile, not an online account. Your details stay in this browser unless you export and share a backup.</p>
+    <p>This is your shared local WisdomScroll profile. Your display name is used across the main hub and connected experiences on this device.</p>
     <div class="field"><label for="display-name">Display name</label><input id="display-name" maxlength="40" autocomplete="nickname" placeholder="What should WisdomScroll call you?"></div>
     <div class="actions"><button class="action" id="save-profile" type="button">Save profile</button></div>
   </div>
 </details>
+
+
+</section>
+
+<div class="group-label">Connections & integrations</div>
+<section class="group"><details>
+  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="#17253a"/><circle cx="15" cy="12" r="2" fill="#17253a"/><circle cx="10" cy="18" r="2" fill="#17253a"/></svg></span><span class="item-copy"><b>App preferences</b><small>Language, appearance and measurement system</small></span><span class="chev">›</span></summary>
+  <div class="panel"><p>Connections are managed centrally here. Some provider-specific controls open the experience that currently uses them.</p><div class="service"><span><b>AI provider connection</b><small>Manage the provider and API key used for AI-generated reading ideas</small></span><a class="action" href="./reading.html?open=ai">Manage ↗</a></div>
+    <div class="service"><span><b>Reading library sync</b><small>Optional cloud sync for Reading data only; not a platform-wide account</small></span><a class="action secondary" href="./reading.html?open=account">Manage ↗</a></div>
+    
+    <div class="field"><label for="language">App language</label><select id="language"><option value="en">English</option><option value="km" disabled>Khmer · Coming soon</option></select><span class="tiny">English is available now. Khmer localization is planned; this selector will not change module content yet.</span></div>
+    <div class="field"><label for="units">Measurement system</label><select id="units"><option value="metric">Metric · kg, cm, km</option></select><span class="tiny">Metric is the current supported system across Body Growth.</span></div>
+    <div class="field"><label>Appearance</label><div class="row"><span class="tiny">Midnight navy · Warm gold</span><span class="status good">Current theme</span></div></div>
+    <div class="actions"><button class="action" id="save-preferences" type="button">Save preferences</button></div>
+  </div>
+</details>
+</section>
+
+<div class="group-label">Mini-app preferences</div>
+<section class="group">
 <details>
+  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H20v17H7.5A3.5 3.5 0 0 0 4 22z"/><path d="M4 5.5v13A3.5 3.5 0 0 1 7.5 15H20"/></svg></span><span class="item-copy"><b>Reading & Learning</b><small>Topics, reading voice, display and saved ideas</small></span><span class="chev">›</span></summary>
+  <div class="panel"><p>Reading has its own controls for AI connections, voice selection, audio playback and saved ideas. Open the module to manage those settings.</p><div class="actions"><a class="action" href="./reading.html">Open Reading & Learning ↗</a></div></div>
+</details>
+<details>
+  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><path d="m6 4 4 4-4 4-4-4zM18 12l4 4-4 4-4-4z"/><path d="m10 8 4 8M14 8l-4 8"/></svg></span><span class="item-copy"><b>Body Growth</b><small>Fitness goals, nutrition, workouts and measurements</small></span><span class="chev">›</span></summary>
+  <div class="panel"><p>Body measurements, fat-loss goals, workouts, meals and activity records remain managed inside Body Growth.</p><div class="actions"><a class="action" href="./body-growth.html">Open Body Growth ↗</a></div></div>
+</details>
+<details>
+  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 9h8M8 13h5"/></svg></span><span class="item-copy"><b>Connections & integrations</b><small>AI providers, wearables and external platforms</small></span><span class="chev">›</span></summary>
+  <div class="panel">
+    <div class="service"><span><b>Wearable data imports</b><small>Apple Health exports and compatible activity files</small></span><span class="status good">File import</span></div>
+    <div class="service"><span><b>Live Apple Health / Health Connect sync</b><small>Requires a native integration</small></span><span class="status soon">Not connected</span></div>
+    <div class="service"><span><b>Garmin / Fitbit live sync</b><small>Provider authorization is not configured</small></span><span class="status soon">Not connected</span></div>
+    <div class="service"><span><b>Spotify playlist playback</b><small>Not part of the current connected-services build</small></span><span class="status soon">Unavailable</span></div>
+    <p class="notice">A status label is not a live connection. File-based wearable imports are available in Body Growth; direct account synchronization is not yet implemented.</p>
+  </div>
+</details></section>
+
+<div class="group-label">Notifications</div>
+<section class="group"><details>
   <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="#17253a"/><circle cx="15" cy="12" r="2" fill="#17253a"/><circle cx="10" cy="18" r="2" fill="#17253a"/></svg></span><span class="item-copy"><b>App preferences</b><small>Language, appearance and measurement system</small></span><span class="chev">›</span></summary>
   <div class="panel">
     <div class="field"><label for="language">App language</label><select id="language"><option value="en">English</option><option value="km" disabled>Khmer · Coming soon</option></select><span class="tiny">English is available now. Khmer localization is planned; this selector will not change module content yet.</span></div>
@@ -78,10 +118,10 @@ button,a,summary{-webkit-tap-highlight-color:transparent}.item{transition:backgr
 </details>
 </section>
 
-<div class="group-label">Your experience</div>
+<div class="group-label">Mini-app preferences</div>
 <section class="group">
 <details>
-  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H20v17H7.5A3.5 3.5 0 0 0 4 22z"/><path d="M4 5.5v13A3.5 3.5 0 0 1 7.5 15H20"/></svg></span><span class="item-copy"><b>Reading & Learning</b><small>AI provider, voice, reading and saved ideas</small></span><span class="chev">›</span></summary>
+  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H20v17H7.5A3.5 3.5 0 0 0 4 22z"/><path d="M4 5.5v13A3.5 3.5 0 0 1 7.5 15H20"/></svg></span><span class="item-copy"><b>Reading & Learning</b><small>Topics, reading voice, display and saved ideas</small></span><span class="chev">›</span></summary>
   <div class="panel"><p>Reading has its own controls for AI connections, voice selection, audio playback and saved ideas. Open the module to manage those settings.</p><div class="actions"><a class="action" href="./reading.html">Open Reading & Learning ↗</a></div></div>
 </details>
 <details>
@@ -101,15 +141,14 @@ button,a,summary{-webkit-tap-highlight-color:transparent}.item{transition:backgr
 <details>
   <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="item-copy"><b>Notifications</b><small>Reminders and personal growth check-ins</small></span><span class="chev">›</span></summary>
   <div class="panel"><p>Scheduled reminders and a unified notification centre are planned. No reminders are being sent by this version.</p><span class="status soon">Coming in a future update</span></div>
-</details>
-</section>
+</details></section>
 
 <div class="group-label">Privacy & data</div>
 <section class="group">
 <details>
   <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg></span><span class="item-copy"><b>Privacy & security</b><small>Understand where your information is stored</small></span><span class="chev">›</span></summary>
   <div class="panel">
-    <p><b>Local-first storage.</b> Your profile, Reading library and Body Growth records are stored in this browser on this device. There is no WisdomScroll account or cloud sync in this release.</p>
+    <p><b>Shared local profile.</b> Your WisdomScroll profile and Body Growth records are stored in this browser on this device. Reading has a separate optional sync service for Reading library data only; it is not a platform-wide WisdomScroll account.</p>
     <p><b>AI providers.</b> When you use AI features, the relevant prompt or content is sent to the AI provider configured in Reading. Review that provider's privacy terms before sending sensitive information.</p>
     <p><b>API credentials.</b> Reading's current browser-based AI connection stores provider credentials in browser storage. This is not equivalent to encrypted credential storage. Avoid using personal API keys on shared devices, and remove them in Reading settings when no longer needed.</p>
     <p><b>Backups.</b> Export files can contain personal and health-related records. Keep them somewhere private.</p>
@@ -132,11 +171,11 @@ button,a,summary{-webkit-tap-highlight-color:transparent}.item{transition:backgr
 </details>
 </section>
 
-<div class="group-label">About</div>
+<div class="group-label">About & support</div>
 <section class="group">
 <details>
   <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><span class="item-copy"><b>About WisdomScroll</b><small>Product information and version</small></span><span class="chev">›</span></summary>
-  <div class="panel"><p><b>WisdomScroll</b> is a personal growth hub for learning, fitness and everyday progress.</p><div class="service"><span><b>Application</b><small>WisdomScroll Web App</small></span><span class="tiny">Phase 2.3 · Refined edition</span></div><div class="service"><span><b>Architecture</b><small>Installable browser application</small></span><span class="tiny">PWA</span></div><div class="actions"><a class="action secondary" href="https://github.com/jirojrm-cyber/wisdomscroll" target="_blank" rel="noopener">GitHub repository ↗</a></div></div>
+  <div class="panel"><p><b>WisdomScroll</b> is a personal growth hub for learning, fitness and everyday progress.</p><div class="service"><span><b>Application</b><small>WisdomScroll Web App</small></span><span class="tiny">Phase 3.0 · Unified platform</span></div><div class="service"><span><b>Architecture</b><small>Installable browser application</small></span><span class="tiny">PWA</span></div><div class="actions"><a class="action secondary" href="https://github.com/jirojrm-cyber/wisdomscroll" target="_blank" rel="noopener">GitHub repository ↗</a></div></div>
 </details>
 <details>
   <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.2 1.8c-1.1 1-1.7 1.3-1.7 2.7M12 17h.01"/></svg></span><span class="item-copy"><b>Help & feedback</b><small>Report a problem or suggest an improvement</small></span><span class="chev">›</span></summary>
