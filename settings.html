@@ -67,6 +67,16 @@ button,a,summary{-webkit-tap-highlight-color:transparent}.item{transition:backgr
 .signed-in-line b{font-size:12px;overflow-wrap:anywhere}
 @media(max-width:520px){.local-pill{white-space:normal;text-align:center}.profile-card{gap:12px}.profile-copy h2{font-size:19px}.account-group .panel{padding:14px}}
 
+
+/* Compact account disclosure: identity stays visible in the profile card; controls open on demand. */
+.account-summary{min-height:72px;padding:13px 15px}
+.account-summary .item-copy small{max-width:100%;overflow-wrap:anywhere}
+.account-group .panel{padding:17px 18px 18px}
+.account-group .field{margin:10px 0}
+.account-group .field input{min-height:46px}
+.account-group[open]>.account-summary{background:#ffffff05;border-bottom:1px solid var(--line)}
+.account-summary:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
+@media(max-width:520px){.account-group .panel{padding:14px}.account-summary{gap:11px}.account-summary .iconbox{width:35px;height:35px;flex-basis:35px}}
 </style>
 </head>
 <body>
@@ -79,8 +89,13 @@ button,a,summary{-webkit-tap-highlight-color:transparent}.item{transition:backgr
   <div class="profile-copy"><h2 id="profile-name">Your profile</h2><p id="profile-email">Personal growth workspace · This device</p></div>
   <span class="local-pill" id="account-pill">LOCAL PROFILE</span>
 </section>
-<div class="group-label">Account</div>
-<section class="group account-group" id="account-group" aria-label="WisdomScroll account">
+<div class="group-label">Account &amp; sync</div>
+<details class="group account-group" id="account-group">
+  <summary class="item account-summary" aria-controls="account-signed-out account-signed-in">
+    <span class="iconbox"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.4 3-5 7-5s6.3 1.6 7 5"/></svg></span>
+    <span class="item-copy"><b>Manage account</b><small id="account-summary-copy">Sign in to sync your identity across devices</small></span>
+    <span class="chev" aria-hidden="true">›</span>
+  </summary>
   <div class="panel" id="account-signed-out">
     <p>Sign in to use the same WisdomScroll identity on your other devices. Your profile name and picture sync with your account. Reading library sync uses this same account.</p>
     <div class="field"><label for="account-email">Email address</label><input id="account-email" type="email" autocomplete="username" autocapitalize="off" placeholder="you@example.com"></div>
@@ -95,7 +110,7 @@ button,a,summary{-webkit-tap-highlight-color:transparent}.item{transition:backgr
     <div class="actions"><button class="action secondary" id="account-signout" type="button">Sign out</button><a class="action" href="./reading.html">Open Reading & Learning ↗</a></div>
     <p class="auth-message" id="account-message-in" role="status" aria-live="polite"></p>
   </div>
-</section>
+</details>
 
 <div class="stats">
   <div class="stat"><b>02</b><span>Active modules</span></div>
@@ -240,9 +255,10 @@ function renderProfile(){
  $('language').value=settings.preferences.language||'en';$('units').value='metric';
 }
 function renderAccount(){
- var signed=!!accountSession;
+ var signed=!!accountSession,email=(accountUser&&accountUser.email)||accountSession&&accountSession.email||'';
  $('account-signed-out').hidden=signed;$('account-signed-in').hidden=!signed;
- if(signed){$('account-email-label').textContent=(accountUser&&accountUser.email)||accountSession.email||'Signed in';}
+ $('account-summary-copy').textContent=signed?'Connected · manage access and Reading sync':'Sign in to sync across devices';
+ if(signed){$('account-email-label').textContent=email||'Signed in';}
  ['account-signin','account-signup','account-forgot','account-signout'].forEach(function(id){if($(id))$(id).disabled=accountBusy;});
  renderProfile();
 }
@@ -412,7 +428,7 @@ $('clear-data').addEventListener('click',function(){
  toast('Local app data cleared. Returning home…');setTimeout(function(){location.href='./index.html';},900);
 });
 readSettings();renderProfile();updateStorage();initAccount();
-if(location.hash==='#account'){setTimeout(function(){$('account-group').scrollIntoView({behavior:'smooth',block:'center'});},150);}
+if(location.hash==='#account'){setTimeout(function(){$('account-group').open=true;$('account-group').scrollIntoView({behavior:'smooth',block:'center'});},150);}
 if(navigator.storage&&navigator.storage.estimate){navigator.storage.estimate().then(function(v){if(v&&typeof v.usage==='number'){$('storage-detail').textContent=prettyBytes(v.usage)+' browser storage';}}).catch(function(){});}
 if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){var wsRefreshing=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(wsRefreshing)return;wsRefreshing=true;window.location.reload();});window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(function(reg){return reg.update();}).catch(function(){});});}
 })();

@@ -23,6 +23,31 @@ canvas{width:100%;height:210px;display:block}.notice{font-size:11px;line-height:
 button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.field input:focus-visible,.field select:focus-visible{border-color:rgba(220,181,108,.8)}.btn,.action,.head-action,.back{transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}@media(hover:hover){.btn:not(:disabled):hover{background:#dcb56c18;border-color:var(--gold)}.btn.primary:hover{background:#e7c783}.action:hover,.head-action:hover{border-color:rgba(220,181,108,.65);background:#dcb56c18}.back:hover{background:#dcb56c18;color:var(--cream)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 @media(min-width:620px){#app{padding-left:26px;padding-right:26px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.actions{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Responsive header: keep the product name and title on one line on phones. */
+header{min-width:0}
+.back{flex:0 0 42px}
+.brand{min-width:0}
+.brand small{white-space:nowrap}
+.brand h1{white-space:nowrap;font-size:clamp(20px,3.5vw,26px);letter-spacing:-.02em}
+.head-action{flex:0 0 auto;white-space:nowrap;font-size:12px;padding:9px 10px}
+@media(max-width:480px){
+ header{gap:8px;padding:12px 0 14px}
+ .back{width:38px;height:38px;flex-basis:38px}
+ .brand small{font-size:8px;letter-spacing:.09em}
+ .brand h1{font-size:clamp(18px,5.5vw,22px)}
+ .head-action{font-size:11px;padding:8px 8px}
+}
+@media(max-width:360px){
+ header{gap:6px}
+ .brand h1{font-size:18px}
+ .head-action{font-size:10px;padding:7px 6px}
+}
+/* Prevent iOS date/number controls from overflowing their grid columns. */
+#weight-form .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+#weight-form .grid>.field{min-width:0;max-width:100%}
+#weight-form .grid input{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+#weight-form .grid .field:nth-child(3){grid-column:1/-1}
 </style></head>
 <body><div id="app">
 <header><button class="back" id="back" aria-label="Back to WisdomScroll home">‹</button><div class="brand"><small>WISDOMSCROLL · 3.0</small><h1>Body Growth</h1></div><a class="head-action" href="./settings.html" aria-label="Open main WisdomScroll settings">Settings</a><button class="head-action" id="export" aria-label="Export Body Growth data">Export ↗</button></header>
