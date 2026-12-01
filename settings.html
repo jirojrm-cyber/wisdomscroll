@@ -308,6 +308,8 @@ async function signIn(create){
   setSession(d);await prepareReadingVault(password);
   accountUser=await apiAsUser('/auth/v1/user');
   applyCloudProfile(accountUser);
+  var cloudMeta=accountUser.user_metadata||{};
+  if(!cloudMeta.wisdomscroll_display_name&&!cloudMeta.wisdomscroll_avatar&&(settings.profile.displayName||settings.profile.avatarData))await saveCloudProfile();
   $('account-password').value='';
   setAccountMessage(create?'Your WisdomScroll account is ready.':'Signed in successfully.',false);
  }catch(e){setAccountMessage(authError(e),true);}
@@ -342,7 +344,7 @@ async function saveCloudProfile(){
 }
 function compressAvatar(file){
  return new Promise(function(resolve,reject){
-  if(!file||!/^image\\//.test(file.type)){reject(new Error('Choose an image file.'));return;}
+  if(!file||file.type.indexOf('image/')!==0){reject(new Error('Choose an image file.'));return;}
   var reader=new FileReader();
   reader.onerror=function(){reject(new Error('Could not read that image.'));};
   reader.onload=function(){
@@ -375,7 +377,7 @@ $('account-signin').addEventListener('click',function(){signIn(false);});
 $('account-signup').addEventListener('click',function(){signIn(true);});
 $('account-forgot').addEventListener('click',async function(){
  var email=$('account-email').value.trim().toLowerCase();
- if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){setAccountMessage('Enter your email address first.',true);return;}
+ if(!(email.indexOf('@')>0&&email.split('@')[1].indexOf('.')>0&&!email.includes(' '))){setAccountMessage('Enter your email address first.',true);return;}
  try{var target=location.origin+location.pathname.replace('settings.html','reading.html');await api('/auth/v1/recover?redirect_to='+encodeURIComponent(target),{method:'POST',body:{email:email}});setAccountMessage('If this email belongs to an account, a password reset link has been sent. Open it to reset your password.',false);}
  catch(e){setAccountMessage(authError(e),true);}
 });
