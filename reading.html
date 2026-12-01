@@ -623,6 +623,14 @@ html[data-motion="reduced"] #listen-btn svg { animation: none; }
 @media (prefers-reduced-motion: reduce) { .player, .pl-dot { animation: none !important; } }
 html[data-motion="reduced"] .player, html[data-motion="reduced"] .pl-dot { animation: none !important; }
 
+
+/* Account access is centralized in the mother app. Keep the existing sync engine, not a second login screen. */
+.spage[data-page="account"] #acct-out .field,
+.spage[data-page="account"] #acct-out .actions,
+.spage[data-page="account"] #acct-out .note.small,
+.spage[data-page="account"] #acct-forgot,
+.spage[data-page="account"] #acct-password,
+.spage[data-page="account"] #acct-signout{display:none!important}
 </style>
 </head>
 <body>
@@ -752,7 +760,7 @@ html[data-motion="reduced"] .player, html[data-motion="reduced"] .pl-dot { anima
                 <div class="pname" id="acct-name"></div>
                 <div class="note" id="acct-sub"></div>
               </div>
-              <p class="note">Your saved ideas, collections, topics and API keys stay in sync on all your devices. Signing out removes your keys from this device.</p>
+              <p class="note">Your Reading library, collections and preferences sync through your WisdomScroll account. Manage your account and password from the main app settings.</p>
               <div class="actions">
                 <button type="button" class="btn" id="acct-sync">Sync now</button>
                 <button type="button" class="btn" id="acct-password">Change password</button>
