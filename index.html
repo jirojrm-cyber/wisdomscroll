@@ -47,9 +47,9 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;ba
   <a class="profile-link" href="./settings.html" aria-label="Open Profile and Settings" title="Profile & Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.4 3-5 7-5s6.3 1.6 7 5"/></svg></a>
 </header>
 <section class="hero">
-  <div class="eyebrow">A PERSONAL GROWTH COMPANION</div>
-  <h1 id="welcome-title">Become better,<br>one day at a time.</h1>
-  <p>Build a stronger mind, a healthier body and a more intentional life. Small actions, repeated with purpose, shape who you become.</p>
+  <div class="eyebrow" id="welcome-eyebrow">A PERSONAL GROWTH COMPANION</div>
+  <h1 id="welcome-title">Build better habits.<br>Compound your growth.</h1>
+  <p>A personal platform for learning, health, discipline and intentional living. Small choices, repeated daily, shape who you become.</p>
   <div class="hero-foot">Your next chapter starts here</div>
 </section>
 <div class="section-head"><div class="section">Choose where to grow today</div><span class="count">02 ACTIVE EXPERIENCES</span></div>
@@ -75,11 +75,11 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;ba
   <span class="symbol" aria-hidden="true">↗</span><span class="tile-copy"><b>My Growth</b><small>See your progress across every part of your life.</small><span class="status">Coming soon</span></span>
 </button>
 </section>
-<p class="foot">ONE APP · MANY WAYS TO GROW</p><p class="version">WISDOMSCROLL · PHASE 2.1</p>
+<p class="foot">ONE APP · MANY WAYS TO GROW</p><p class="version">WISDOMSCROLL · PHASE 2.2</p>
 </main>
 <script>
 (function(){
-try{var s=JSON.parse(localStorage.getItem('wisdomscroll.settings.v1')||'null'),name=s&&s.profile&&s.profile.displayName;if(name){document.getElementById('welcome-title').innerHTML='Welcome back,<br>'+String(name).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];})+'.';}}catch(e){}
+try{var s=JSON.parse(localStorage.getItem('wisdomscroll.settings.v1')||'null'),name=s&&s.profile&&s.profile.displayName;if(name){document.getElementById('welcome-eyebrow').textContent='WELCOME BACK, '+String(name).toUpperCase();}}catch(e){}
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}
 })();
 </script>
