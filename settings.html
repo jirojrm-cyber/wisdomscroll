@@ -163,7 +163,7 @@ button,a,summary{-webkit-tap-highlight-color:transparent}.item{transition:backgr
 <details>
   <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg></span><span class="item-copy"><b>Privacy & security</b><small>Understand where your information is stored</small></span><span class="chev">›</span></summary>
   <div class="panel">
-    <p><b>WisdomScroll account.</b> Your account uses Supabase authentication. Your display name and profile picture sync through your account. Reading library data can sync through the same sign-in. Body Growth records are currently stored locally on each device and are not yet cloud-synced.</p>
+    <p><b>WisdomScroll account.</b> Account sign-in is handled by Supabase. Your email is used for authentication and password recovery; your display name and compressed profile picture are stored in account metadata so they can appear on other devices. The browser stores the active sign-in session locally. Reading library data can sync through the same account. Body Growth records are currently stored locally on each device and are not yet cloud-synced.</p>
     <p><b>AI providers.</b> When you use AI features, the relevant prompt or content is sent to the AI provider configured in Reading. Review that provider's privacy terms before sending sensitive information.</p>
     <p><b>API credentials.</b> Reading's current browser-based AI connection stores provider credentials in browser storage. This is not equivalent to encrypted credential storage. Avoid using personal API keys on shared devices, and remove them in Reading settings when no longer needed.</p>
     <p><b>Backups.</b> Export files can contain personal and health-related records. Keep them somewhere private.</p>
@@ -297,8 +297,10 @@ function authError(e){
 }
 async function signIn(create){
  if(accountBusy)return;
- var email=$('account-email').value.trim().toLowerCase(),password=$('account-password').value;
- if(!(email.indexOf('@')>0&&email.split('@')[1].indexOf('.')>0&&!email.includes(' '))){setAccountMessage('Enter a valid email address.',true);return;}
+ var typed=$('account-email').value.trim().toLowerCase(),email=typed,password=$('account-password').value,legacyName=false;
+ if(email.indexOf('@')<0&&/^[a-z0-9][a-z0-9._-]{2,29}$/.test(email)){email=email+'@jirojrm-cyber.github.io';legacyName=true;}
+ if(!(email.indexOf('@')>0&&email.split('@')[1].indexOf('.')>0&&!email.includes(' '))){setAccountMessage('Enter a valid email address or your previous username.',true);return;}
+ if(create&&legacyName){setAccountMessage('New accounts require an email address. Use your email to create an account.',true);return;}
  if(password.length<(create?8:6)){setAccountMessage(create?'Use a password with at least 8 characters.':'Enter your password.',true);return;}
  if(!window.crypto||!crypto.subtle){setAccountMessage('This browser does not support the secure account setup required for cross-device sync.',true);return;}
  accountBusy=true;renderAccount();setAccountMessage(create?'Creating your account…':'Signing in…',false);
@@ -376,7 +378,8 @@ $('save-preferences').addEventListener('click',function(){settings.preferences.l
 $('account-signin').addEventListener('click',function(){signIn(false);});
 $('account-signup').addEventListener('click',function(){signIn(true);});
 $('account-forgot').addEventListener('click',async function(){
- var email=$('account-email').value.trim().toLowerCase();
+ var typed=$('account-email').value.trim().toLowerCase(),email=typed;
+ if(email.indexOf('@')<0&&/^[a-z0-9][a-z0-9._-]{2,29}$/.test(email)){setAccountMessage('Password reset for older username accounts is not available by email. Contact support or use the email linked to the account.',true);return;}
  if(!(email.indexOf('@')>0&&email.split('@')[1].indexOf('.')>0&&!email.includes(' '))){setAccountMessage('Enter your email address first.',true);return;}
  try{var target=location.origin+location.pathname.replace('settings.html','reading.html');await api('/auth/v1/recover?redirect_to='+encodeURIComponent(target),{method:'POST',body:{email:email}});setAccountMessage('If this email belongs to an account, a password reset link has been sent. Open it to reset your password.',false);}
  catch(e){setAccountMessage(authError(e),true);}
