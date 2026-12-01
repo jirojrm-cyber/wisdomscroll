@@ -1,5 +1,5 @@
 /* WisdomScroll app shell: cache every module separately for offline navigation. */
-const SHELL = "wisdomscroll-shell-v10";
+const SHELL = "wisdomscroll-shell-v11";
 const FONTS = "wisdomscroll-fonts-v1";
 const FILES = [
   "./", "index.html", "settings.html", "reading.html", "body-growth.html", "home.html",
@@ -35,7 +35,7 @@ self.addEventListener("fetch", (event) => {
     if (req.mode === "navigate") {
       // Network first, then the exact saved page; fall back to the module hub.
       event.respondWith(
-        fetch(req).then((res) => {
+        fetch(req, { cache: "no-store" }).then((res) => {
           if (res.ok) {
             const copy = res.clone();
             caches.open(SHELL).then((cache) => cache.put(req, copy));
