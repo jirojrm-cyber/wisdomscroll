@@ -224,7 +224,7 @@ $('clear-data').addEventListener('click',function(){
 });
 readSettings();renderProfile();updateStorage();
 if(navigator.storage&&navigator.storage.estimate){navigator.storage.estimate().then(function(v){if(v&&typeof v.usage==='number'){$('storage-detail').textContent=prettyBytes(v.usage)+' browser storage';}}).catch(function(){});}
-if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}
+if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){var wsRefreshing=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(wsRefreshing)return;wsRefreshing=true;window.location.reload();});window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(function(reg){return reg.update();}).catch(function(){});});}
 })();
 </script>
 </body>

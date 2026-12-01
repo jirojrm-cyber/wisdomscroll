@@ -203,7 +203,7 @@ function renderProfile(){
 document.querySelectorAll('.bottom-nav [data-view], [data-go]').forEach(function(b){b.addEventListener('click',function(){var id=b.getAttribute('data-view')||b.getAttribute('data-go');if(id)showView(id);});});
 window.addEventListener('storage',function(e){if(e.key==='wisdomscroll.settings.v1')renderProfile();});
 renderProfile();
-if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}
+if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){var wsRefreshing=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(wsRefreshing)return;wsRefreshing=true;window.location.reload();});window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(function(reg){return reg.update();}).catch(function(){});});}
 })();
 </script>
 </body>
