@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1423">
+<meta name="description" content="Manage your WisdomScroll profile, preferences, privacy and personal data.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Profile & Settings · WisdomScroll</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1423;--panel:#121e30;--panel2:#18263a;--cream:#f4ecdc;--muted:#a5b0c0;--gold:#d9b777;--line:#ffffff18;--green:#82c9a0;--blue:#91b8df;font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(65% 34% at 50% 0%,#273a54 0,transparent 75%),var(--bg);color:var(--cream);padding:env(safe-area-inset-top) 18px calc(32px + env(safe-area-inset-bottom))}
+button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.wrap{width:min(100%,760px);margin:auto}
+.topbar{height:68px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{font-size:11px;letter-spacing:.2em;font-weight:800;color:var(--gold)}.back{border:1px solid var(--line);background:#ffffff08;color:var(--cream);border-radius:99px;padding:9px 13px;font-size:12px}
+.intro{padding:28px 0 18px}.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--gold);font-weight:800}.intro h1{font:clamp(32px,7vw,43px)/1.08 Georgia,serif;margin:9px 0 8px}.intro p{margin:0;color:var(--muted);font-size:13px;line-height:1.65;max-width:540px}
+.profile-card{position:relative;overflow:hidden;display:flex;align-items:center;gap:15px;padding:20px;border:1px solid #d9b77742;border-radius:22px;background:linear-gradient(120deg,#263750 0%,#17253a 58%,#202b3d 100%);box-shadow:0 18px 44px #0003}
+.profile-card:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #d9b77725;border-radius:50%;right:-75px;top:-110px;box-shadow:0 0 0 18px #d9b77708,0 0 0 38px #d9b77706}
+.avatar{width:58px;height:58px;flex:0 0 58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#e7c98f,#b78d4e);color:#182438;font:25px Georgia,serif;box-shadow:0 6px 20px #0003}
+.profile-copy{position:relative;z-index:1;min-width:0;flex:1}.profile-copy h2{font:22px Georgia,serif;margin:0 0 5px}.profile-copy p{font-size:11px;color:#c1c9d5;margin:0}.local-pill{position:relative;z-index:1;white-space:nowrap;border:1px solid #a8d5b74d;color:#a8d5b7;background:#a8d5b710;padding:6px 9px;border-radius:99px;font-size:9px;letter-spacing:.08em;text-transform:uppercase}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:13px 0 26px}.stat{border:1px solid var(--line);background:#ffffff07;border-radius:14px;padding:12px}.stat b{display:block;font:18px Georgia,serif;color:var(--gold);margin-bottom:3px}.stat span{font-size:10px;color:var(--muted)}
+.group-label{font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);font-weight:800;margin:22px 3px 9px}
+.group{border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#142135,#111c2c);overflow:hidden}
+.item{display:flex;align-items:center;gap:13px;padding:15px 15px;min-height:67px;border-bottom:1px solid var(--line);cursor:pointer;list-style:none}
+.item:last-child{border-bottom:0}.item::-webkit-details-marker{display:none}
+.iconbox{width:37px;height:37px;flex:0 0 37px;border-radius:12px;display:grid;place-items:center;background:#d9b77712;color:var(--gold)}
+.iconbox svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.item-copy{flex:1;min-width:0}.item-copy b{font-size:13px;font-weight:650;display:block}.item-copy small{display:block;color:var(--muted);font-size:10px;line-height:1.5;margin-top:3px}
+.chev{color:#8290a3;font-size:20px;transition:transform .18s}details[open]>.item .chev{transform:rotate(90deg)}
+.panel{padding:15px 16px 17px;background:#0e1929;border-bottom:1px solid var(--line)}.panel p{color:var(--muted);font-size:11px;line-height:1.65;margin:0 0 12px}.panel p:last-child{margin-bottom:0}
+.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:11px;color:#d8d2c7;font-weight:650}.field input,.field select{width:100%;border:1px solid #ffffff20;background:#17253a;color:var(--cream);border-radius:11px;padding:12px;font-size:13px;outline:none}.field input:focus,.field select:focus{border-color:#d9b777a0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.muted{color:var(--muted)}.tiny{font-size:10px;color:var(--muted);line-height:1.55}
+.action{border:1px solid #d9b77765;background:#d9b77716;color:#f0d7a5;border-radius:11px;padding:10px 13px;font-size:11px;font-weight:750}.action.secondary{border-color:var(--line);background:#ffffff08;color:var(--cream)}.action.danger{border-color:#d7838360;background:#d7838310;color:#efa4a4}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.status{display:inline-flex;align-items:center;gap:6px;border:1px solid #ffffff18;border-radius:99px;padding:5px 8px;font-size:9px;color:var(--muted);white-space:nowrap}.status:before{content:"";width:6px;height:6px;border-radius:50%;background:#7b8798}.status.good{color:#a8d5b7;border-color:#a8d5b733}.status.good:before{background:#82c9a0}.status.soon{color:#d8c49e;border-color:#d9b77735}.status.soon:before{background:#d9b777}
+.service{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.service:last-child{border:0}.service b{font-size:11px}.service small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.notice{border:1px solid #d9b77735;background:#d9b7770b;border-radius:12px;padding:11px 12px;color:#d7c7a8;font-size:10px;line-height:1.6;margin-top:12px}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#f4ecdc;color:#152033;border-radius:99px;padding:11px 16px;font-size:11px;font-weight:750;box-shadow:0 8px 30px #0005;transition:.2s;z-index:20;max-width:calc(100vw - 30px);text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+.foot{text-align:center;color:#718096;font-size:9px;letter-spacing:.16em;margin:27px 0 4px}
+@media(max-width:420px){body{padding-left:14px;padding-right:14px}.local-pill{font-size:8px}.profile-card{padding:16px}.stats{gap:7px}.stat{padding:10px}.stat b{font-size:16px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="topbar"><a class="back" href="./index.html">← Home</a><div class="brand">WISDOMSCROLL</div><span style="width:62px"></span></header>
+<section class="intro"><div class="eyebrow">YOUR PERSONAL SPACE</div><h1>Profile & Settings</h1><p>One place to manage your identity, preferences, connected experiences and personal data.</p></section>
+<section class="profile-card" aria-label="Local profile">
+  <div class="avatar" id="avatar">W</div>
+  <div class="profile-copy"><h2 id="profile-name">Your profile</h2><p>Personal growth workspace · This device</p></div>
+  <span class="local-pill">Local profile</span>
+</section>
+<div class="stats">
+  <div class="stat"><b>02</b><span>Active modules</span></div>
+  <div class="stat"><b id="storage-size">—</b><span>Local data used</span></div>
+  <div class="stat"><b>01</b><span>Personal profile</span></div>
+</div>
+
+<div class="group-label">Account</div>
+<section class="group">
+<details open>
+  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.4 3-5 7-5s6.3 1.6 7 5"/></svg></span><span class="item-copy"><b>Personal information</b><small>Your display name and personal preferences</small></span><span class="chev">›</span></summary>
+  <div class="panel">
+    <p>This is a local profile, not an online account. Your details stay in this browser unless you export and share a backup.</p>
+    <div class="field"><label for="display-name">Display name</label><input id="display-name" maxlength="40" autocomplete="nickname" placeholder="What should WisdomScroll call you?"></div>
+    <div class="actions"><button class="action" id="save-profile" type="button">Save profile</button></div>
+  </div>
+</details>
+<details>
+  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="#17253a"/><circle cx="15" cy="12" r="2" fill="#17253a"/><circle cx="10" cy="18" r="2" fill="#17253a"/></svg></span><span class="item-copy"><b>App preferences</b><small>Language, appearance and measurement system</small></span><span class="chev">›</span></summary>
+  <div class="panel">
+    <div class="field"><label for="language">App language</label><select id="language"><option value="en">English</option><option value="km" disabled>Khmer · Coming soon</option></select><span class="tiny">English is available now. Khmer localization is planned; this selector will not change module content yet.</span></div>
+    <div class="field"><label for="units">Measurement system</label><select id="units"><option value="metric">Metric · kg, cm, km</option></select><span class="tiny">Metric is the current supported system across Body Growth.</span></div>
+    <div class="field"><label>Appearance</label><div class="row"><span class="tiny">Midnight navy · Warm gold</span><span class="status good">Current theme</span></div></div>
+    <div class="actions"><button class="action" id="save-preferences" type="button">Save preferences</button></div>
+  </div>
+</details>
+</section>
+
+<div class="group-label">Your experience</div>
+<section class="group">
+<details>
+  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H20v17H7.5A3.5 3.5 0 0 0 4 22z"/><path d="M4 5.5v13A3.5 3.5 0 0 1 7.5 15H20"/></svg></span><span class="item-copy"><b>Reading & Learning</b><small>AI provider, voice, reading and saved ideas</small></span><span class="chev">›</span></summary>
+  <div class="panel"><p>Reading has its own controls for AI connections, voice selection, audio playback and saved ideas. Open the module to manage those settings.</p><div class="actions"><a class="action" href="./reading.html">Open Reading & Learning ↗</a></div></div>
+</details>
+<details>
+  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><path d="m6 4 4 4-4 4-4-4zM18 12l4 4-4 4-4-4z"/><path d="m10 8 4 8M14 8l-4 8"/></svg></span><span class="item-copy"><b>Body Growth</b><small>Fitness goals, nutrition, workouts and measurements</small></span><span class="chev">›</span></summary>
+  <div class="panel"><p>Body measurements, fat-loss goals, workouts, meals and activity records remain managed inside Body Growth.</p><div class="actions"><a class="action" href="./body-growth.html">Open Body Growth ↗</a></div></div>
+</details>
+<details>
+  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 9h8M8 13h5"/></svg></span><span class="item-copy"><b>Connected services</b><small>Wearables and external platforms</small></span><span class="chev">›</span></summary>
+  <div class="panel">
+    <div class="service"><span><b>Wearable data imports</b><small>Apple Health exports and compatible activity files</small></span><span class="status good">File import</span></div>
+    <div class="service"><span><b>Live Apple Health / Health Connect sync</b><small>Requires a native integration</small></span><span class="status soon">Not connected</span></div>
+    <div class="service"><span><b>Garmin / Fitbit live sync</b><small>Provider authorization is not configured</small></span><span class="status soon">Not connected</span></div>
+    <div class="service"><span><b>Spotify playlist playback</b><small>Not part of the current connected-services build</small></span><span class="status soon">Unavailable</span></div>
+    <p class="notice">A status label is not a live connection. File-based wearable imports are available in Body Growth; direct account synchronization is not yet implemented.</p>
+  </div>
+</details>
+<details>
+  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="item-copy"><b>Notifications</b><small>Reminders and personal growth check-ins</small></span><span class="chev">›</span></summary>
+  <div class="panel"><p>Scheduled reminders and a unified notification centre are planned. No reminders are being sent by this version.</p><span class="status soon">Coming in a future update</span></div>
+</details>
+</section>
+
+<div class="group-label">Privacy & data</div>
+<section class="group">
+<details>
+  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg></span><span class="item-copy"><b>Privacy & security</b><small>Understand where your information is stored</small></span><span class="chev">›</span></summary>
+  <div class="panel">
+    <p><b>Local-first storage.</b> Your profile, Reading library and Body Growth records are stored in this browser on this device. There is no WisdomScroll account or cloud sync in this release.</p>
+    <p><b>AI providers.</b> When you use AI features, the relevant prompt or content is sent to the AI provider configured in Reading. Review that provider's privacy terms before sending sensitive information.</p>
+    <p><b>API credentials.</b> Reading's current browser-based AI connection stores provider credentials in browser storage. This is not equivalent to encrypted credential storage. Avoid using personal API keys on shared devices, and remove them in Reading settings when no longer needed.</p>
+    <p><b>Backups.</b> Export files can contain personal and health-related records. Keep them somewhere private.</p>
+  </div>
+</details>
+<details>
+  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg></span><span class="item-copy"><b>Data & backup</b><small>Export, restore or clear your local information</small></span><span class="chev">›</span></summary>
+  <div class="panel">
+    <p>Export includes your shared profile, Reading library/settings and Body Growth records. AI provider credentials and temporary audio cache are excluded.</p>
+    <div class="row"><span class="tiny">Estimated local browser storage</span><b id="storage-detail" style="font-size:11px">Calculating…</b></div>
+    <div class="actions">
+      <button class="action" id="export-data" type="button">Export backup</button>
+      <button class="action secondary" id="import-trigger" type="button">Restore backup</button>
+      <input id="import-file" type="file" accept="application/json,.json" hidden>
+    </div>
+    <p class="tiny" id="backup-status" aria-live="polite" style="margin-top:10px">Keep a backup before clearing browser data or changing devices.</p>
+    <div class="notice">Restoring a backup replaces the corresponding saved app data on this device. It does not restore API keys or cached audio.</div>
+    <div class="actions"><button class="action danger" id="clear-data" type="button">Delete all local WisdomScroll data</button></div>
+  </div>
+</details>
+</section>
+
+<div class="group-label">About</div>
+<section class="group">
+<details>
+  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><span class="item-copy"><b>About WisdomScroll</b><small>Product information and version</small></span><span class="chev">›</span></summary>
+  <div class="panel"><p><b>WisdomScroll</b> is a personal growth hub for learning, fitness and everyday progress.</p><div class="service"><span><b>Application</b><small>WisdomScroll Web App</small></span><span class="tiny">Phase 2.1</span></div><div class="service"><span><b>Architecture</b><small>Installable browser application</small></span><span class="tiny">PWA</span></div><div class="actions"><a class="action secondary" href="https://github.com/jirojrm-cyber/wisdomscroll" target="_blank" rel="noopener">GitHub repository ↗</a></div></div>
+</details>
+<details>
+  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.2 1.8c-1.1 1-1.7 1.3-1.7 2.7M12 17h.01"/></svg></span><span class="item-copy"><b>Help & feedback</b><small>Report a problem or suggest an improvement</small></span><span class="chev">›</span></summary>
+  <div class="panel"><p>For issues and feature requests, use the project's GitHub repository. Include your browser and device details, but do not post API keys or personal health records.</p><div class="actions"><a class="action" href="https://github.com/jirojrm-cyber/wisdomscroll/issues" target="_blank" rel="noopener">Open feedback page ↗</a></div></div>
+</details>
+</section>
+<p class="foot">ONE APP · MANY WAYS TO GROW</p>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+'use strict';
+var SETTINGS_KEY='wisdomscroll.settings.v1';
+var EXPORT_KEYS=['wisdomscroll.settings.v1','wisdomscroll.v1','wisdomscroll.bodyGrowth.v1'];
+var $=function(id){return document.getElementById(id);};
+var settings={profile:{displayName:''},preferences:{language:'en',units:'metric'}};
+function readSettings(){try{var s=JSON.parse(localStorage.getItem(SETTINGS_KEY)||'null');if(s&&typeof s==='object'){settings.profile=Object.assign(settings.profile,s.profile||{});settings.preferences=Object.assign(settings.preferences,s.preferences||{});}}catch(e){}}
+function saveSettings(){try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));return true;}catch(e){toast('Could not save. Browser storage may be full.');return false;}}
+function toast(message){var el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(function(){el.classList.remove('show');},2600);}
+function initials(name){var words=String(name||'').trim().split(/\s+/).filter(Boolean);return words.length>1?(words[0][0]+words[words.length-1][0]).toUpperCase():(words[0]?words[0].slice(0,1).toUpperCase():'W');}
+function renderProfile(){var name=settings.profile.displayName||'Your profile';$('profile-name').textContent=name;$('avatar').textContent=initials(settings.profile.displayName);$('display-name').value=settings.profile.displayName||'';$('language').value=settings.preferences.language||'en';$('units').value='metric';}
+function storageBytes(){var n=0;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||'';if(k.indexOf('wisdomscroll')===0)n+=(k.length+(localStorage.getItem(k)||'').length)*2;}}catch(e){}return n;}
+function prettyBytes(n){if(n<1024)return n+' B';if(n<1048576)return(n/1024).toFixed(1)+' KB';return(n/1048576).toFixed(2)+' MB';}
+function updateStorage(){var b=storageBytes(),s=prettyBytes(b);$('storage-size').textContent=s;$('storage-detail').textContent=s;}
+function download(name,text){var blob=new Blob([text],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);}
+$('save-profile').addEventListener('click',function(){settings.profile.displayName=$('display-name').value.trim().slice(0,40);if(saveSettings()){renderProfile();updateStorage();toast('Profile saved on this device.');}});
+$('save-preferences').addEventListener('click',function(){settings.preferences.language=$('language').value;settings.preferences.units='metric';if(saveSettings()){toast('Preferences saved.');updateStorage();}});
+$('export-data').addEventListener('click',function(){
+ var data={};try{EXPORT_KEYS.forEach(function(k){var v=localStorage.getItem(k);if(v!==null)data[k]=JSON.parse(v);});}catch(e){toast('Could not read local data for backup.');return;}
+ var backup={app:'WisdomScroll',formatVersion:1,exportedAt:new Date().toISOString(),includedKeys:Object.keys(data),data:data,excluded:['AI provider API credentials','temporary audio cache']};
+ download('wisdomscroll-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(backup,null,2));
+ $('backup-status').textContent='Backup exported. Keep the JSON file somewhere private.';toast('WisdomScroll backup exported.');
+});
+$('import-trigger').addEventListener('click',function(){$('import-file').click();});
+$('import-file').addEventListener('change',function(){
+ var file=this.files&&this.files[0];if(!file)return;var reader=new FileReader();
+ reader.onload=function(){try{
+  var backup=JSON.parse(String(reader.result||''));if(!backup||backup.app!=='WisdomScroll'||backup.formatVersion!==1||!backup.data||typeof backup.data!=='object')throw new Error('This is not a supported WisdomScroll backup.');
+  if(!window.confirm('Restore this backup? The matching saved profile and module data on this device will be replaced.'))return;
+  EXPORT_KEYS.forEach(function(k){if(Object.prototype.hasOwnProperty.call(backup.data,k)){localStorage.setItem(k,JSON.stringify(backup.data[k]));}});
+  $('backup-status').textContent='Backup restored. Reloading your app data…';location.reload();
+ }catch(e){toast(e.message||'Could not restore this backup.');}finally{$('import-file').value='';}};
+ reader.onerror=function(){toast('Could not read that backup file.');};reader.readAsText(file);
+});
+$('clear-data').addEventListener('click',function(){
+ if(!window.confirm('Delete all WisdomScroll data stored in this browser? This includes your Reading library, Body Growth records, profile and saved AI provider credentials. Export a backup first if you may need this data.'))return;
+ try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i)||'';if(k.indexOf('wisdomscroll')===0)localStorage.removeItem(k);}}catch(e){toast('Some browser data could not be cleared.');return;}
+ try{if(window.indexedDB)indexedDB.deleteDatabase('wisdomscroll-audio');}catch(e){}
+ toast('Local app data cleared. Returning home…');setTimeout(function(){location.href='./index.html';},900);
+});
+readSettings();renderProfile();updateStorage();
+if(navigator.storage&&navigator.storage.estimate){navigator.storage.estimate().then(function(v){if(v&&typeof v.usage==='number'){$('storage-detail').textContent=prettyBytes(v.usage)+' browser storage';}}).catch(function(){});}
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}
+})();
+</script>
+</body>
+</html>
