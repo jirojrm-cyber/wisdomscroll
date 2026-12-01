@@ -11,7 +11,7 @@
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:radial-gradient(#d9b777 0.55px,transparent .55px);background-size:17px 17px;mask-image:linear-gradient(to bottom,black,transparent 75%)}
 .wrap{position:relative;max-width:820px;margin:auto}
 .topbar{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px}.brandmark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#e5c98e,#b68c4f);color:#172238;font:21px Georgia,serif;box-shadow:0 5px 18px #0003}.brandname{font-size:11px;letter-spacing:.2em;font-weight:850;color:var(--cream)}
+.brand{display:flex;align-items:center;gap:10px}.brandmark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#e5c98e,#b68c4f);color:#172238;font:21px Georgia,serif;box-shadow:0 5px 18px #0003}.brandmark svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.brandname{font-size:11px;letter-spacing:.2em;font-weight:850;color:var(--cream)}
 .profile-link{width:42px;height:42px;border:1px solid #d9b77770;border-radius:50%;display:grid;place-items:center;background:#d9b77712;color:var(--gold);text-decoration:none;transition:.18s}.profile-link:hover{background:#d9b77725;transform:translateY(-1px)}.profile-link svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.profile-link img{width:100%;height:100%;object-fit:cover;border-radius:50%}.profile-link.has-photo{overflow:hidden;padding:0;border-color:#d9b777a0}
 .hero{position:relative;overflow:hidden;margin:24px 0 26px;padding:29px 25px 25px;min-height:285px;display:flex;flex-direction:column;justify-content:center;border:1px solid #d9b77748;border-radius:25px;background-image:linear-gradient(90deg,rgba(7,14,24,.94) 0%,rgba(7,14,24,.76) 44%,rgba(7,14,24,.24) 100%),url("./assets/photo-my-growth.webp");background-size:cover;background-position:center 48%;box-shadow:0 22px 50px #0005}
 .hero:before{content:"";position:absolute;width:235px;height:235px;border:1px solid #d9b77728;border-radius:50%;right:-77px;top:-100px;box-shadow:0 0 0 18px #d9b77708,0 0 0 39px #d9b77706,0 0 0 65px #d9b77704}
@@ -80,7 +80,7 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 <body>
 <main class="wrap">
 <header class="topbar">
-  <div class="brand"><span class="brandmark">W</span><span class="brandname">WISDOMSCROLL</span></div>
+  <div class="brand"><span class="brandmark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 5.5c3.4-.9 6.2-.2 8.5 1.7v13c-2.3-1.9-5.1-2.6-8.5-1.7z"/><path d="M20.5 5.5c-3.4-.9-6.2-.2-8.5 1.7v13c2.3-1.9 5.1-2.6 8.5-1.7z"/></svg></span><span class="brandname">WISDOMSCROLL</span></div>
   <a class="profile-link" id="home-profile-link" href="./settings.html" aria-label="Open your profile and account settings" title="Profile & Account"><img id="home-avatar-image" alt="" hidden><svg id="home-avatar-fallback" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.4 3-5 7-5s6.3 1.6 7 5"/></svg></a>
 </header>
 
