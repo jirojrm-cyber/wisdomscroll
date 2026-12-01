@@ -36,6 +36,9 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-deco
 .notice{border:1px solid #d9b77735;background:#d9b7770b;border-radius:12px;padding:11px 12px;color:#d7c7a8;font-size:10px;line-height:1.6;margin-top:12px}
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#f4ecdc;color:#152033;border-radius:99px;padding:11px 16px;font-size:11px;font-weight:750;box-shadow:0 8px 30px #0005;transition:.2s;z-index:20;max-width:calc(100vw - 30px);text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
 .foot{text-align:center;color:#718096;font-size:9px;letter-spacing:.16em;margin:27px 0 4px}
+button,a,summary{-webkit-tap-highlight-color:transparent}.item{transition:background .18s ease}.item:focus-visible,.back:focus-visible,.action:focus-visible,.panel a:focus-visible,.field input:focus-visible,.field select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.field input,.field select{min-height:44px}.action{min-height:42px;display:inline-flex;align-items:center;justify-content:center;transition:background .18s ease,border-color .18s ease,transform .18s ease}.item:active{background:#d9b77710}
+@media(hover:hover){.item:hover{background:#ffffff08}.action:hover{background:#d9b77728;border-color:#d9b777a0;transform:translateY(-1px)}.back:hover{background:#ffffff12;border-color:#d9b77765}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 @media(max-width:420px){body{padding-left:14px;padding-right:14px}.local-pill{font-size:8px}.profile-card{padding:16px}.stats{gap:7px}.stat{padding:10px}.stat b{font-size:16px}}
 </style>
 </head>
@@ -133,7 +136,7 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-deco
 <section class="group">
 <details>
   <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><span class="item-copy"><b>About WisdomScroll</b><small>Product information and version</small></span><span class="chev">›</span></summary>
-  <div class="panel"><p><b>WisdomScroll</b> is a personal growth hub for learning, fitness and everyday progress.</p><div class="service"><span><b>Application</b><small>WisdomScroll Web App</small></span><span class="tiny">Phase 2.2 · Photo edition</span></div><div class="service"><span><b>Architecture</b><small>Installable browser application</small></span><span class="tiny">PWA</span></div><div class="actions"><a class="action secondary" href="https://github.com/jirojrm-cyber/wisdomscroll" target="_blank" rel="noopener">GitHub repository ↗</a></div></div>
+  <div class="panel"><p><b>WisdomScroll</b> is a personal growth hub for learning, fitness and everyday progress.</p><div class="service"><span><b>Application</b><small>WisdomScroll Web App</small></span><span class="tiny">Phase 2.3 · Refined edition</span></div><div class="service"><span><b>Architecture</b><small>Installable browser application</small></span><span class="tiny">PWA</span></div><div class="actions"><a class="action secondary" href="https://github.com/jirojrm-cyber/wisdomscroll" target="_blank" rel="noopener">GitHub repository ↗</a></div></div>
 </details>
 <details>
   <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.2 1.8c-1.1 1-1.7 1.3-1.7 2.7M12 17h.01"/></svg></span><span class="item-copy"><b>Help & feedback</b><small>Report a problem or suggest an improvement</small></span><span class="chev">›</span></summary>
