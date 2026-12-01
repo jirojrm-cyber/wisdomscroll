@@ -1,5 +1,5 @@
 /* WisdomScroll app shell: cache every module separately for offline navigation. */
-const SHELL = "wisdomscroll-shell-v15";
+const SHELL = "wisdomscroll-shell-v16";
 const FONTS = "wisdomscroll-fonts-v1";
 const FILES = [
   "./", "index.html", "settings.html", "reading.html", "body-growth.html", "home.html",
