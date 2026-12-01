@@ -40,49 +40,171 @@ button,a{-webkit-tap-highlight-color:transparent}.tile.active .symbol{transition
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 @media(max-width:390px){body{padding-left:14px;padding-right:14px}.hero{padding:24px 19px}.tile{min-height:178px;padding:14px}.tile b{font-size:19px}.art{right:-28px;opacity:.13}}
 @media(min-width:700px){.hero{padding:38px 38px 32px}.tile{min-height:205px;padding:20px}.grid{gap:16px}}
+
+/* WisdomScroll 3.0 — mother-app navigation and shared progress */
+body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+.wrap{max-width:920px}
+.app-view[hidden]{display:none!important}
+.view-intro{padding:25px 2px 17px}
+.view-intro .section{margin-bottom:9px}
+.view-intro h1{font:clamp(31px,6vw,43px)/1.08 Georgia,serif;letter-spacing:-.03em;margin:0 0 9px}
+.view-intro p{font-size:13px;color:var(--muted);line-height:1.65;margin:0;max-width:600px}
+.home-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 2px 12px}
+.text-link{border:1px solid #d9b77755;border-radius:99px;padding:8px 12px;color:var(--gold);font-size:11px;font-weight:750;text-decoration:none;background:#d9b7770b}
+.progress-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.metric-card{border:1px solid var(--line);border-radius:18px;padding:17px;background:linear-gradient(145deg,#17263a,#101b2b);min-width:0}
+.metric-card.wide{grid-column:1/-1}
+.metric-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+.metric-icon{width:36px;height:36px;border:1px solid #d9b77735;background:#d9b77712;color:var(--gold);border-radius:12px;display:grid;place-items:center;flex:none}
+.metric-icon svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.metric-value{font:clamp(25px,5vw,34px)/1.1 Georgia,serif;color:var(--cream);margin:15px 0 5px;overflow-wrap:anywhere}
+.metric-note{font-size:11px;color:var(--muted);line-height:1.55}
+.metric-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.metric-bottom b{font-size:12px;color:var(--gold)}
+.progress-track{height:7px;border-radius:99px;background:#ffffff17;overflow:hidden;margin-top:12px}
+.progress-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#b78d4e,#e8c983);width:0}
+.module-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.module-note{margin:18px 2px 0;color:var(--muted);font-size:11px;line-height:1.6}
+.bottom-nav{position:fixed;z-index:50;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,620px);padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;background:rgba(7,13,23,.94);border:1px solid #ffffff17;border-bottom:0;border-radius:20px 20px 0 0;backdrop-filter:blur(20px);box-shadow:0 -12px 35px #0003}
+.nav-item{min-width:0;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid transparent;border-radius:13px;background:transparent;color:#9daabc;text-decoration:none;font:600 10px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer}
+.nav-item svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav-item.active{color:var(--gold);background:#d9b77712;border-color:#d9b77722}
+.nav-item:focus-visible,.text-link:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(hover:hover){.nav-item:hover{background:#ffffff0a}.text-link:hover{background:#d9b77720}}
+@media(max-width:520px){.progress-grid,.module-list{grid-template-columns:1fr}.metric-card.wide{grid-column:auto}.hero{min-height:250px}.module-list .tile{min-height:178px}}
+@media(prefers-reduced-motion:reduce){.nav-item,.text-link{transition:none!important}}
+
 </style>
 </head>
+
 <body>
 <main class="wrap">
 <header class="topbar">
   <div class="brand"><span class="brandmark">W</span><span class="brandname">WISDOMSCROLL</span></div>
-  <a class="profile-link" href="./settings.html" aria-label="Open Profile and Settings" title="Profile & Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.4 3-5 7-5s6.3 1.6 7 5"/></svg></a>
+  <a class="profile-link" href="./settings.html" aria-label="Open your profile and global settings" title="Profile & Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.4 3-5 7-5s6.3 1.6 7 5"/></svg></a>
 </header>
-<section class="hero">
-  <div class="eyebrow" id="welcome-eyebrow">A PERSONAL GROWTH COMPANION</div>
-  <h1 id="welcome-title">Build better habits.<br>Compound your growth.</h1>
-  <p>A personal platform for learning, health, discipline and intentional living. Small choices, repeated daily, shape who you become.</p>
-  <div class="hero-foot">Your next chapter starts here</div>
+
+<section class="app-view" id="home-view" aria-label="Home">
+  <section class="hero">
+    <div class="eyebrow" id="welcome-eyebrow">A PERSONAL GROWTH COMPANION</div>
+    <h1 id="welcome-title">Build better habits.<br>Compound your growth.</h1>
+    <p>A personal platform for learning, health, discipline and intentional living. Small choices, repeated daily, shape who you become.</p>
+    <div class="hero-foot">Your next chapter starts here</div>
+  </section>
+  <div class="home-actions"><div class="section">Your experiences</div><button class="text-link" type="button" data-go="modules-view">Explore all modules →</button></div>
+  <section class="grid" aria-label="Active experiences">
+    <a class="tile active reading" href="./reading.html">
+      <span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H20v17H7.5A3.5 3.5 0 0 0 4 22z"/><path d="M4 5.5v13A3.5 3.5 0 0 1 7.5 15H20"/></svg></span>
+      <span class="tile-copy"><b>Reading & Learning</b><small>Discover ideas from great books. Read, listen, save and reflect.</small><span class="status">Available · Open experience</span></span>
+    </a>
+    <a class="tile active body" href="./body-growth.html">
+      <span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/></svg></span>
+      <span class="tile-copy"><b>Body Growth</b><small>Track fat loss, weight, nutrition, workouts and daily activity.</small><span class="status">Available · Open experience</span></span>
+    </a>
+  </section>
+  <div class="metric-bottom" style="margin:22px 2px 0"><span class="metric-note">Your progress is built from the records you add inside each experience.</span><button class="text-link" type="button" data-go="progress-view">View progress →</button></div>
 </section>
-<div class="section-head"><div class="section">Choose where to grow today</div><span class="count">02 ACTIVE EXPERIENCES</span></div>
-<section class="grid" aria-label="WisdomScroll modules">
-<a class="tile active reading" href="./reading.html">
-  <span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H20v17H7.5A3.5 3.5 0 0 0 4 22z"/><path d="M4 5.5v13A3.5 3.5 0 0 1 7.5 15H20"/></svg></span>
-  <span class="tile-copy"><b>Reading & Learning</b><small>Discover ideas from great books. Read, listen, save and reflect.</small><span class="status">Available · Open experience</span></span>
-</a>
-<a class="tile active body" href="./body-growth.html">
-  <span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/></svg></span>
-  <span class="tile-copy"><b>Body Growth</b><small>Track fat loss, weight, nutrition, workouts and daily activity.</small><span class="status">Available · Open experience</span></span>
-</a>
-<button class="tile disabled ai" type="button" disabled aria-disabled="true">
-  <span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.5a3 3 0 0 0-5.5 1.7A3.5 3.5 0 0 0 4 13a3 3 0 0 0 5 2.2M15 4.5a3 3 0 0 1 5.5 1.7A3.5 3.5 0 0 1 20 13a3 3 0 0 1-5 2.2M9 4.5a3 3 0 0 1 6 0M9 4.5v14a3 3 0 0 0 6 0v-14M12 8v3M9 13h3M15 13h-3"/></svg></span><span class="tile-copy"><b>AI Assistant</b><small>A personal thinking partner for decisions, reflection and learning.</small><span class="status">Coming soon</span></span>
-</button>
-<button class="tile disabled daily" type="button" disabled aria-disabled="true">
-  <span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h7"/></svg></span><span class="tile-copy"><b>Daily Life</b><small>Plan your day, manage tasks and build consistent routines.</small><span class="status">Coming soon</span></span>
-</button>
-<button class="tile disabled goals" type="button" disabled aria-disabled="true">
-  <span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2"/><path d="m15.5 8.5 4-4"/></svg></span><span class="tile-copy"><b>Goals & Habits</b><small>Turn long-term ambitions into measurable daily actions.</small><span class="status">Coming soon</span></span>
-</button>
-<button class="tile disabled growth" type="button" disabled aria-disabled="true">
-  <span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 19h18M5 16l5-5 3 3 6-8"/><path d="M14 6h5v5"/></svg></span><span class="tile-copy"><b>My Growth</b><small>See your progress across every part of your life.</small><span class="status">Coming soon</span></span>
-</button>
+
+<section class="app-view" id="progress-view" aria-label="Growth overview" hidden>
+  <div class="view-intro"><div class="section">Your personal dashboard</div><h1>Growth Overview</h1><p>A clear picture of your progress across the experiences you use. Only recorded data is shown—no invented scores.</p></div>
+  <div class="section-head"><div class="section">Reading & Learning</div><a class="text-link" href="./reading.html">Open module →</a></div>
+  <section class="progress-grid">
+    <article class="metric-card">
+      <div class="metric-top"><span>Ideas in your feed</span><span class="metric-icon"><svg viewBox="0 0 24 24"><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H20v17H7.5A3.5 3.5 0 0 0 4 22z"/><path d="M4 5.5v13A3.5 3.5 0 0 1 7.5 15H20"/></svg></span></div>
+      <div class="metric-value" id="reading-total">—</div><div class="metric-note">Knowledge cards currently stored on this device</div>
+    </article>
+    <article class="metric-card">
+      <div class="metric-top"><span>Saved ideas</span><span class="metric-icon"><svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg></span></div>
+      <div class="metric-value" id="reading-saved">—</div><div class="metric-note">Ideas you have bookmarked or liked</div>
+    </article>
+    <article class="metric-card wide">
+      <div class="metric-top"><span>AI ideas generated today</span><span class="metric-icon"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg></span></div>
+      <div class="metric-value" id="reading-today">—</div><div class="metric-note">Generation count from your Reading daily limit</div>
+    </article>
+  </section>
+
+  <div class="section-head" style="margin-top:27px"><div class="section">Body Growth</div><a class="text-link" href="./body-growth.html">Open module →</a></div>
+  <section class="progress-grid">
+    <article class="metric-card">
+      <div class="metric-top"><span>Current weight</span><span class="metric-icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M7 6h10M6 7l-3 6h6L6 7zm12 0-3 6h6l-3-6zM8 21h8"/></svg></span></div>
+      <div class="metric-value" id="body-weight">—</div><div class="metric-note" id="body-weight-note">Record your first measurement in Body Growth.</div>
+    </article>
+    <article class="metric-card">
+      <div class="metric-top"><span>Workout records</span><span class="metric-icon"><svg viewBox="0 0 24 24"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/></svg></span></div>
+      <div class="metric-value" id="body-workouts">—</div><div class="metric-note">Total workouts logged</div>
+    </article>
+    <article class="metric-card wide">
+      <div class="metric-top"><span>Fat-loss goal progress</span><span class="metric-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2"/></svg></span></div>
+      <div class="metric-value" id="body-goal">Set your goal</div><div class="metric-note" id="body-goal-note">Add your starting and target weights in Body Growth to see progress.</div>
+      <div class="progress-track" aria-label="Fat-loss goal progress"><i id="body-goal-bar"></i></div>
+    </article>
+    <article class="metric-card wide">
+      <div class="metric-top"><span>Today's activity</span><span class="metric-icon"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 3 8-9M15 5h6v6"/></svg></span></div>
+      <div class="metric-value" id="body-steps">—</div><div class="metric-note" id="body-activity-note">Daily steps appear here when you record or import activity.</div>
+    </article>
+  </section>
+  <p class="module-note" id="progress-updated" aria-live="polite">Progress is calculated from your locally stored module records.</p>
 </section>
-<p class="foot">ONE APP · MANY WAYS TO GROW</p><p class="version">WISDOMSCROLL · PHASE 2.3</p>
+
+<section class="app-view" id="modules-view" aria-label="All modules" hidden>
+  <div class="view-intro"><div class="section">The WisdomScroll ecosystem</div><h1>Your experiences</h1><p>Choose an area to work on. Each experience has its own tools and preferences while sharing your main WisdomScroll profile and platform settings.</p></div>
+  <section class="module-list" aria-label="All WisdomScroll modules">
+    <a class="tile active reading" href="./reading.html"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H20v17H7.5A3.5 3.5 0 0 0 4 22z"/><path d="M4 5.5v13A3.5 3.5 0 0 1 7.5 15H20"/></svg></span><span class="tile-copy"><b>Reading & Learning</b><small>Discover ideas from great books. Read, listen, save and reflect.</small><span class="status">Available · Open experience</span></span></a>
+    <a class="tile active body" href="./body-growth.html"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/></svg></span><span class="tile-copy"><b>Body Growth</b><small>Track fat loss, weight, nutrition, workouts and daily activity.</small><span class="status">Available · Open experience</span></span></a>
+    <button class="tile disabled ai" type="button" disabled aria-disabled="true"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.5a3 3 0 0 0-5.5 1.7A3.5 3.5 0 0 0 4 13a3 3 0 0 0 5 2.2M15 4.5a3 3 0 0 1 5.5 1.7A3.5 3.5 0 0 1 20 13a3 3 0 0 1-5 2.2M9 4.5a3 3 0 0 1 6 0M9 4.5v14a3 3 0 0 0 6 0v-14"/></svg></span><span class="tile-copy"><b>AI Assistant</b><small>A personal thinking partner for decisions, reflection and learning.</small><span class="status">Coming soon</span></span></button>
+    <button class="tile disabled daily" type="button" disabled aria-disabled="true"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h7"/></svg></span><span class="tile-copy"><b>Daily Life</b><small>Plan your day, manage tasks and build consistent routines.</small><span class="status">Coming soon</span></span></button>
+    <button class="tile disabled goals" type="button" disabled aria-disabled="true"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2"/></svg></span><span class="tile-copy"><b>Goals & Habits</b><small>Turn long-term ambitions into measurable daily actions.</small><span class="status">Coming soon</span></span></button>
+  </section>
+</section>
 </main>
+
+<nav class="bottom-nav" aria-label="WisdomScroll main navigation">
+  <button class="nav-item active" type="button" data-view="home-view" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-6h6v6"/></svg><span>Home</span></button>
+  <button class="nav-item" type="button" data-view="progress-view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h17M8 16v-4M13 16V8M18 16V3"/></svg><span>Progress</span></button>
+  <button class="nav-item" type="button" data-view="modules-view"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Modules</span></button>
+  <a class="nav-item" href="./settings.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Settings</span></a>
+</nav>
+
 <script>
 (function(){
-try{var s=JSON.parse(localStorage.getItem('wisdomscroll.settings.v1')||'null'),name=s&&s.profile&&s.profile.displayName;if(name){document.getElementById('welcome-eyebrow').textContent='WELCOME BACK, '+String(name).toUpperCase();}}catch(e){}
-if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}
+'use strict';
+var $=function(id){return document.getElementById(id);};
+function read(key){try{return JSON.parse(localStorage.getItem(key)||'null');}catch(e){return null;}}
+function showView(id){
+ document.querySelectorAll('.app-view').forEach(function(v){v.hidden=v.id!==id;});
+ document.querySelectorAll('.bottom-nav [data-view]').forEach(function(b){var on=b.getAttribute('data-view')===id;b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
+ if(id==='progress-view')renderProgress();
+ window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+function number(v){var x=Number(v);return Number.isFinite(x)?x:0;}
+function renderProgress(){
+ var rd=read('wisdomscroll.v1')||{},bd=read('wisdomscroll.bodyGrowth.v1')||{},today=new Date(),day=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+ var cards=Array.isArray(rd.cards)?rd.cards.length:0,saved=Math.max(Array.isArray(rd.saved)?rd.saved.length:0,Array.isArray(rd.liked)?rd.liked.length:0);
+ $('reading-total').textContent=cards?cards.toLocaleString():'0';$('reading-saved').textContent=saved.toLocaleString();
+ $('reading-today').textContent=number(rd.usage&&rd.usage.day===day?rd.usage.count:0).toLocaleString();
+ var weights=Array.isArray(bd.weights)?bd.weights.slice().sort(function(a,b){return String(a.date).localeCompare(String(b.date));}):[];
+ var profile=bd.profile||{},latest=weights.length?number(weights[weights.length-1].value):number(profile.start);
+ $('body-weight').textContent=latest?latest.toFixed(1)+' kg':'—';
+ $('body-weight-note').textContent=latest?(weights.length?'Latest measurement · '+weights[weights.length-1].date:'Starting weight from your profile'):'Record your first measurement in Body Growth.';
+ $('body-workouts').textContent=(Array.isArray(bd.workouts)?bd.workouts.length:0).toLocaleString();
+ var start=number(profile.start),target=number(profile.target),pct=(start&&target&&latest&&start!==target)?Math.max(0,Math.min(100,((latest-start)/(target-start))*100)):null;
+ $('body-goal').textContent=pct===null?'Set your goal':Math.round(pct)+'%';
+ $('body-goal-note').textContent=pct===null?'Add starting and target weights in Body Growth to see your goal progress.':latest.toFixed(1)+' kg now · '+target.toFixed(1)+' kg target · '+(latest-start>=0?'+':'')+(latest-start).toFixed(1)+' kg from start';
+ $('body-goal-bar').style.width=(pct===null?0:pct)+'%';
+ var acts=Array.isArray(bd.activities)?bd.activities.filter(function(x){return x.date===day;}):[];
+ var steps=acts.reduce(function(sum,x){return sum+number(x.steps);},0),distance=acts.reduce(function(sum,x){return sum+number(x.distance);},0);
+ $('body-steps').textContent=acts.length?steps.toLocaleString()+' steps':'No activity yet';
+ $('body-activity-note').textContent=acts.length?distance.toFixed(1)+' km recorded today':'Daily steps appear here when you record or import activity.';
+}
+function renderProfile(){
+ var s=read('wisdomscroll.settings.v1'),name=s&&s.profile&&s.profile.displayName;
+ if(name){$('welcome-eyebrow').textContent='WELCOME BACK, '+String(name).toUpperCase();}
+}
+document.querySelectorAll('.bottom-nav [data-view], [data-go]').forEach(function(b){b.addEventListener('click',function(){var id=b.getAttribute('data-view')||b.getAttribute('data-go');if(id)showView(id);});});
+window.addEventListener('storage',function(e){if(e.key==='wisdomscroll.settings.v1')renderProfile();});
+renderProfile();
+if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}
 })();
 </script>
-</body></html>
+</body>
+</html>
