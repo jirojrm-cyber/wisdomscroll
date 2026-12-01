@@ -324,6 +324,8 @@ async function initAccount(){
   await refreshSession();
   accountUser=await apiAsUser('/auth/v1/user');
   applyCloudProfile(accountUser);
+  var meta=accountUser.user_metadata||{};
+  if(!meta.wisdomscroll_display_name&&!meta.wisdomscroll_avatar&&(settings.profile.displayName||settings.profile.avatarData))await saveCloudProfile();
   if(!localStorage.getItem(VAULT_KEY))setAccountMessage('Your account is connected. Sign in again with your password to enable Reading library sync on this device.',false);
  }catch(e){
   if(e&&e.status===401){accountSession=null;localStorage.removeItem(SESSION_KEY);}
