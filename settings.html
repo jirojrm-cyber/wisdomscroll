@@ -67,16 +67,9 @@ button,a,summary{-webkit-tap-highlight-color:transparent}.item{transition:backgr
     <div class="actions"><button class="action" id="save-profile" type="button">Save profile</button></div>
   </div>
 </details>
-
-
-</section>
-
-<div class="group-label">Connections & integrations</div>
-<section class="group"><details>
+<details>
   <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="#17253a"/><circle cx="15" cy="12" r="2" fill="#17253a"/><circle cx="10" cy="18" r="2" fill="#17253a"/></svg></span><span class="item-copy"><b>App preferences</b><small>Language, appearance and measurement system</small></span><span class="chev">›</span></summary>
-  <div class="panel"><p>Connections are managed centrally here. Some provider-specific controls open the experience that currently uses them.</p><div class="service"><span><b>AI provider connection</b><small>Manage the provider and API key used for AI-generated reading ideas</small></span><a class="action" href="./reading.html?open=ai">Manage ↗</a></div>
-    <div class="service"><span><b>Reading library sync</b><small>Optional cloud sync for Reading data only; not a platform-wide account</small></span><a class="action secondary" href="./reading.html?open=account">Manage ↗</a></div>
-    
+  <div class="panel">
     <div class="field"><label for="language">App language</label><select id="language"><option value="en">English</option><option value="km" disabled>Khmer · Coming soon</option></select><span class="tiny">English is available now. Khmer localization is planned; this selector will not change module content yet.</span></div>
     <div class="field"><label for="units">Measurement system</label><select id="units"><option value="metric">Metric · kg, cm, km</option></select><span class="tiny">Metric is the current supported system across Body Growth.</span></div>
     <div class="field"><label>Appearance</label><div class="row"><span class="tiny">Midnight navy · Warm gold</span><span class="status good">Current theme</span></div></div>
@@ -95,9 +88,16 @@ button,a,summary{-webkit-tap-highlight-color:transparent}.item{transition:backgr
   <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><path d="m6 4 4 4-4 4-4-4zM18 12l4 4-4 4-4-4z"/><path d="m10 8 4 8M14 8l-4 8"/></svg></span><span class="item-copy"><b>Body Growth</b><small>Fitness goals, nutrition, workouts and measurements</small></span><span class="chev">›</span></summary>
   <div class="panel"><p>Body measurements, fat-loss goals, workouts, meals and activity records remain managed inside Body Growth.</p><div class="actions"><a class="action" href="./body-growth.html">Open Body Growth ↗</a></div></div>
 </details>
-<details>
-  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 9h8M8 13h5"/></svg></span><span class="item-copy"><b>Connections & integrations</b><small>AI providers, wearables and external platforms</small></span><span class="chev">›</span></summary>
-  <div class="panel">
+
+
+</section>
+
+<div class="group-label">Connections & integrations</div>
+<section class="group"><details>
+  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 9h8M8 13h5"/></svg></span><span class="item-copy"><b>Connections &amp; integrations</b><small>AI providers, wearables and external platforms</small></span><span class="chev">›</span></summary>
+  <div class="panel"><p>Connections are managed centrally here. Some provider-specific controls open the experience that currently uses them.</p><div class="service"><span><b>AI provider connection</b><small>Manage the provider and API key used for AI-generated reading ideas</small></span><a class="action" href="./reading.html?open=ai">Manage ↗</a></div>
+    <div class="service"><span><b>Reading library sync</b><small>Optional cloud sync for Reading data only; not a platform-wide account</small></span><a class="action secondary" href="./reading.html?open=account">Manage ↗</a></div>
+    
     <div class="service"><span><b>Wearable data imports</b><small>Apple Health exports and compatible activity files</small></span><span class="status good">File import</span></div>
     <div class="service"><span><b>Live Apple Health / Health Connect sync</b><small>Requires a native integration</small></span><span class="status soon">Not connected</span></div>
     <div class="service"><span><b>Garmin / Fitbit live sync</b><small>Provider authorization is not configured</small></span><span class="status soon">Not connected</span></div>
@@ -108,37 +108,6 @@ button,a,summary{-webkit-tap-highlight-color:transparent}.item{transition:backgr
 
 <div class="group-label">Notifications</div>
 <section class="group"><details>
-  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="#17253a"/><circle cx="15" cy="12" r="2" fill="#17253a"/><circle cx="10" cy="18" r="2" fill="#17253a"/></svg></span><span class="item-copy"><b>App preferences</b><small>Language, appearance and measurement system</small></span><span class="chev">›</span></summary>
-  <div class="panel">
-    <div class="field"><label for="language">App language</label><select id="language"><option value="en">English</option><option value="km" disabled>Khmer · Coming soon</option></select><span class="tiny">English is available now. Khmer localization is planned; this selector will not change module content yet.</span></div>
-    <div class="field"><label for="units">Measurement system</label><select id="units"><option value="metric">Metric · kg, cm, km</option></select><span class="tiny">Metric is the current supported system across Body Growth.</span></div>
-    <div class="field"><label>Appearance</label><div class="row"><span class="tiny">Midnight navy · Warm gold</span><span class="status good">Current theme</span></div></div>
-    <div class="actions"><button class="action" id="save-preferences" type="button">Save preferences</button></div>
-  </div>
-</details>
-</section>
-
-<div class="group-label">Mini-app preferences</div>
-<section class="group">
-<details>
-  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H20v17H7.5A3.5 3.5 0 0 0 4 22z"/><path d="M4 5.5v13A3.5 3.5 0 0 1 7.5 15H20"/></svg></span><span class="item-copy"><b>Reading & Learning</b><small>Topics, reading voice, display and saved ideas</small></span><span class="chev">›</span></summary>
-  <div class="panel"><p>Reading has its own controls for AI connections, voice selection, audio playback and saved ideas. Open the module to manage those settings.</p><div class="actions"><a class="action" href="./reading.html">Open Reading & Learning ↗</a></div></div>
-</details>
-<details>
-  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><path d="m6 4 4 4-4 4-4-4zM18 12l4 4-4 4-4-4z"/><path d="m10 8 4 8M14 8l-4 8"/></svg></span><span class="item-copy"><b>Body Growth</b><small>Fitness goals, nutrition, workouts and measurements</small></span><span class="chev">›</span></summary>
-  <div class="panel"><p>Body measurements, fat-loss goals, workouts, meals and activity records remain managed inside Body Growth.</p><div class="actions"><a class="action" href="./body-growth.html">Open Body Growth ↗</a></div></div>
-</details>
-<details>
-  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 9h8M8 13h5"/></svg></span><span class="item-copy"><b>Connected services</b><small>Wearables and external platforms</small></span><span class="chev">›</span></summary>
-  <div class="panel">
-    <div class="service"><span><b>Wearable data imports</b><small>Apple Health exports and compatible activity files</small></span><span class="status good">File import</span></div>
-    <div class="service"><span><b>Live Apple Health / Health Connect sync</b><small>Requires a native integration</small></span><span class="status soon">Not connected</span></div>
-    <div class="service"><span><b>Garmin / Fitbit live sync</b><small>Provider authorization is not configured</small></span><span class="status soon">Not connected</span></div>
-    <div class="service"><span><b>Spotify playlist playback</b><small>Not part of the current connected-services build</small></span><span class="status soon">Unavailable</span></div>
-    <p class="notice">A status label is not a live connection. File-based wearable imports are available in Body Growth; direct account synchronization is not yet implemented.</p>
-  </div>
-</details>
-<details>
   <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="item-copy"><b>Notifications</b><small>Reminders and personal growth check-ins</small></span><span class="chev">›</span></summary>
   <div class="panel"><p>Scheduled reminders and a unified notification centre are planned. No reminders are being sent by this version.</p><span class="status soon">Coming in a future update</span></div>
 </details></section>
