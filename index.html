@@ -29,13 +29,15 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;ba
 .tile.goals{background-image:linear-gradient(180deg,rgba(5,10,18,.06) 0%,rgba(5,10,18,.34) 44%,rgba(5,10,18,.95) 100%),url("./assets/photo-goals-habits.webp")}
 .tile.growth{background-image:linear-gradient(180deg,rgba(5,10,18,.08) 0%,rgba(5,10,18,.32) 44%,rgba(5,10,18,.95) 100%),url("./assets/photo-my-growth.webp")}
 .symbol{position:relative;z-index:1;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:#d9b77718;color:var(--gold);border:1px solid #d9b77722}
-.symbol svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
-.tile-copy{position:relative;z-index:1}.tile b{display:block;font:22px Georgia,serif;margin:10px 0 5px;letter-spacing:-.02em}.tile small{display:block;font-size:10px;color:#b2bdcb;line-height:1.6;max-width:260px}
-.tile .status{display:inline-flex;align-items:center;gap:6px;font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:#e1c48c;margin-top:12px;font-weight:850}.tile .status:before{content:"";width:5px;height:5px;border-radius:50%;background:#9ac9a6;box-shadow:0 0 8px #9ac9a6}
-.art{position:absolute;z-index:-1;right:-10px;top:12px;width:142px;height:142px;opacity:.18;pointer-events:none}.art svg{width:100%;height:100%;stroke:#e5c98e;fill:none;stroke-width:1.1}
+.symbol{transition:transform .2s ease,background .2s ease,border-color .2s ease}.symbol svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.tile-copy{position:relative;z-index:1}.tile b{display:block;font:22px Georgia,serif;margin:10px 0 5px;letter-spacing:-.02em}.tile small{display:block;font-size:11px;color:#c2cad5;line-height:1.6;max-width:260px}
+.tile .status{display:inline-flex;align-items:center;gap:6px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#e1c48c;margin-top:12px;font-weight:850}.tile .status:before{content:"";width:5px;height:5px;border-radius:50%;background:#9ac9a6;box-shadow:0 0 8px #9ac9a6}
 .disabled{filter:grayscale(.68);opacity:.76;cursor:not-allowed;box-shadow:none}.disabled:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,12,20,.38),rgba(7,12,20,.72))}.disabled .symbol,.disabled .tile-copy{z-index:1}.disabled .symbol{color:#c4b18e;background:#101a2a88;border-color:#ffffff22}.disabled .status{color:#d0c5ae}.disabled .status:before{background:#a5adba;box-shadow:none}
 .future-label{display:flex;align-items:center;gap:8px;margin:24px 3px 12px}.future-label .section{flex:0 0 auto}.future-label:after{content:"";height:1px;background:var(--line);flex:1}
 .foot{text-align:center;color:#a0adbf;font-size:9px;letter-spacing:.16em;margin-top:28px}.version{font-size:9px;color:#64748a;text-align:center;margin-top:8px}
+button,a{-webkit-tap-highlight-color:transparent}.tile.active .symbol{transition:transform .2s ease,background .2s ease,border-color .2s ease}
+@media(hover:hover){.tile.active:hover .symbol{transform:translateY(-2px);background:#d9b77728;border-color:#d9b77755}.profile-link:hover{background:#d9b77725;transform:translateY(-1px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 @media(max-width:390px){body{padding-left:14px;padding-right:14px}.hero{padding:24px 19px}.tile{min-height:178px;padding:14px}.tile b{font-size:19px}.art{right:-28px;opacity:.13}}
 @media(min-width:700px){.hero{padding:38px 38px 32px}.tile{min-height:205px;padding:20px}.grid{gap:16px}}
 </style>
@@ -63,19 +65,19 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;ba
   <span class="tile-copy"><b>Body Growth</b><small>Track fat loss, weight, nutrition, workouts and daily activity.</small><span class="status">Available · Open experience</span></span>
 </a>
 <button class="tile disabled ai" type="button" disabled aria-disabled="true">
-  <span class="symbol" aria-hidden="true">✧</span><span class="tile-copy"><b>AI Assistant</b><small>A personal thinking partner for decisions, reflection and learning.</small><span class="status">Coming soon</span></span>
+  <span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.5a3 3 0 0 0-5.5 1.7A3.5 3.5 0 0 0 4 13a3 3 0 0 0 5 2.2M15 4.5a3 3 0 0 1 5.5 1.7A3.5 3.5 0 0 1 20 13a3 3 0 0 1-5 2.2M9 4.5a3 3 0 0 1 6 0M9 4.5v14a3 3 0 0 0 6 0v-14M12 8v3M9 13h3M15 13h-3"/></svg></span><span class="tile-copy"><b>AI Assistant</b><small>A personal thinking partner for decisions, reflection and learning.</small><span class="status">Coming soon</span></span>
 </button>
 <button class="tile disabled daily" type="button" disabled aria-disabled="true">
-  <span class="symbol" aria-hidden="true">▦</span><span class="tile-copy"><b>Daily Life</b><small>Plan your day, manage tasks and build consistent routines.</small><span class="status">Coming soon</span></span>
+  <span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h7"/></svg></span><span class="tile-copy"><b>Daily Life</b><small>Plan your day, manage tasks and build consistent routines.</small><span class="status">Coming soon</span></span>
 </button>
 <button class="tile disabled goals" type="button" disabled aria-disabled="true">
-  <span class="symbol" aria-hidden="true">◎</span><span class="tile-copy"><b>Goals & Habits</b><small>Turn long-term ambitions into measurable daily actions.</small><span class="status">Coming soon</span></span>
+  <span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2"/><path d="m15.5 8.5 4-4"/></svg></span><span class="tile-copy"><b>Goals & Habits</b><small>Turn long-term ambitions into measurable daily actions.</small><span class="status">Coming soon</span></span>
 </button>
 <button class="tile disabled growth" type="button" disabled aria-disabled="true">
-  <span class="symbol" aria-hidden="true">↗</span><span class="tile-copy"><b>My Growth</b><small>See your progress across every part of your life.</small><span class="status">Coming soon</span></span>
+  <span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 19h18M5 16l5-5 3 3 6-8"/><path d="M14 6h5v5"/></svg></span><span class="tile-copy"><b>My Growth</b><small>See your progress across every part of your life.</small><span class="status">Coming soon</span></span>
 </button>
 </section>
-<p class="foot">ONE APP · MANY WAYS TO GROW</p><p class="version">WISDOMSCROLL · PHASE 2.2</p>
+<p class="foot">ONE APP · MANY WAYS TO GROW</p><p class="version">WISDOMSCROLL · PHASE 2.3</p>
 </main>
 <script>
 (function(){
