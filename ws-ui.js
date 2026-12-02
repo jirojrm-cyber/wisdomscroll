@@ -3,42 +3,80 @@
 (function () {
   "use strict";
   var root = document.documentElement;
-  var started = Date.now();
   if (window.matchMedia && matchMedia("(display-mode: standalone)").matches || navigator.standalone) root.classList.add("ws-standalone");
 
-  // header: frosted once content scrolls under it
   function onScroll() { root.classList.toggle("ws-scrolled", (window.scrollY || document.documentElement.scrollTop) > 6); }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  // offline badge
   function net() { root.classList.toggle("ws-offline", navigator.onLine === false); }
   window.addEventListener("online", net); window.addEventListener("offline", net); net();
 
-  // updates: a fresh launch takes the new version at once; an open page is never reloaded under the reader
-  if (!("serviceWorker" in navigator) || !(location.protocol === "https:" || location.hostname === "localhost")) return;
-  var hadController = !!navigator.serviceWorker.controller, reloading = false;
-  function notice() {
-    if (document.querySelector(".ws-update")) return;
-    var box = document.createElement("div");
-    box.className = "ws-update"; box.setAttribute("role", "status");
-    box.innerHTML = '<span>New version ready</span><button type="button">Update</button>';
-    box.querySelector("button").addEventListener("click", function () { reloading = true; location.reload(); });
-    document.body.appendChild(box);
-    requestAnimationFrame(function () { box.classList.add("show"); });
+  if (!("serviceWorker" in navigator) || !window.isSecureContext) return;
+  var hadController = !!navigator.serviceWorker.controller;
+  var waiting = null, requested = false, reloading = false, retryTimer = null;
+  function reloadOnce() {
+    if (reloading) return;
+    reloading = true;
+    clearTimeout(retryTimer);
+    location.reload();
+  }
+  function notice(worker) {
+    waiting = worker || null;
+    var box = document.querySelector(".ws-update");
+    if (!box) {
+      box = document.createElement("div");
+      box.className = "ws-update"; box.setAttribute("role", "status");
+      box.innerHTML = '<span><b></b><small>Save unfinished edits before updating.</small></span><button type="button">Update</button>';
+      box.querySelector("button").addEventListener("click", function () {
+        if (requested) return;
+        if (!waiting || waiting.state === "activated") { reloadOnce(); return; }
+        if (waiting.state !== "installed") return;
+        requested = true;
+        box.querySelector("button").disabled = true;
+        box.querySelector("button").textContent = "Updating…";
+        // Only this explicit action lets the downloaded worker take control.
+        waiting.postMessage({ type: "SKIP_WAITING" });
+        retryTimer = setTimeout(function () {
+          requested = false;
+          box.querySelector("button").disabled = false;
+          box.querySelector("button").textContent = "Retry";
+        }, 15000);
+      });
+      document.body.appendChild(box);
+      requestAnimationFrame(function () { box.classList.add("show"); });
+    }
+    box.querySelector("b").textContent = waiting ? "New version ready" : "New version active";
+    box.querySelector("button").textContent = waiting ? "Update" : "Reload";
   }
   navigator.serviceWorker.addEventListener("controllerchange", function () {
-    if (!hadController || reloading) { hadController = true; return; } // first install: nothing to refresh
-    if (Date.now() - started < 4000 && !document.hidden) { reloading = true; location.reload(); return; }
-    notice();
+    if (!hadController) { hadController = true; return; }
+    if (requested) { reloadOnce(); return; }
+    // Another tab may have approved the update. Preserve this tab's unfinished work.
+    notice(null);
   });
-  window.addEventListener("load", function () {
+  function register() {
     navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).then(function (reg) {
-      reg.update();
-      // look again when the app comes back to the front
-      document.addEventListener("visibilitychange", function () { if (!document.hidden) reg.update().catch(function () {}); });
+      function showWaiting() {
+        if (reg.waiting && navigator.serviceWorker.controller) notice(reg.waiting);
+      }
+      function watch(worker) {
+        if (!worker) return;
+        worker.addEventListener("statechange", function () {
+          if (worker.state === "installed") showWaiting();
+        });
+      }
+      showWaiting();
+      watch(reg.installing);
+      reg.addEventListener("updatefound", function () { watch(reg.installing); });
+      function check() { reg.update().then(showWaiting).catch(function () {}); }
+      check();
+      document.addEventListener("visibilitychange", function () { if (!document.hidden) check(); });
+      window.addEventListener("online", check);
     }).catch(function () {});
-  });
+  }
+  if (document.readyState === "complete") register();
+  else window.addEventListener("load", register);
 })();
 
 /* WisdomScroll's own confirm box, used instead of the browser's plain pop-up.
@@ -127,10 +165,10 @@
     setTimeout(function () { c.classList.add("show"); }, 1200);
   }
   var SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
-  if (safari) window.addEventListener("load", function () { card("Tap " + SHARE + " Share, then <b>Add to Home Screen</b> for full screen and offline use."); });
+  if (safari) window.addEventListener("load", function () { card("Tap " + SHARE + " Share, then <b>Add to Home Screen</b>. Saved content works offline; AI and sync need internet."); });
   window.addEventListener("beforeinstallprompt", function (e) {
     e.preventDefault(); deferred = e;
-    card('Full screen, offline and one tap away. <button type="button" class="ws-install-go">Install</button>');
+    card('Saved content works offline; AI and sync need internet. <button type="button" class="ws-install-go">Install</button>');
   });
   window.addEventListener("appinstalled", function () { close(true); });
 })();
