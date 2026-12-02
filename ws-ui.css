@@ -181,7 +181,12 @@ html[data-ws="home"] .hero h1 { font-size: clamp(31px, 7.4vw, 48px); line-height
 html[data-ws] :is(.text-link, .count) { white-space: nowrap; }
 html[data-ws] input[type="checkbox"], html[data-ws] input[type="radio"], html[data-ws] input[type="range"] { accent-color: var(--ws-gold); }
 html[data-ws="body"] input[type="checkbox"] { width: 20px; height: 20px; border-radius: 6px; }
-.ws-update { width: max-content; white-space: nowrap; }
+.ws-update { width: max-content; }
+.ws-update span { min-width: 0; }
+.ws-update b { font-weight: 600; }
+.ws-update small { display: block; margin-top: 4px; font-size: 11px; font-weight: 400; }
+.ws-update button { flex-shrink: 0; min-height: 44px; }
+.ws-update button:disabled { opacity: .65; }
 
 /* confirm box */
 .ws-dialog { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 24px; background: rgba(3, 7, 14, .6); opacity: 0; transition: opacity .2s ease; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
