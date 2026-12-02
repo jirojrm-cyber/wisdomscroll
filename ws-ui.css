@@ -220,6 +220,7 @@ html[data-ws="body"] input[type="checkbox"] { width: 20px; height: 20px; border-
 .ws-install-x { flex: none; align-self: flex-start; width: 32px; height: 32px; border: 0; border-radius: 50%; background: none; color: var(--ws-muted); font-size: 22px; line-height: 1; }
 @media (prefers-reduced-motion: reduce) { .ws-install { transition: none; } }
 
-/* Share WisdomScroll row in Settings */
-html[data-ws="settings"] button.item.share-app { width: 100%; margin: 0; padding: 13px 15px 13px 13px; text-align: left; font: inherit; color: inherit; border: 0; border-top: 1px solid var(--line, rgba(244,236,220,.1)); background: none; cursor: pointer; -webkit-appearance: none; appearance: none; }
-html[data-ws="settings"] button.item.share-app .chev { margin-left: auto; color: var(--ws-muted); font-size: 20px; }
+/* Share button beside Telegram and Instagram */
+html[data-ws="settings"] .contact-btn.share-btn { margin: 0; padding: 0; border: 0; background: none; font: inherit; font-size: 12px; font-weight: 650; color: var(--ws-cream); cursor: pointer; -webkit-appearance: none; appearance: none; }
+html[data-ws="settings"] .contact-btn.share-btn svg { width: 26px; height: 26px; fill: none; stroke: var(--ws-gold); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 360px) { html[data-ws="settings"] .contact-icons { gap: 18px; } }
