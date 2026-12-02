@@ -249,6 +249,8 @@ var SESSION_KEY='wisdomscroll.session',VAULT_KEY='wisdomscroll.vault';
 var $=function(id){return document.getElementById(id);};
 var settings={profile:{displayName:'',avatarData:''},preferences:{language:'en',units:'metric'}};
 var accountSession=null,accountUser=null,accountBusy=false;
+function ask(t,m,ok,danger){return window.wsConfirm?wsConfirm(t,m,ok,danger):Promise.resolve(confirm(m||t));}
+var API_KEY_PREFIX='wisdomscroll.key.';
 function readSettings(){try{var s=JSON.parse(localStorage.getItem(SETTINGS_KEY)||'null');if(s&&typeof s==='object'){settings.profile=Object.assign(settings.profile,s.profile||{});settings.preferences=Object.assign(settings.preferences,s.preferences||{});}}catch(e){}}
 function saveSettings(){try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));return true;}catch(e){toast('Could not save. Browser storage may be full.');return false;}}
 function toast(message){var el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(function(){el.classList.remove('show');},2800);}
@@ -309,7 +311,7 @@ function applyCloudProfile(user){
  accountUser=user||accountUser||{};
  var meta=accountUser.user_metadata||{};
  if(typeof meta.wisdomscroll_display_name==='string')settings.profile.displayName=meta.wisdomscroll_display_name.slice(0,40);
- if(typeof meta.wisdomscroll_avatar==='string')settings.profile.avatarData=meta.wisdomscroll_avatar;
+ if(typeof meta.wisdomscroll_avatar==='string'&&(!settings.profile.avatarData||!meta.wisdomscroll_avatar))settings.profile.avatarData=meta.wisdomscroll_avatar;
  saveSettings();renderAccount();
 }
 function authError(e){
@@ -358,15 +360,28 @@ async function initAccount(){
 }
 async function signOut(){
  if(!accountSession)return;
- if(!window.confirm('Sign out of WisdomScroll on this device? Your local Reading and Body Growth records will remain here.'))return;
+ if(!await ask('Sign out?','Your API keys leave this device and come back when you sign in. Your ideas and Body Growth records stay here.','Sign out'))return;
+ // keys are removed only when the cloud already holds them (the Reading vault has no unsynced changes)
+ var vault=null;try{vault=JSON.parse(localStorage.getItem(VAULT_KEY)||'null');}catch(e){}
+ var synced=!!(vault&&vault.k&&!vault.dirty),removed=0;
  try{await apiAsUser('/auth/v1/logout',{method:'POST'});}catch(e){}
+ if(synced){for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i)||'';if(k.indexOf(API_KEY_PREFIX)===0){localStorage.removeItem(k);removed++;}}}
  localStorage.removeItem(SESSION_KEY);localStorage.removeItem(VAULT_KEY);
- accountSession=null;accountUser=null;renderAccount();setAccountMessage('You have signed out. Your local records have not been deleted.',false);
+ accountSession=null;accountUser=null;renderAccount();
+ setAccountMessage(synced?'Signed out. '+(removed?'Your API keys left this device and come back when you sign in.':'Your records stay on this device.'):'Signed out. Your API keys stayed on this device because the last changes had not synced yet.',false);
+}
+function smallAvatar(dataUrl){
+ return new Promise(function(resolve){
+  if(!dataUrl){resolve('');return;}
+  var im=new Image();im.onload=function(){var side=96,sc=Math.min(1,side/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*sc));c.height=Math.max(1,Math.round(im.height*sc));c.getContext('2d').drawImage(im,0,0,c.width,c.height);try{resolve(c.toDataURL('image/jpeg',0.72));}catch(e){resolve('');}};
+  im.onerror=function(){resolve('');};im.src=dataUrl;
+ });
 }
 async function saveCloudProfile(){
  if(!accountSession)return false;
  try{
-  accountUser=await apiAsUser('/auth/v1/user',{method:'PUT',body:{data:{wisdomscroll_display_name:settings.profile.displayName||'',wisdomscroll_avatar:settings.profile.avatarData||''}}});
+  var cloudAvatar=await smallAvatar(settings.profile.avatarData||'');
+  accountUser=await apiAsUser('/auth/v1/user',{method:'PUT',body:{data:{wisdomscroll_display_name:settings.profile.displayName||'',wisdomscroll_avatar:cloudAvatar}}});
   applyCloudProfile(accountUser);return true;
  }catch(e){setAccountMessage('Saved on this device, but cloud profile sync failed: '+authError(e),true);return false;}
 }
@@ -389,7 +404,7 @@ function compressAvatar(file){
 function storageBytes(){var n=0;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||'';if(k.indexOf('wisdomscroll')===0)n+=(k.length+(localStorage.getItem(k)||'').length)*2;}}catch(e){}return n;}
 function prettyBytes(n){if(n<1024)return n+' B';if(n<1048576)return(n/1024).toFixed(1)+' KB';return(n/1048576).toFixed(2)+' MB';}
 function updateStorage(){var b=storageBytes(),s=prettyBytes(b);$('storage-detail').textContent=s;}
-function download(name,text){var blob=new Blob([text],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);}
+function download(name,text){if(window.wsSaveFile)return wsSaveFile(name,text);var blob=new Blob([text],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);return Promise.resolve(true);}
 $('avatar-trigger').addEventListener('click',function(){$('avatar-file').click();});
 $('avatar-file').addEventListener('change',async function(){
  var file=this.files&&this.files[0];if(!file)return;
@@ -415,22 +430,22 @@ $('account-signout').addEventListener('click',signOut);
 $('export-data').addEventListener('click',function(){
  var data={};try{EXPORT_KEYS.forEach(function(k){var v=localStorage.getItem(k);if(v!==null)data[k]=JSON.parse(v);});}catch(e){toast('Could not read local data for backup.');return;}
  var backup={app:'WisdomScroll',formatVersion:1,exportedAt:new Date().toISOString(),includedKeys:Object.keys(data),data:data,excluded:['Account session tokens','AI provider API credentials','temporary audio cache']};
- download('wisdomscroll-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(backup,null,2));
- $('backup-status').textContent='Backup exported. Keep the JSON file somewhere private.';toast('WisdomScroll backup exported.');updateStorage();
+ var d=new Date(),day=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+ download('wisdomscroll-backup-'+day+'.json',JSON.stringify(backup,null,2)).then(function(ok){if(!ok)return;$('backup-status').textContent='Backup exported. Keep the file somewhere private.';toast('WisdomScroll backup exported.');updateStorage();});
 });
 $('import-trigger').addEventListener('click',function(){$('import-file').click();});
 $('import-file').addEventListener('change',function(){
  var file=this.files&&this.files[0];if(!file)return;var reader=new FileReader();
  reader.onload=function(){try{
   var backup=JSON.parse(String(reader.result||''));if(!backup||backup.app!=='WisdomScroll'||backup.formatVersion!==1||!backup.data||typeof backup.data!=='object')throw new Error('This is not a supported WisdomScroll backup.');
-  if(!window.confirm('Restore this backup? The matching saved profile and module data on this device will be replaced.'))return;
+  ask('Restore this backup?','Your profile, Reading library and Body Growth records on this device are replaced by the backup.','Restore',true).then(function(yes){if(!yes)return;
   EXPORT_KEYS.forEach(function(k){if(Object.prototype.hasOwnProperty.call(backup.data,k)){localStorage.setItem(k,JSON.stringify(backup.data[k]));}});
-  $('backup-status').textContent='Backup restored. Reloading your app data…';location.reload();
+  $('backup-status').textContent='Backup restored. Reloading your app data…';location.reload();});
  }catch(e){toast(e.message||'Could not restore this backup.');}finally{$('import-file').value='';}};
  reader.onerror=function(){toast('Could not read that backup file.');};reader.readAsText(file);
 });
-$('clear-data').addEventListener('click',function(){
- if(!window.confirm('Delete all WisdomScroll data stored in this browser? This includes your Reading library, Body Growth records, profile and saved AI provider credentials. Export a backup first if you may need this data.'))return;
+$('clear-data').addEventListener('click',async function(){
+ if(!await ask('Delete all data on this device?','Your Reading library, Body Growth records, profile and API keys are removed from this device. Export a backup first if you may need them.','Delete all',true))return;
  try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i)||'';if(k.indexOf('wisdomscroll')===0)localStorage.removeItem(k);}}catch(e){toast('Some browser data could not be cleared.');return;}
  try{if(window.indexedDB)indexedDB.deleteDatabase('wisdomscroll-audio');}catch(e){}
  toast('Local app data cleared. Returning home…');setTimeout(function(){location.href='./index.html';},900);

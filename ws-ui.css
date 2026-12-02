@@ -182,3 +182,35 @@ html[data-ws] :is(.text-link, .count) { white-space: nowrap; }
 html[data-ws] input[type="checkbox"], html[data-ws] input[type="radio"], html[data-ws] input[type="range"] { accent-color: var(--ws-gold); }
 html[data-ws="body"] input[type="checkbox"] { width: 20px; height: 20px; border-radius: 6px; }
 .ws-update { width: max-content; white-space: nowrap; }
+
+/* confirm box */
+.ws-dialog { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 24px; background: rgba(3, 7, 14, .6); opacity: 0; transition: opacity .2s ease; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.ws-dialog.show { opacity: 1; }
+.ws-dialog-box { width: min(100%, 340px); padding: 22px 20px 16px; border-radius: 20px; border: 1px solid var(--ws-gold-line); background: linear-gradient(160deg, #18263a, #0f1a2a); box-shadow: 0 24px 60px rgba(0, 0, 0, .55); transform: translateY(10px) scale(.98); transition: transform .25s var(--ws-ease); font-family: var(--ws-sans); }
+.ws-dialog.show .ws-dialog-box { transform: none; }
+.ws-dialog h2 { margin: 0 0 8px; font: 400 1.35rem/1.2 var(--ws-serif); color: var(--ws-cream); }
+.ws-dialog p { margin: 0 0 18px; color: var(--ws-muted); font-size: 13.5px; line-height: 1.55; }
+.ws-dialog-actions { display: flex; gap: 10px; }
+.ws-dialog-actions button { flex: 1; min-height: 44px; border-radius: 12px; font: 700 14px/1 var(--ws-sans); border: 1px solid var(--ws-line); background: rgba(255, 255, 255, .05); color: var(--ws-cream); }
+.ws-dialog-actions .ws-ok { background: var(--ws-gold); border-color: var(--ws-gold); color: #1a1408; }
+.ws-dialog-actions .ws-ok.danger { background: #c96a58; border-color: #c96a58; color: #fff; }
+@media (prefers-reduced-motion: reduce) { .ws-dialog, .ws-dialog-box { transition: none; } }
+
+/* habits ticked from your logs */
+.habit-row.auto { opacity: .95; }
+.habit-row .auto-tag { margin-left: 8px; padding: 2px 7px; border-radius: 99px; background: var(--ws-gold-soft); color: var(--ws-gold); font: 700 9.5px/1.4 var(--ws-sans); letter-spacing: .08em; text-transform: uppercase; vertical-align: 1px; }
+
+/* install hint */
+.ws-install { position: fixed; z-index: 120; left: 12px; right: 12px; bottom: calc(var(--ws-nav-h) + 14px + env(safe-area-inset-bottom, 0px)); max-width: 460px; margin: 0 auto;
+  display: flex; align-items: center; gap: 12px; padding: 12px 10px 12px 12px; border-radius: 18px; border: 1px solid var(--ws-gold-line);
+  background: rgba(14, 22, 37, .96); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 16px 40px rgba(0, 0, 0, .5);
+  font: 500 12.5px/1.45 var(--ws-sans); color: var(--ws-muted); opacity: 0; transform: translateY(16px); transition: opacity .3s ease, transform .35s var(--ws-ease); }
+.ws-install.show { opacity: 1; transform: none; }
+.ws-install img { width: 44px; height: 44px; border-radius: 11px; flex: none; }
+.ws-install-text { flex: 1; min-width: 0; }
+.ws-install-text > b { display: block; color: var(--ws-cream); font-size: 14px; margin-bottom: 2px; }
+.ws-install-text span b { color: var(--ws-cream); }
+.ws-install svg { width: 15px; height: 15px; vertical-align: -2px; fill: none; stroke: var(--ws-gold); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ws-install-go { margin-left: 6px; padding: 6px 12px; border: 0; border-radius: 9px; background: var(--ws-gold); color: #1a1408; font: 700 12px/1 var(--ws-sans); }
+.ws-install-x { flex: none; align-self: flex-start; width: 32px; height: 32px; border: 0; border-radius: 50%; background: none; color: var(--ws-muted); font-size: 22px; line-height: 1; }
+@media (prefers-reduced-motion: reduce) { .ws-install { transition: none; } }

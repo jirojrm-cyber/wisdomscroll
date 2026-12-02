@@ -187,7 +187,7 @@ function showView(id){
 function number(v){var x=Number(v);return Number.isFinite(x)?x:0;}
 function renderProgress(){
  var rd=read('wisdomscroll.v1')||{},bd=read('wisdomscroll.bodyGrowth.v1')||{},today=new Date(),day=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
- var cards=Array.isArray(rd.cards)?rd.cards.length:0,saved=Math.max(Array.isArray(rd.saved)?rd.saved.length:0,Array.isArray(rd.liked)?rd.liked.length:0);
+ var cards=Array.isArray(rd.cards)?rd.cards.length:0,ids={};[rd.saved,rd.liked].forEach(function(list){(Array.isArray(list)?list:[]).forEach(function(x){if(x)ids[x.id||x]=1;});});var saved=Object.keys(ids).length;
  $('reading-total').textContent=cards?cards.toLocaleString():'0';$('reading-saved').textContent=saved.toLocaleString();
  $('reading-today').textContent=number(rd.usage&&rd.usage.day===day?rd.usage.count:0).toLocaleString();
  var weights=Array.isArray(bd.weights)?bd.weights.slice().sort(function(a,b){return String(a.date).localeCompare(String(b.date));}):[];
@@ -213,7 +213,7 @@ function renderProfile(){
 }
 document.querySelectorAll('.bottom-nav [data-view], [data-go]').forEach(function(b){b.addEventListener('click',function(){var id=b.getAttribute('data-view')||b.getAttribute('data-go');if(id)showView(id);});});
 window.addEventListener('storage',function(e){if(e.key==='wisdomscroll.settings.v1')renderProfile();});
-window.addEventListener('pageshow',renderProfile);
+window.addEventListener('pageshow',function(){renderProfile();if(!document.getElementById('progress-view').hidden)renderProgress();});
 window.addEventListener('focus',renderProfile);
 renderProfile();
 

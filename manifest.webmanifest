@@ -78,5 +78,28 @@
         }
       ]
     }
+  ],
+  "screenshots": [
+    {
+      "src": "assets/screen-home.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Home: your growth hub"
+    },
+    {
+      "src": "assets/screen-reading.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Reading: one idea from a great book per swipe"
+    },
+    {
+      "src": "assets/screen-body.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Body Growth: weight, training, food and habits"
+    }
   ]
 }
