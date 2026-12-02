@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-ws="body">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0a101d"><meta name="description" content="Track weight, nutrition, strength training and daily activity in WisdomScroll Body Growth.">
-<link rel="manifest" href="manifest.webmanifest"><title>Body Growth · WisdomScroll</title>
+<meta name="description" content="Track weight, nutrition, strength training and daily activity in WisdomScroll Body Growth.">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1423"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="WisdomScroll"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><title>Body Growth · WisdomScroll</title>
 <style>
 :root{color-scheme:dark;--bg:#0a101d;--panel:#121c2c;--panel2:#19263a;--cream:#f4ecdc;--muted:#a3adbf;--gold:#dcb56c;--line:rgba(244,236,220,.12);--green:#77c99a;--red:#e58a78;font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(90% 40% at 50% 0%,#1b2b45 0,transparent 70%),var(--bg);color:var(--cream);min-height:100vh;padding-bottom:calc(84px + env(safe-area-inset-bottom))}button,input,select{font:inherit}button{cursor:pointer}#app{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 18px 26px}
@@ -48,9 +48,9 @@ header{min-width:0}
 #weight-form .grid>.field{min-width:0;max-width:100%}
 #weight-form .grid input{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box}
 #weight-form .grid .field:nth-child(3){grid-column:1/-1}
-</style></head>
+</style><link rel="stylesheet" href="ws-ui.css"></head>
 <body><div id="app">
-<header><button class="back" id="back" aria-label="Back to WisdomScroll home">‹</button><div class="brand"><small>WISDOMSCROLL · 3.0</small><h1>Body Growth</h1></div><a class="head-action" href="./settings.html" aria-label="Open main WisdomScroll settings">Settings</a><button class="head-action" id="export" aria-label="Export Body Growth data">Export ↗</button></header>
+<header><button class="back" id="back" aria-label="Back to WisdomScroll home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><div class="brand"><small>WisdomScroll</small><h1>Body Growth</h1></div><a class="head-action" href="./settings.html" aria-label="Open main WisdomScroll settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></a><button class="head-action" id="export" aria-label="Export Body Growth data" title="Export"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button></header>
 <main>
 <section class="view active" id="overview">
 <div class="hero"><div class="eyebrow">Your physical growth journey</div><h2>Transform your body.<br>Build your confidence.</h2><p>Track the habits and measurable progress behind a stronger, healthier body. Consistency over perfection.</p></div>
@@ -178,7 +178,7 @@ $('bmi-value').textContent=b?b.toFixed(1):'—';$('bmi-category').textContent=bm
 $('remaining').innerHTML=(c&&target)?kg(Math.abs(c-target)):'— <span class="unit">kg</span>';
 $('goal-percent').textContent=p===null?'—':p.toFixed(1)+'%';$('goal-label').textContent=p===null?'Set your goal':p.toFixed(1)+'% complete';$('goal-bar').style.width=(p||0)+'%';
 $('goal-caption').textContent=(start&&target&&c)?fmt(Math.abs(c-target),1)+' kg to your target · '+fmt(100-(p||0),1)+'% remaining':'Add your starting, current and target weight to track progress.';
-$('overview-date').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});$('today-label').textContent=TODAY;
+$('overview-date').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});$('today-label').textContent='Today';
 $('today-calories').textContent=fmt(t.calories);$('calorie-target-label').textContent=energy?'Target '+fmt(energy.target)+' kcal':'Set profile for target';$('today-protein').innerHTML=fmt(t.protein)+' <span class="unit">g</span>';$('protein-target-label').textContent=energy?'Target '+fmt(energy.protein)+' g':'Daily target not set';$('today-steps').textContent=fmt(a.steps);$('step-goal-label').textContent='Goal '+fmt(n(g.stepGoal)||8000);$('today-active').innerHTML=fmt(a.calories)+' <span class="unit">kcal</span>';
 renderHabits();
 $('age').value=g.age;$('sex').value=g.sex;$('height').value=g.height;$('start').value=g.start;$('target').value=g.target;$('step-goal').value=g.stepGoal;$('goal-type').value=g.goalType;$('activity-level').value=g.activityLevel;$('deficit').value=g.deficit;$('waist').value=g.waist;
@@ -275,7 +275,8 @@ $('import-btn').addEventListener('click',function(){
  next();
 });
 render();
-if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}
+
 })();
 </script>
+<script src="ws-ui.js" defer></script>
 </body></html>

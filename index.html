@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-ws="home">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1423"><meta name="description" content="WisdomScroll is your personal growth hub for learning, fitness and everyday progress.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="description" content="WisdomScroll is your personal growth hub for learning, fitness and everyday progress.">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1423"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="WisdomScroll"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <title>WisdomScroll · Your Growth Hub</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1423;--cream:#f4ecdc;--muted:#a5b0c0;--gold:#d9b777;--line:#ffffff1b;font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -75,12 +75,12 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 @media(prefers-reduced-motion:reduce){.nav-item,.text-link{transition:none!important}}
 
 </style>
-</head>
+<link rel="stylesheet" href="ws-ui.css"></head>
 
 <body>
 <main class="wrap">
 <header class="topbar">
-  <div class="brand"><span class="brandmark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 5.5c3.4-.9 6.2-.2 8.5 1.7v13c-2.3-1.9-5.1-2.6-8.5-1.7z"/><path d="M20.5 5.5c-3.4-.9-6.2-.2-8.5 1.7v13c2.3-1.9 5.1-2.6 8.5-1.7z"/></svg></span><span class="brandname">WISDOMSCROLL</span></div>
+  <div class="brand"><span class="brandmark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 5.5c3.4-.9 6.2-.2 8.5 1.7v13c-2.3-1.9-5.1-2.6-8.5-1.7z"/><path d="M20.5 5.5c-3.4-.9-6.2-.2-8.5 1.7v13c2.3-1.9 5.1-2.6 8.5-1.7z"/></svg></span><span class="brandname">WisdomScroll</span></div>
   <a class="profile-link" id="home-profile-link" href="./settings.html" aria-label="Open your profile and account settings" title="Profile & Account"><img id="home-avatar-image" alt="" hidden><svg id="home-avatar-fallback" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.4 3-5 7-5s6.3 1.6 7 5"/></svg></a>
 </header>
 
@@ -216,8 +216,9 @@ window.addEventListener('storage',function(e){if(e.key==='wisdomscroll.settings.
 window.addEventListener('pageshow',renderProfile);
 window.addEventListener('focus',renderProfile);
 renderProfile();
-if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){var wsRefreshing=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(wsRefreshing)return;wsRefreshing=true;window.location.reload();});window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(function(reg){return reg.update();}).catch(function(){});});}
+
 })();
 </script>
+<script src="ws-ui.js" defer></script>
 </body>
 </html>

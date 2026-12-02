@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-ws="reading">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>WisdomScroll</title>
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="WisdomScroll">
-<meta name="theme-color" content="#0a101d">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-180.png">
+
+
+
+
+
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1423"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="WisdomScroll"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" crossorigin="anonymous">
@@ -632,7 +632,7 @@ html[data-motion="reduced"] .player, html[data-motion="reduced"] .pl-dot { anima
 .spage[data-page="account"] #acct-password,
 .spage[data-page="account"] #acct-signout{display:none!important}
 </style>
-</head>
+<link rel="stylesheet" href="ws-ui.css"></head>
 <body>
 <div id="app">
   <main>
@@ -5779,8 +5779,7 @@ html[data-motion="reduced"] .player, html[data-motion="reduced"] .pl-dot { anima
     });
     initAccount();
     // offline support: a service worker keeps a copy of the app on the device
-    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-      window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+    if (false) { // the shared ws-ui.js registers the service worker for every page
     }
     var installEvent = null;
     var standalone = false;
@@ -5978,5 +5977,6 @@ html[data-motion="reduced"] .player, html[data-motion="reduced"] .pl-dot { anima
 .spage[data-page="account"] .profile + .note{display:none!important}
 
 </style>
+<script src="ws-ui.js" defer></script>
 </body>
 </html>
