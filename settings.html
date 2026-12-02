@@ -219,6 +219,7 @@ button,a,summary{-webkit-tap-highlight-color:transparent}.item{transition:backgr
   <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.2 1.8c-1.1 1-1.7 1.3-1.7 2.7M12 17h.01"/></svg></span><span class="item-copy"><b>Help & feedback</b><small>Report a problem or suggest an improvement</small></span><span class="chev">›</span></summary>
   <div class="panel"><p>For issues and feature requests, use the project's GitHub repository. Include your browser and device details, but do not post API keys or personal health records.</p><div class="actions"><a class="action" href="https://github.com/jirojrm-cyber/wisdomscroll/issues" target="_blank" rel="noopener">Open feedback page ↗</a></div></div>
 </details>
+<button type="button" class="item share-app" id="share-app"><span class="iconbox"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></span><span class="item-copy"><b>Share WisdomScroll</b><small>Send the app to a friend</small></span><span class="chev" aria-hidden="true">›</span></button>
 
 </section>
 
@@ -456,6 +457,12 @@ document.querySelectorAll('.settings-section').forEach(function(section){
   if(!detail.open)return;
   menus.forEach(function(other){if(other!==detail)other.open=false;});
  });});
+});
+$('share-app').addEventListener('click',function(){
+ var url=/github\.io$/.test(location.hostname)?location.origin+location.pathname.replace(/[^/]*$/,''):'https://jirojrm-cyber.github.io/wisdomscroll/';
+ var text='WisdomScroll: grow your mind and body. Ideas from great books, read aloud, plus a tracker for training, food and habits.';
+ function copy(){try{navigator.clipboard.writeText(url).then(function(){toast('Link copied. Paste it to a friend.');},function(){prompt('Copy this link:',url);});}catch(e){prompt('Copy this link:',url);}}
+ if(navigator.share)navigator.share({title:'WisdomScroll',text:text,url:url}).catch(function(e){if(!e||e.name!=='AbortError')copy();});else copy();
 });
 readSettings();renderProfile();updateStorage();initAccount();
 if(location.hash==='#account'){setTimeout(function(){$('account-group').open=true;$('account-group').scrollIntoView({behavior:'smooth',block:'center'});},150);}
