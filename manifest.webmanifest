@@ -6,8 +6,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0b1423",
-  "theme_color": "#0b1423",
+  "background_color": "#121212",
+  "theme_color": "#121212",
   "categories": [
     "education",
     "books",
@@ -81,23 +81,23 @@
   ],
   "screenshots": [
     {
-      "src": "assets/screen-home.webp",
-      "sizes": "780x1688",
-      "type": "image/webp",
+      "src": "assets/screen-home.jpg",
+      "sizes": "375x812",
+      "type": "image/jpeg",
       "form_factor": "narrow",
       "label": "Home: your growth hub"
     },
     {
-      "src": "assets/screen-reading.webp",
-      "sizes": "780x1688",
-      "type": "image/webp",
+      "src": "assets/screen-reading.jpg",
+      "sizes": "390x844",
+      "type": "image/jpeg",
       "form_factor": "narrow",
       "label": "Reading: one idea from a great book per swipe"
     },
     {
-      "src": "assets/screen-body.webp",
-      "sizes": "780x1688",
-      "type": "image/webp",
+      "src": "assets/screen-body.jpg",
+      "sizes": "375x812",
+      "type": "image/jpeg",
       "form_factor": "narrow",
       "label": "Body Growth: weight, training, food and habits"
     }

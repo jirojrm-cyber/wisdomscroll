@@ -7,7 +7,7 @@ const http = require('node:http');
 const { chromium } = require('playwright');
 const root = path.resolve(__dirname, '..');
 let release = 'A';
-const types = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.webp': 'image/webp' };
+const types = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg' };
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost');
@@ -16,7 +16,7 @@ const server = http.createServer(async (req, res) => {
     const file = path.resolve(root, relative);
     if (!file.startsWith(root + path.sep)) throw new Error('outside root');
     let body = await fs.readFile(file);
-    if (relative === 'sw.js') body = Buffer.from(body.toString().replace('shell-v19', release === 'A' ? 'shell-v19' : 'shell-v20'));
+    if (relative === 'sw.js') body = Buffer.from(body.toString().replace(/shell-v\d+/, 'shell-test-' + release));
     // Mark the three shell parts independently to detect a mixed-version load.
     if (relative.endsWith('.html')) body = Buffer.from(body.toString().replace('<html', '<html data-test-release="' + release + '"'));
     if (relative === 'ws-ui.js') body = Buffer.from(body.toString() + '\nwindow.__testRelease = "' + release + '";');
@@ -79,7 +79,7 @@ const server = http.createServer(async (req, res) => {
       await caches.open('unrelated-app-cache');
       await caches.open('wisdomscroll:other-scope:shell-v1');
     });
-    const shellA = await page.evaluate(async () => (await caches.keys()).find(k => k.endsWith('shell-v19')));
+    const shellA = await page.evaluate(async () => (await caches.keys()).find(k => k.endsWith('shell-test-A')));
     release = 'B';
     await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
     await page.waitForFunction(async () => !!(await navigator.serviceWorker.getRegistration()).waiting);
