@@ -48,41 +48,19 @@ header{min-width:0}
 #weight-form .grid>.field{min-width:0;max-width:100%}
 #weight-form .grid input{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box}
 #weight-form .grid .field:nth-child(3){grid-column:1/-1}
-</style><link rel="stylesheet" href="ws-ui.css"></head>
+</style><link rel="stylesheet" href="ws-ui.css"><link rel="stylesheet" href="body-dash.css"></head>
 <body><div id="app">
 <header><button class="back" id="back" aria-label="Back to WisdomScroll home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><div class="brand"><small>WisdomScroll</small><h1>Body Growth</h1></div><a class="head-action" href="./settings.html" aria-label="Open main WisdomScroll settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></a><button class="head-action" id="export" aria-label="Export Body Growth data" title="Export"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button></header>
 <main>
 <section class="view active" id="overview">
-<div class="hero"><div class="eyebrow">Your physical growth journey</div><h2>Transform your body.<br>Build your confidence.</h2><p>Track the habits and measurable progress behind a stronger, healthier body. Consistency over perfection.</p></div>
-<div class="section-head"><h3>Body overview</h3><span class="subtle" id="overview-date"></span></div>
-<div class="grid">
-<div class="stat"><div class="label">Current weight</div><div class="value" id="current-weight">— <span class="unit">kg</span></div><div class="subtle" id="weight-change">Add your first measurement</div></div>
-<div class="stat"><div class="label">BMI</div><div class="value gold" id="bmi-value">—</div><div class="subtle" id="bmi-category">Based on your profile</div></div>
-<div class="stat"><div class="label">Weight to goal</div><div class="value" id="remaining">— <span class="unit">kg</span></div><div class="subtle">Remaining to target</div></div>
-<div class="stat"><div class="label">Goal progress</div><div class="value gold" id="goal-percent">—</div><div class="subtle">Starting weight to target</div></div>
-</div>
-<div class="panel progress-wrap"><div class="progress-meta"><b>Fat-loss / body goal progress</b><span id="goal-label">Set your goal</span></div><div class="track"><i id="goal-bar"></i></div><p class="notice" id="goal-caption">Add your body profile and target weight to begin.</p></div>
-<div class="section-head"><h3>Today's habits</h3><span class="subtle" id="today-label"></span></div>
-<div class="grid">
-<div class="stat"><div class="label">Calories eaten</div><div class="value" id="today-calories">—</div><div class="subtle" id="calorie-target-label">Set profile for target</div></div>
-<div class="stat"><div class="label">Protein</div><div class="value" id="today-protein">0 <span class="unit">g</span></div><div class="subtle" id="protein-target-label">Daily target not set</div></div>
-<div class="stat"><div class="label">Steps</div><div class="value" id="today-steps">0</div><div class="subtle" id="step-goal-label">Goal 8,000</div></div>
-<div class="stat"><div class="label">Active energy</div><div class="value" id="today-active">0 <span class="unit">kcal</span></div><div class="subtle">From activity records</div></div>
-</div>
+<div class="section-head"><h3>Today</h3><span class="subtle" id="overview-date"></span></div>
+<div id="bd-dash"></div>
 <div class="panel"><div class="section-head" style="margin-top:0"><h3>Daily habits</h3><span class="subtle" id="habit-summary">0/5 complete</span></div><div class="track"><i id="habit-bar"></i></div><div id="habit-list" class="habit-list"></div><p class="notice" id="habit-week">Weekly consistency will appear here.</p></div>
-<div class="section-head"><h3>Quick actions</h3><span class="subtle">Build momentum</span></div>
-<div class="actions">
-<button class="action" data-go="weight"><span>＋</span><b>Record weight</b></button>
-<button class="action" data-go="training"><span>＋</span><b>Log workout</b></button>
-<button class="action" data-go="nutrition"><span>＋</span><b>Log food</b></button>
-<button class="action" data-go="activity"><span>＋</span><b>Log activity</b></button>
-</div>
-<div class="panel"><h3>Recent activity</h3><div id="recent-activity" class="records"><div class="empty">Your weight, workouts, meals and activity will appear here.</div></div></div>
-<p class="notice">BMI is a screening measure, not a diagnosis or a complete measure of body composition. Weight fluctuates naturally. Calorie estimates are starting points, not medical prescriptions.</p>
+<p class="notice bd-foot">Ranges: BMI China adult standard · steps Tudor-Locke · protein ISSN. Estimates, not medical advice.</p>
 </section>
 
 <section class="view" id="profile">
-<div class="section-head"><h3>Body profile &amp; goals</h3><span class="subtle">Fitness profile · Metric</span></div><p class="notice">This profile stores your fitness measurements and goals only. Your main WisdomScroll identity, app preferences, privacy, integrations and backups are managed centrally in <a href="./settings.html" style="color:var(--accent);font-weight:700">App Settings ↗</a>.</p>
+<div class="section-head"><h3>Body profile &amp; goals</h3><span class="subtle">Fitness profile · Metric</span></div>
 <div class="panel"><form id="profile-form">
 <div class="grid">
 <div class="field"><label for="age">Age (years)</label><input id="age" type="number" min="18" max="120" placeholder="e.g. 28"></div>
@@ -91,6 +69,7 @@ header{min-width:0}
 <div class="field"><label for="start">Starting weight (kg)</label><input id="start" type="number" min="25" max="400" step=".1" placeholder="e.g. 90"></div>
 <div class="field"><label for="target">Target weight (kg)</label><input id="target" type="number" min="25" max="400" step=".1" placeholder="e.g. 75"></div>
 <div class="field"><label for="step-goal">Daily step goal</label><input id="step-goal" type="number" min="500" max="50000" step="500" value="8000"></div>
+<div class="field"><label for="train-goal">Gym days per week</label><input id="train-goal" type="number" min="1" max="7" step="1" value="3"></div>
 </div>
 <div class="field"><label for="goal-type">Primary goal</label><select id="goal-type"><option value="fat-loss">Fat loss</option><option value="recomposition">Body recomposition</option><option value="muscle">Muscle building</option><option value="maintenance">Weight maintenance</option></select></div>
 <div class="grid">
@@ -100,7 +79,7 @@ header{min-width:0}
 <div class="field"><label for="waist">Current waist measurement (cm) · optional</label><input id="waist" type="number" min="30" max="250" step=".1" placeholder="Optional"></div>
 <div class="form-actions"><button class="btn primary" type="submit">Save profile &amp; goals</button></div></form></div>
 <div class="panel"><h3>Estimated daily energy needs</h3><div class="grid"><div class="stat"><div class="label">Resting energy (BMR)</div><div class="value" id="bmr-estimate">—</div><div class="subtle">Estimated kcal/day</div></div><div class="stat"><div class="label">Daily calorie target</div><div class="value gold" id="calorie-estimate">—</div><div class="subtle">Estimated kcal/day</div></div></div><p class="notice" id="energy-note">Complete age, height and body weight to calculate an estimate. Uses the Mifflin–St Jeor equation and an activity multiplier.</p></div>
-<div class="panel"><h3>How the estimate works</h3><p class="notice">Resting energy is estimated from age, height, weight and the selected sex coefficient. The app multiplies this by your activity level, then applies your chosen goal adjustment. Actual energy needs vary. Review the trend over several weeks rather than treating one estimate as exact.</p></div>
+
 </section>
 
 <section class="view" id="weight">
@@ -133,7 +112,7 @@ header{min-width:0}
 <section class="view" id="activity">
 <div class="section-head"><h3>Daily activity</h3><span class="subtle">Steps · distance · energy</span></div>
 <div class="panel"><form id="activity-form"><div class="grid"><div class="field"><label for="activity-date">Date</label><input id="activity-date" type="date" required></div><div class="field"><label for="activity-source">Data source</label><input id="activity-source" maxlength="40" value="Manual" placeholder="e.g. Apple Health"></div><div class="field"><label for="steps">Steps</label><input id="steps" type="number" min="0" max="200000" placeholder="e.g. 8500"></div><div class="field"><label for="distance">Distance (km)</label><input id="distance" type="number" min="0" max="300" step=".01" placeholder="e.g. 5.2"></div><div class="field"><label for="active-calories">Active calories (kcal)</label><input id="active-calories" type="number" min="0" max="20000" placeholder="e.g. 420"></div></div><button class="btn primary" type="submit">＋ Save daily activity</button></form></div>
-<div class="panel"><h3>Import from wearables &amp; health apps</h3><div class="filebox"><p class="notice" style="margin-top:0">Import exported data from Apple Health, Fitbit, Garmin, Google Fit / Health Connect or Strava. Supported formats: Apple Health XML, CSV, JSON, GPX and TCX.</p><input id="wearable-file" class="file-hidden" type="file" multiple accept=".xml,.csv,.json,.gpx,.tcx,text/csv,application/json,application/xml,text/xml"><div class="file-row"><label class="btn" for="wearable-file">Choose files</label><button class="btn primary" id="import-btn" type="button" disabled>Import</button></div><p class="file-status" id="import-status" aria-live="polite">No file chosen yet</p></div><p class="notice"><strong>Important:</strong> this version imports files you export from those services; it does not yet provide live background synchronisation or OAuth account connections. A browser PWA cannot directly read Apple Health or Android Health Connect. Avoid importing overlapping data from multiple devices for the same day, as that can double-count activity.</p></div>
+<div class="panel"><h3>Import from wearables &amp; health apps</h3><div class="filebox"><p class="notice" style="margin-top:0">Import exported data from Apple Health, Fitbit, Garmin, Google Fit / Health Connect or Strava. Supported formats: Apple Health XML, CSV, JSON, GPX and TCX.</p><input id="wearable-file" class="file-hidden" type="file" multiple accept=".xml,.csv,.json,.gpx,.tcx,text/csv,application/json,application/xml,text/xml"><div class="file-row"><label class="btn" for="wearable-file">Choose files</label><button class="btn primary" id="import-btn" type="button" disabled>Import</button></div><p class="file-status" id="import-status" aria-live="polite">No file chosen yet</p></div><p class="notice">Export from your watch or health app, then import here. Live syncing needs a native app.</p></div>
 <div class="panel"><h3>Imported &amp; manual activity</h3><div id="activity-records" class="records"><div class="empty">No activity records yet.</div></div></div>
 </section>
 </main></div>
@@ -148,7 +127,7 @@ function localDate(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2
 var TODAY=localDate(new Date());
 function ask(t,m,ok){return window.wsConfirm?wsConfirm(t,m,ok,true):Promise.resolve(confirm(m||t));}
 function niceDate(d){if(!d)return'';if(d===TODAY)return'Today';var y=new Date();y.setDate(y.getDate()-1);if(d===localDate(y))return'Yesterday';var p=String(d).split('-');if(p.length!==3)return String(d);var dt=new Date(+p[0],+p[1]-1,+p[2]);return dt.toLocaleDateString(undefined,dt.getFullYear()===new Date().getFullYear()?{weekday:'short',month:'short',day:'numeric'}:{month:'short',day:'numeric',year:'numeric'});}
-var EMPTY={profile:{age:'',sex:'unspecified',height:'',start:'',target:'',goalType:'fat-loss',stepGoal:8000,activityLevel:'1.2',deficit:15,waist:''},weights:[],workouts:[],nutrition:[],activities:[]};
+var EMPTY={profile:{age:'',sex:'unspecified',height:'',start:'',target:'',goalType:'fat-loss',stepGoal:8000,trainGoal:3,activityLevel:'1.2',deficit:15,waist:''},weights:[],workouts:[],nutrition:[],activities:[]};
 var data;
 function clone(x){return JSON.parse(JSON.stringify(x));}
 try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');data=saved&&typeof saved==='object'?saved:clone(EMPTY);}catch(e){data=clone(EMPTY);}
@@ -174,25 +153,12 @@ function energyEstimate(){var p=data.profile,w=currentWeight(),age=n(p.age),heig
 function todayTotals(){var meals=data.nutrition.filter(function(x){return x.date===TODAY;});return meals.reduce(function(a,x){a.calories+=n(x.calories);a.protein+=n(x.protein);a.carbs+=n(x.carbs);a.fat+=n(x.fat);return a;},{calories:0,protein:0,carbs:0,fat:0,count:meals.length});}
 function todayActivity(){return data.activities.filter(function(x){return x.date===TODAY;}).reduce(function(a,x){a.steps+=n(x.steps);a.distance+=n(x.distance);a.calories+=n(x.calories);return a;},{steps:0,distance:0,calories:0});}
 function render(){var c=currentWeight(),b=bmi(),p=goalProgress(),g=data.profile,energy=energyEstimate(),t=todayTotals(),a=todayActivity(),target=n(g.target),start=n(g.start);
-$('current-weight').innerHTML=c?kg(c):'— <span class="unit">kg</span>';
-$('weight-change').textContent=(start&&c)?(start-c>=0?fmt(start-c,1)+' kg below start':fmt(c-start,1)+' kg above start'):'Add starting weight and measurements';
-$('bmi-value').textContent=b?b.toFixed(1):'—';$('bmi-category').textContent=bmiText(b);
-$('remaining').innerHTML=(c&&target)?kg(Math.abs(c-target)):'— <span class="unit">kg</span>';
-$('goal-percent').textContent=p===null?'—':p.toFixed(1)+'%';$('goal-label').textContent=p===null?'Set your goal':p.toFixed(1)+'% complete';$('goal-bar').style.width=(p||0)+'%';
-$('goal-caption').textContent=(start&&target&&c)?fmt(Math.abs(c-target),1)+' kg to your target · '+fmt(100-(p||0),1)+'% remaining':'Add your starting, current and target weight to track progress.';
-$('overview-date').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});$('today-label').textContent='Today';
-$('today-calories').textContent=fmt(t.calories);$('calorie-target-label').textContent=energy?'Target '+fmt(energy.target)+' kcal':'Set profile for target';$('today-protein').innerHTML=fmt(t.protein)+' <span class="unit">g</span>';$('protein-target-label').textContent=energy?'Target '+fmt(energy.protein)+' g':'Daily target not set';$('today-steps').textContent=fmt(a.steps);$('step-goal-label').textContent='Goal '+fmt(n(g.stepGoal)||8000);$('today-active').innerHTML=fmt(a.calories)+' <span class="unit">kcal</span>';
+$('overview-date').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+if(window.BGDash)BGDash.render();
 renderHabits();
-$('age').value=g.age;$('sex').value=g.sex;$('height').value=g.height;$('start').value=g.start;$('target').value=g.target;$('step-goal').value=g.stepGoal;$('goal-type').value=g.goalType;$('activity-level').value=g.activityLevel;$('deficit').value=g.deficit;$('waist').value=g.waist;
+$('age').value=g.age;$('sex').value=g.sex;$('height').value=g.height;$('start').value=g.start;$('target').value=g.target;$('step-goal').value=g.stepGoal;$('train-goal').value=g.trainGoal||3;$('goal-type').value=g.goalType;$('activity-level').value=g.activityLevel;$('deficit').value=g.deficit;$('waist').value=g.waist;
 $('bmr-estimate').textContent=energy?fmt(energy.bmr):'—';$('calorie-estimate').textContent=energy?fmt(energy.target):'—';$('energy-note').textContent=energy?'Estimated maintenance: '+fmt(energy.tdee)+' kcal/day. Fat-loss adjustment is applied to this estimate; monitor your trend and adjust gradually.':'Complete age, height and body weight to calculate an estimate. Uses the Mifflin–St Jeor equation and an activity multiplier.';
 renderWeights();renderWorkouts();renderFood();renderActivities();renderProgress();
-var recent=[];
-data.weights.forEach(function(x){recent.push({date:x.date,title:'Weight measurement',detail:kg(x.value)});});
-data.workouts.forEach(function(x){recent.push({date:x.date,title:x.exercise,detail:x.duration?x.duration+' min':x.sets+' sets'});});
-data.nutrition.forEach(function(x){recent.push({date:x.date,title:x.food,detail:fmt(x.calories)+' kcal'});});
-data.activities.forEach(function(x){recent.push({date:x.date,title:'Daily activity · '+x.source,detail:fmt(x.steps)+' steps'});});
-recent.sort(function(x,y){return y.date.localeCompare(x.date);});recent=recent.slice(0,5);
-$('recent-activity').innerHTML=recent.length?recent.map(function(x){return '<div class="record"><div><b>'+esc(x.title)+'</b><small>'+esc(niceDate(x.date))+'</small></div><div class="right"><b>'+esc(x.detail)+'</b></div></div>';}).join(''):'<div class="empty">Your weight, workouts, meals and activity will appear here.</div>';
 }
 function renderWeights(){var a=sortedWeights().reverse();$('weight-records').innerHTML=a.length?a.map(function(x){return '<div class="record"><div><b>'+esc(niceDate(x.date))+' · '+kg(n(x.value))+'</b><small>'+(x.waist?'Waist '+esc(x.waist)+' cm · ':'')+esc(x.note||'Weight measurement')+'</small></div><button class="btn small" data-del-weight="'+esc(x.id)+'">Delete</button></div>';}).join(''):'<div class="empty">No measurements yet.</div>';}
 function renderWorkouts(){var a=data.workouts.slice().sort(function(x,y){return y.date.localeCompare(x.date);});$('workout-records').innerHTML=a.length?a.map(function(x){var detail=x.type==='strength'?(x.sets||'—')+' sets × '+(x.reps||'—')+' reps · '+(x.weight?kg(x.weight):'load not recorded'):(x.duration||'—')+' min';return '<div class="record"><div><b>'+esc(x.exercise)+' · '+esc(({strength:'Strength',cardio:'Cardio',mobility:'Mobility',sport:'Sport'})[x.type]||x.type||x.muscle||'Workout')+'</b><small>'+esc(niceDate(x.date))+' · '+esc(detail)+(x.calories?' · '+fmt(x.calories)+' kcal':'')+'</small><small>'+esc(x.note||'')+'</small></div><button class="btn small" data-del-workout="'+esc(x.id)+'">Delete</button></div>';}).join(''):'<div class="empty">Your logged workouts will appear here.</div>';}
@@ -244,7 +210,8 @@ function show(tab){document.querySelectorAll('.view').forEach(function(x){x.clas
 document.querySelectorAll('[data-tab]').forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-tab'));});});
 document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-go'));});});
 $('back').addEventListener('click',function(){location.href='./index.html';});
-$('profile-form').addEventListener('submit',function(e){e.preventDefault();var p={age:val('age'),sex:val('sex'),height:val('height'),start:val('start'),target:val('target'),stepGoal:val('step-goal')||8000,goalType:val('goal-type'),activityLevel:val('activity-level'),deficit:val('deficit'),waist:val('waist')};if(p.age&&(n(p.age)<18||n(p.age)>120)){toast('Please enter an adult age between 18 and 120.');return;}if(p.height&&(n(p.height)<100||n(p.height)>230)){toast('Please check your height in centimetres.');return;}if((p.start&&(n(p.start)<25||n(p.start)>400))||(p.target&&(n(p.target)<25||n(p.target)>400))){toast('Please check the weight values.');return;}data.profile=p;persist();render();toast('Body profile saved.');});
+$('profile-form').addEventListener('submit',function(e){e.preventDefault();var p={age:val('age'),sex:val('sex'),height:val('height'),start:val('start'),target:val('target'),stepGoal:val('step-goal')||8000,trainGoal:Math.max(1,Math.min(7,n(val('train-goal'))||3)),goalType:val('goal-type'),activityLevel:val('activity-level'),deficit:val('deficit'),waist:val('waist')};if(p.age&&(n(p.age)<18||n(p.age)>120)){toast('Please enter an adult age between 18 and 120.');return;}if(p.height&&(n(p.height)<100||n(p.height)>230)){toast('Please check your height in centimetres.');return;}if((p.start&&(n(p.start)<25||n(p.start)>400))||(p.target&&(n(p.target)<25||n(p.target)>400))){toast('Please check the weight values.');return;}data.profile=p;persist();render();toast('Body profile saved.');});
+window.BG={get data(){return data;},n:n,fmt:fmt,esc:esc,uid:uid,localDate:localDate,today:function(){return TODAY;},persist:persist,render:render,toast:toast,show:show,energyEstimate:energyEstimate,currentWeight:currentWeight,bmi:bmi,sortedWeights:sortedWeights};
 $('weight-date').value=TODAY;$('workout-date').value=TODAY;$('food-date').value=TODAY;$('activity-date').value=TODAY;$('food-date').addEventListener('change',renderFood);
 $('weight-form').addEventListener('submit',function(e){e.preventDefault();var v=n(val('weight-input')),date=val('weight-date'),existing=data.weights.find(function(x){return x.date===date;});if(v<25||v>400||!date){toast('Enter a valid weight and date.');return;}if(existing){existing.value=v;existing.waist=val('waist-input');existing.note=val('weight-note').trim();}else data.weights.push({id:uid(),date:date,value:v,waist:val('waist-input'),note:val('weight-note').trim()});data.weights.sort(function(a,b){return a.date.localeCompare(b.date);});persist();render();$('weight-input').value='';$('waist-input').value='';$('weight-note').value='';toast('Weight measurement saved.');});
 $('workout-form').addEventListener('submit',function(e){e.preventDefault();var exercise=val('exercise').trim(),date=val('workout-date'),type=val('workout-type'),sets=n(val('sets')),reps=val('reps').trim();if(!exercise||!date){toast('Enter an exercise and date.');return;}if(type==='strength'&&(!sets||!reps)){toast('Enter sets and reps for strength training.');return;}data.workouts.push({id:uid(),date:date,exercise:exercise,type:type,muscle:val('muscle'),sets:sets,reps:reps,weight:n(val('lift')),duration:n(val('duration')),calories:n(val('workout-calories')),note:val('workout-note').trim()});persist();render();$('exercise').value='';$('lift').value='';$('duration').value='';$('workout-calories').value='';$('workout-note').value='';toast('Workout saved.');});
@@ -307,5 +274,8 @@ document.addEventListener('visibilitychange',function(){if(document.hidden)retur
 
 })();
 </script>
+<button type="button" id="bd-fab" aria-label="Log weight, gym, steps or food"><span aria-hidden="true">+</span>Log</button>
+<div class="ql" id="ql" hidden><div class="ql-backdrop"></div><div class="ql-sheet" role="dialog" aria-modal="true" aria-labelledby="ql-title"><div class="ql-grab"></div><div class="ql-head"><button type="button" id="ql-back" aria-label="Back" hidden>‹</button><h3 id="ql-title">Log today</h3><button type="button" id="ql-close" aria-label="Close">✕</button></div><div class="ql-body" id="ql-body"></div></div></div>
+<script src="body-dash.js" defer></script>
 <script src="ws-ui.js" defer></script>
 </body></html>
