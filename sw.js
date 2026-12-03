@@ -1,7 +1,7 @@
 /* Bump the shell version whenever a shipped page, script, style or asset changes.
    A release is precached together and stays unchanged until the user updates. */
 const PREFIX = "wisdomscroll:" + encodeURIComponent(self.registration.scope) + ":";
-const SHELL = PREFIX + "shell-v23";
+const SHELL = PREFIX + "shell-v24";
 const FONTS = PREFIX + "fonts-v1";
 const FILES = [
   "./", "index.html", "settings.html", "reading.html", "body-growth.html", "home.html",

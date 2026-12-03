@@ -53,8 +53,7 @@ html[data-ws="body"] #app > header {
 /* the header picks up a frosted background once the page scrolls under it */
 html[data-ws].ws-scrolled .topbar,
 html[data-ws="body"].ws-scrolled #app > header {
-  background: rgba(18,18,18,.94);
-  -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3);
+  background: rgba(18,18,18,.97);
   border-bottom-color: var(--ws-line);
 }
 html[data-ws="home"] .topbar, html[data-ws="settings"] .topbar { justify-content: space-between; }
@@ -256,3 +255,19 @@ html[data-ws] :is(button, a, input, select, textarea):focus-visible { outline: 2
 html[data-ws] .ws-dialog-actions .ws-ok, html[data-ws="reading"] .btn.solid, html[data-ws="body"] .btn.primary { background: var(--ws-accent); color: var(--ws-bg); border-color: var(--ws-accent); }
 html[data-ws] .ws-dialog-actions .ws-ok.danger { background: #c96a58; border-color: #c96a58; color: var(--ws-bg); }
 html[data-ws="reading"] .col-opt[aria-pressed="true"] .col-check::after { border-color: var(--ws-bg); }
+
+/* Body Growth on iPhone: date fields stay inside their column (iOS gives them a wide fixed size) */
+html[data-ws="body"] .field { min-width: 0; }
+html[data-ws="body"] .field input[type="date"] {
+  -webkit-appearance: none; appearance: none; display: block; width: 100%; max-width: 100%; min-width: 0;
+  box-sizing: border-box; height: 45px; line-height: 1.4; text-align: left;
+}
+html[data-ws="body"] .field input[type="date"]::-webkit-date-and-time-value { text-align: left; margin: 0; }
+html[data-ws="body"] .field select { text-overflow: ellipsis; }
+/* import: one clear "Choose files" button instead of the browser's own file box */
+html[data-ws="body"] .file-hidden { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+html[data-ws="body"] .file-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+html[data-ws="body"] .file-row .btn { display: flex; align-items: center; justify-content: center; text-align: center; cursor: pointer; }
+html[data-ws="body"] .file-row .btn:disabled { opacity: .45; }
+html[data-ws="body"] .file-hidden:focus-visible + .file-row label { outline: 2px solid var(--accent); outline-offset: 3px; }
+html[data-ws="body"] .file-status { margin: 10px 2px 0; color: var(--muted); font-size: 12.5px; line-height: 1.45; overflow-wrap: anywhere; }
