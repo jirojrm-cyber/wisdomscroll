@@ -78,52 +78,48 @@ button,a,summary{-webkit-tap-highlight-color:transparent}.item{transition:backgr
 .account-summary:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 @media(max-width:520px){.account-group .panel{padding:14px}.account-summary{gap:11px}.account-summary .iconbox{width:35px;height:35px;flex-basis:35px}}
 
-/* Settings information architecture: four calm groups, one expanded item per group. */
-.group-label{margin:25px 3px 10px;color:var(--accent);font-size:9px;letter-spacing:.19em}
-.account-group{margin-bottom:4px}
-.settings-section{margin-bottom:5px;border-radius:18px}
-.settings-section>details+details{border-top:1px solid #2C2C2C}
-.settings-section>details>.item{min-height:68px;padding:13px 15px;border-bottom:0}
-.settings-section>details[open]>.item{background:#EAEAEA05}
-.settings-section>details>.panel{border-bottom:0;padding:15px 16px 17px}
-.settings-section>details:last-child>.item{border-bottom:0}
-.settings-section .item-copy b{font-size:13px}
-.settings-section .item-copy small{font-size:10px}
-.settings-section .chev{font-size:21px}
-.intro{padding:25px 0 16px}
-.intro p{max-width:500px}
-.stats{display:none}
-@media(max-width:520px){
- .group-label{margin-top:22px}
- .settings-section>details>.item{min-height:66px;padding:12px 13px}
- .settings-section>details>.panel{padding:14px}
-}
+
+/* Compact Settings: consistent rows, essentials first, details on demand. */
+.wrap{max-width:640px}
+.intro{padding:24px 2px 18px}.intro h1{font-size:32px;margin:0 0 8px}.intro p{font-size:12px}
+.profile-card{min-height:82px;padding:16px;gap:12px;background:var(--panel);border-radius:16px;box-shadow:none}
+.profile-card:after{display:none}.avatar{width:46px;height:46px;flex-basis:46px;font-size:21px;box-shadow:none}
+.profile-copy h2{font-size:17px;margin-bottom:5px}.profile-copy p{overflow-wrap:anywhere;line-height:1.4}
+.local-pill{font-size:9px;letter-spacing:0;text-transform:none;color:var(--muted);background:none;padding:5px 7px}
+.settings-category{margin-top:24px}.group-label{margin:0 2px 9px;color:var(--muted);font:500 12px/1.4 Manrope,system-ui,sans-serif;letter-spacing:0;text-transform:none}
+.settings-section{border-radius:16px}.settings-section>details+details,.settings-section>.settings-share+details{border-top:1px solid var(--ws-line)}
+.settings-section .item{min-height:64px;padding:12px 14px;gap:12px;border-bottom:0}
+.settings-section .iconbox{width:30px;height:30px;flex-basis:30px;background:none;border-radius:0}
+.settings-section .item-copy b{font-size:13px}.settings-section .item-copy small{font-size:11px;margin-top:3px;line-height:1.4}
+.settings-section .panel{padding:4px 16px 18px;border-bottom:0}.settings-section .panel p{font-size:12px}
+.settings-section details[open]>.item{background:none}.settings-section details[open]>.item .iconbox{color:var(--accent)}
+.settings-share{width:100%;border:0;background:none;color:var(--cream);text-align:left;font:inherit;appearance:none}
+.settings-share .chev{font-size:17px}.settings-section .chev{margin-left:auto}
+.settings-update{padding:14px 0;margin:4px 0 12px;border-block:1px solid var(--ws-line)}
+.settings-update .row{margin-bottom:8px;font-size:12px}.settings-update .version{font-size:12px;color:var(--accent);margin:0}
+.settings-update #check-app-update{min-height:44px}.support-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.support-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--accent);font-size:12px;border:1px solid var(--ws-line);border-radius:10px}
+.foot{font-size:11px;letter-spacing:0;margin:24px 0 8px}.stats{display:none}
+.action.danger{color:#e09b91;border-color:#2C2C2C;background:transparent}
+details{scroll-margin-top:calc(var(--ws-header-h) + 16px)}
+@media(max-width:360px){.profile-card{padding:12px;gap:9px}.local-pill{max-width:62px}.settings-section .item{padding-inline:12px}}
 </style>
 <link rel="stylesheet" href="ws-ui.css"></head>
 <body>
 <main class="wrap">
 <header class="topbar"><a class="back" href="./index.html" aria-label="Back to Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><div class="brand">WisdomScroll</div><span style="flex:0 0 40px"></span></header>
-<section class="intro"><div class="eyebrow">YOUR PERSONAL SPACE</div><h1>Profile & Settings</h1><p>One place to manage your identity, preferences, connected experiences and personal data.</p></section>
+<section class="intro"><h1>Settings</h1><p>Your profile, preferences and app essentials.</p></section>
 <section class="profile-card" aria-label="Local profile">
   <button class="avatar" id="avatar-trigger" type="button" aria-label="Change profile picture" title="Change profile picture"><span id="avatar-initials">W</span><img id="avatar-image" alt="" hidden><span class="avatar-camera" aria-hidden="true">＋</span></button>
   <input id="avatar-file" type="file" accept="image/*" hidden>
-  <div class="profile-copy"><h2 id="profile-name">Your profile</h2><p id="profile-email">Personal growth workspace · This device</p></div>
-  <span class="local-pill" id="account-pill">LOCAL PROFILE</span>
+  <div class="profile-copy"><h2 id="profile-name">Your profile</h2><p id="profile-email">Saved on this device</p></div>
+  <span class="local-pill" id="account-pill">On device</span>
 </section>
-<section class="quick-access" aria-label="Quick actions">
-  <div class="group-label">Quick actions</div>
-  <button class="recommend-action" id="share-app" type="button">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
-    <span><b>Recommend to a friend</b><small>Share the app link. Your personal data stays private.</small></span><span aria-hidden="true">↗</span>
-  </button>
-  <div class="quick-links"><button type="button" data-open-section="account-group">Account &amp; sync</button><button type="button" data-open-section="backup-group">Data &amp; backup</button></div>
-  <div class="update-card"><div><b>WisdomScroll <span>v3.1.0</span></b><p id="app-update-status" role="status" aria-live="polite">This is the version installed on this device.</p></div><button id="check-app-update" type="button">Check for updates</button></div>
-</section>
-<div class="group-label">Account &amp; sync</div>
-<details class="group account-group" id="account-group">
+<section class="settings-category" aria-labelledby="account-heading"><h2 class="group-label" id="account-heading">Account</h2><div class="group settings-section">
+<details class="account-group" id="account-group">
   <summary class="item account-summary" aria-controls="account-signed-out account-signed-in">
     <span class="iconbox"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.4 3-5 7-5s6.3 1.6 7 5"/></svg></span>
-    <span class="item-copy"><b>Manage account</b><small id="account-summary-copy">Sign in to sync your identity across devices</small></span>
+    <span class="item-copy"><b>Account &amp; sync</b><small id="account-summary-copy">Sign in to sync your identity across devices</small></span>
     <span class="chev" aria-hidden="true">›</span>
   </summary>
   <div class="panel" id="account-signed-out">
@@ -141,23 +137,23 @@ button,a,summary{-webkit-tap-highlight-color:transparent}.item{transition:backgr
     <p class="auth-message" id="account-message-in" role="status" aria-live="polite"></p>
   </div>
 </details>
-
-<div class="group-label">Personalise</div>
-<section class="group settings-section">
 <details>
-  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.4 3-5 7-5s6.3 1.6 7 5"/></svg></span><span class="item-copy"><b>Personal information</b><small>Your shared WisdomScroll identity</small></span><span class="chev">›</span></summary>
+  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.4 3-5 7-5s6.3 1.6 7 5"/></svg></span><span class="item-copy"><b>Edit profile</b><small>Name and profile picture</small></span><span class="chev">›</span></summary>
   <div class="panel">
     <p>This is your shared local WisdomScroll profile. Your display name and picture appear across the main hub and connected experiences on this device. When signed in, they sync with your WisdomScroll account.</p>
     <div class="field"><label for="display-name">Display name</label><input id="display-name" maxlength="40" autocomplete="nickname" placeholder="What should WisdomScroll call you?"></div>
     <div class="actions"><button class="action" id="save-profile" type="button">Save profile</button></div>
   </div>
 </details>
+</div></section>
+
+<section class="settings-category" aria-labelledby="app-heading"><h2 class="group-label" id="app-heading">App & experiences</h2><div class="group settings-section">
 <details>
-  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="#17253a"/><circle cx="15" cy="12" r="2" fill="#17253a"/><circle cx="10" cy="18" r="2" fill="#17253a"/></svg></span><span class="item-copy"><b>App preferences</b><small>Language, appearance and measurement system</small></span><span class="chev">›</span></summary>
+  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="#1E1E1E"/><circle cx="15" cy="12" r="2" fill="#1E1E1E"/><circle cx="10" cy="18" r="2" fill="#1E1E1E"/></svg></span><span class="item-copy"><b>App preferences</b><small>Appearance, language and units</small></span><span class="chev">›</span></summary>
   <div class="panel">
     <div class="field"><label for="language">App language</label><select id="language"><option value="en">English</option><option value="km" disabled>Khmer · Coming soon</option></select><span class="tiny">English is available now. Khmer localization is planned; this selector will not change module content yet.</span></div>
     <div class="field"><label for="units">Measurement system</label><select id="units"><option value="metric">Metric · kg, cm, km</option></select><span class="tiny">Metric is the current supported system across Body Growth.</span></div>
-    <div class="field"><label>Appearance</label><div class="row"><span class="tiny">Midnight navy · Warm gold</span><span class="status good">Current theme</span></div></div>
+    <div class="field"><label>Appearance</label><div class="row"><span class="tiny">Charcoal · Blue accents</span><span class="status good">Current theme</span></div></div>
     <div class="actions"><button class="action" id="save-preferences" type="button">Save preferences</button></div>
   </div>
 </details>
@@ -169,38 +165,18 @@ button,a,summary{-webkit-tap-highlight-color:transparent}.item{transition:backgr
   <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><path d="m6 4 4 4-4 4-4-4zM18 12l4 4-4 4-4-4z"/><path d="m10 8 4 8M14 8l-4 8"/></svg></span><span class="item-copy"><b>Body Growth</b><small>Fitness goals, nutrition, workouts and measurements</small></span><span class="chev">›</span></summary>
   <div class="panel"><p>Body measurements, fat-loss goals, workouts, meals and activity records remain managed inside Body Growth.</p><div class="actions"><a class="action" href="./body-growth.html">Open Body Growth ↗</a></div></div>
 </details>
-</section>
-
-<div class="group-label">Connected services</div>
-<section class="group settings-section"><details>
-  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 9h8M8 13h5"/></svg></span><span class="item-copy"><b>Connections &amp; integrations</b><small>AI providers, wearables and external platforms</small></span><span class="chev">›</span></summary>
-  <div class="panel"><p>Connections are managed centrally here. Some provider-specific controls open the experience that currently uses them.</p><div class="service"><span><b>AI provider connection</b><small>Manage the provider and API key used for AI-generated reading ideas</small></span><a class="action" href="./reading.html?open=ai">Manage ↗</a></div>
+<details>
+  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 9h8M8 13h5"/></svg></span><span class="item-copy"><b>Connections &amp; integrations</b><small>AI provider, library sync and file imports</small></span><span class="chev">›</span></summary>
+  <div class="panel"><p>Manage the services available in your experiences.</p><div class="service"><span><b>AI provider connection</b><small>Manage the provider and API key used for AI-generated reading ideas</small></span><a class="action" href="./reading.html?open=ai">Manage ↗</a></div>
     <div class="service"><span><b>Reading library sync</b><small>Uses your central WisdomScroll sign-in for Reading library sync</small></span><a class="action secondary" href="./reading.html?open=account">Manage ↗</a></div>
     
     <div class="service"><span><b>Wearable data imports</b><small>Apple Health exports and compatible activity files</small></span><span class="status good">File import</span></div>
-    <div class="service"><span><b>Live Apple Health / Health Connect sync</b><small>Requires a native integration</small></span><span class="status soon">Not connected</span></div>
-    <div class="service"><span><b>Garmin / Fitbit live sync</b><small>Provider authorization is not configured</small></span><span class="status soon">Not connected</span></div>
-    <div class="service"><span><b>Spotify playlist playback</b><small>Not part of the current connected-services build</small></span><span class="status soon">Unavailable</span></div>
-    <p class="notice">A status label is not a live connection. File-based wearable imports are available in Body Growth; direct account synchronization is not yet implemented.</p>
+<p class="tiny">Live wearable sync is not available. Import activity files in Body Growth.</p>
   </div>
 </details>
-<details>
-  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="item-copy"><b>Notifications</b><small>Reminders and personal growth check-ins</small></span><span class="chev">›</span></summary>
-  <div class="panel"><p>Scheduled reminders and a unified notification centre are planned. No reminders are being sent by this version.</p><span class="status soon">Coming in a future update</span></div>
-</details>
-</section>
+</div></section>
 
-<div class="group-label">Privacy & data</div>
-<section class="group settings-section">
-<details>
-  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg></span><span class="item-copy"><b>Privacy & security</b><small>Understand where your information is stored</small></span><span class="chev">›</span></summary>
-  <div class="panel">
-    <p><b>WisdomScroll account.</b> Account sign-in is handled by Supabase. Your email is used for authentication and password recovery; your display name and compressed profile picture are stored in account metadata so they can appear on other devices. The browser stores the active sign-in session locally. Reading library data can sync through the same account. Body Growth records are currently stored locally on each device and are not yet cloud-synced.</p>
-    <p><b>AI providers.</b> When you use AI features, the relevant prompt or content is sent to the AI provider configured in Reading. Review that provider's privacy terms before sending sensitive information.</p>
-    <p><b>API credentials.</b> Reading's current browser-based AI connection stores provider credentials in browser storage. This is not equivalent to encrypted credential storage. Avoid using personal API keys on shared devices, and remove them in Reading settings when no longer needed.</p>
-    <p><b>Backups.</b> Export files can contain personal and health-related records. Keep them somewhere private.</p>
-  </div>
-</details>
+<section class="settings-category" aria-labelledby="data-heading"><h2 class="group-label" id="data-heading">Privacy & data</h2><div class="group settings-section">
 <details id="backup-group">
   <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg></span><span class="item-copy"><b>Data & backup</b><small>Export, restore or clear your local information</small></span><span class="chev">›</span></summary>
   <div class="panel">
@@ -216,35 +192,29 @@ button,a,summary{-webkit-tap-highlight-color:transparent}.item{transition:backgr
     <div class="actions"><button class="action danger" id="clear-data" type="button">Delete all local WisdomScroll data</button></div>
   </div>
 </details>
-</section>
-
-<div class="group-label">About & support</div>
-<section class="group settings-section">
 <details>
-  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><span class="item-copy"><b>About WisdomScroll</b><small>Product information and version</small></span><span class="chev">›</span></summary>
-  <div class="panel"><p><b>WisdomScroll</b> is a personal growth hub for learning, fitness and everyday progress.</p><div class="service"><span><b>App version</b><small>Current WisdomScroll release</small></span><span class="tiny" style="font-weight:800;letter-spacing:.04em;color:var(--accent)">v3.1.0</span></div><div class="service"><span><b>Application</b><small>WisdomScroll Web App</small></span><span class="tiny">Phase 3.0 · Unified platform</span></div><div class="service"><span><b>Architecture</b><small>Installable browser application</small></span><span class="tiny">PWA</span></div><p class="notice"><b>Offline use.</b> After the app has finished loading online once, saved Reading ideas and local Body Growth records work without a connection. AI generation, cloud sync, book covers and Spotify need internet. Keep backups of records stored on this device.</p><div class="actions"><a class="action secondary" href="https://github.com/jirojrm-cyber/wisdomscroll" target="_blank" rel="noopener">GitHub repository ↗</a></div></div>
+  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg></span><span class="item-copy"><b>Privacy & security</b><small>Understand where your information is stored</small></span><span class="chev">›</span></summary>
+  <div class="panel">
+    <p><b>WisdomScroll account.</b> Account sign-in is handled by Supabase. Your email is used for authentication and password recovery; your display name and compressed profile picture are stored in account metadata so they can appear on other devices. The browser stores the active sign-in session locally. Reading library data can sync through the same account. Body Growth records are currently stored locally on each device and are not yet cloud-synced.</p>
+    <p><b>AI providers.</b> When you use AI features, the relevant prompt or content is sent to the AI provider configured in Reading. Review that provider's privacy terms before sending sensitive information.</p>
+    <p><b>API credentials.</b> Reading's current browser-based AI connection stores provider credentials in browser storage. This is not equivalent to encrypted credential storage. Avoid using personal API keys on shared devices, and remove them in Reading settings when no longer needed.</p>
+    <p><b>Backups.</b> Export files can contain personal and health-related records. Keep them somewhere private.</p>
+  </div>
 </details>
+</div></section>
+
+<section class="settings-category" aria-labelledby="support-heading"><h2 class="group-label" id="support-heading">Help & about</h2><div class="group settings-section">
+<button class="item settings-share" id="share-app" type="button"><span class="iconbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></span><span class="item-copy"><b>Recommend to a friend</b><small>Share the app link</small></span><span class="chev" aria-hidden="true">↗</span></button>
 <details>
   <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.2 1.8c-1.1 1-1.7 1.3-1.7 2.7M12 17h.01"/></svg></span><span class="item-copy"><b>Help & feedback</b><small>Report a problem or suggest an improvement</small></span><span class="chev">›</span></summary>
-  <div class="panel"><p>For issues and feature requests, use the project's GitHub repository. Include your browser and device details, but do not post API keys or personal health records.</p><div class="actions"><a class="action" href="https://github.com/jirojrm-cyber/wisdomscroll/issues" target="_blank" rel="noopener">Open feedback page ↗</a></div></div>
+  <div class="panel"><p>For issues and feature requests, use the project's GitHub repository. Include your browser and device details, but do not post API keys or personal health records.</p><div class="actions"><a class="action" href="https://github.com/jirojrm-cyber/wisdomscroll/issues" target="_blank" rel="noopener">Open feedback page ↗</a></div><div class="support-links" aria-label="Contact WisdomScroll"><a href="https://t.me/lgl910" target="_blank" rel="noopener noreferrer">Telegram ↗</a><a href="https://www.instagram.com/smey_910/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></div></div>
 </details>
-
-</section>
-
-<div class="contact-section" aria-label="Contact WisdomScroll">
-  <div class="contact-title">Contact us</div>
-  <div class="contact-icons">
-    <a class="contact-btn" href="https://t.me/lgl910" target="_blank" rel="noopener noreferrer" aria-label="Open Telegram @lgl910">
-      <i><img src="data:image/png;base64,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" alt="" width="28" height="28"></i>
-      <span>Telegram</span>
-    </a>
-    <a class="contact-btn" href="https://www.instagram.com/smey_910/" target="_blank" rel="noopener noreferrer" aria-label="Open Instagram @smey_910">
-      <i><img src="data:image/png;base64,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" alt="" width="30" height="30"></i>
-      <span>Instagram</span>
-    </a>
-  </div>
-</div>
-<p class="foot">ONE APP · MANY WAYS TO GROW · v3.1.0</p>
+<details>
+  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><span class="item-copy"><b>About WisdomScroll</b><small>Version, updates and offline use</small></span><span class="chev">›</span></summary>
+  <div class="panel"><p><b>WisdomScroll</b> is a personal growth hub for learning, fitness and everyday progress.</p><div class="settings-update"><div class="row"><b>Installed version</b><span class="version">v3.1.1</span></div><p id="app-update-status" role="status" aria-live="polite">Check whether a newer version is available.</p><button class="action" id="check-app-update" type="button">Check for updates</button></div><p class="notice"><b>Offline use.</b> After the app has finished loading online once, saved Reading ideas and local Body Growth records work without a connection. AI generation, cloud sync, book covers and Spotify need internet. Keep backups of records stored on this device.</p><p class="tiny">Scheduled reminders and live wearable sync are planned; this version does not send reminders.</p><div class="actions"><a class="action secondary" href="https://github.com/jirojrm-cyber/wisdomscroll" target="_blank" rel="noopener">GitHub repository ↗</a></div></div>
+</details>
+</div></section>
+<p class="foot">WisdomScroll · v3.1.1</p>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -267,8 +237,8 @@ function initials(name){var words=String(name||'').trim().split(' ').filter(Bool
 function renderProfile(){
  var name=settings.profile.displayName||'Your profile',img=$('avatar-image'),fallback=$('avatar-initials');
  $('profile-name').textContent=name;$('display-name').value=settings.profile.displayName||'';
- $('profile-email').textContent=accountUser&&accountUser.email?accountUser.email:'Personal growth workspace · Sign in to sync across devices';
- $('account-pill').textContent=accountSession?'ACCOUNT CONNECTED':'LOCAL PROFILE';
+ $('profile-email').textContent=accountUser&&accountUser.email?accountUser.email:'Saved on this device';
+ $('account-pill').textContent=accountSession?'Connected':'On device';
  if(settings.profile.avatarData){img.src=settings.profile.avatarData;img.hidden=false;fallback.hidden=true;}
  else{img.removeAttribute('src');img.hidden=true;fallback.hidden=false;fallback.textContent=initials(settings.profile.displayName);}
  $('language').value=settings.preferences.language||'en';$('units').value='metric';
@@ -459,22 +429,11 @@ $('clear-data').addEventListener('click',async function(){
  try{if(window.indexedDB)indexedDB.deleteDatabase('wisdomscroll-audio');}catch(e){}
  toast('Local app data cleared. Returning home…');setTimeout(function(){location.href='./index.html';},900);
 });
-document.querySelectorAll('.settings-section').forEach(function(section){
- var menus=Array.from(section.children).filter(function(el){return el.tagName==='DETAILS';});
- menus.forEach(function(detail){detail.addEventListener('toggle',function(){
-  if(!detail.open)return;
-  menus.forEach(function(other){if(other!==detail)other.open=false;});
- });});
-});
-document.querySelectorAll('[data-open-section]').forEach(function(button){
- button.addEventListener('click',function(){
-  var section=document.getElementById(button.getAttribute('data-open-section'));
-  if(!section)return;
-  section.open=true;
-  section.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
-  var summary=section.querySelector('summary');if(summary)summary.focus({preventScroll:true});
- });
-});
+// Keep the list compact without resetting values in a closed form.
+var menus=Array.from(document.querySelectorAll('.settings-section > details'));
+menus.forEach(function(detail){detail.addEventListener('toggle',function(){
+ if(detail.open)menus.forEach(function(other){if(other!==detail)other.open=false;});
+});});
 $('share-app').addEventListener('click',function(){
  var url=/github\.io$/.test(location.hostname)?location.origin+location.pathname.replace(/[^/]*$/,''):'https://jirojrm-cyber.github.io/wisdomscroll/';
  var text='WisdomScroll: grow your mind and body. Ideas from great books, read aloud, plus a tracker for training, food and habits.';
