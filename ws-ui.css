@@ -147,24 +147,6 @@ html[data-ws] :is(.tile.active, .item, .metric-card) { transition: transform .18
 html[data-ws] :is(.tile.active, .item):active { transform: scale(.985); }
 
 /* ---------- update notice ---------- */
-/* Prominent actions use the same charcoal surfaces as the rest of Settings. */
-html[data-ws="settings"] .recommend-action { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 82px; padding: 17px; border-radius: 18px; border: 1px solid #2C2C2C; background: var(--ws-surface); color: var(--ws-cream); text-align: left; }
-html[data-ws="settings"] .recommend-action > svg { width: 24px; height: 24px; flex: none; fill: none; stroke: var(--ws-accent); stroke-width:1.75; }
-html[data-ws="settings"] .recommend-action > span:nth-child(2) { flex: 1; min-width: 0; }
-html[data-ws="settings"] .recommend-action b { display: block; color: var(--ws-accent); font-size: 14px; }
-html[data-ws="settings"] .recommend-action small { display: block; margin-top: 5px; color: var(--ws-muted); font-size: 11px; line-height: 1.5; }
-html[data-ws="settings"] .quick-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
-html[data-ws="settings"] .quick-links button, html[data-ws="settings"] #check-app-update { min-height: 44px; padding: 10px 14px; border: 1px solid #2C2C2C; border-radius: 12px; color: var(--ws-cream); background: var(--ws-surface-2); font: 600 12px/1.4 var(--ws-sans); }
-html[data-ws="settings"] .update-card { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 16px; border: 1px solid #2C2C2C; border-radius: 18px; background: var(--ws-surface); }
-html[data-ws="settings"] .update-card > div { flex: 1 1 200px; min-width: 0; }
-html[data-ws="settings"] .update-card b { font-size: 13px; }
-html[data-ws="settings"] .update-card b span { color: var(--ws-accent); margin-left: 6px; }
-html[data-ws="settings"] .update-card p { margin: 6px 0 0; color: var(--ws-muted); font-size: 11px; line-height: 1.5; }
-html[data-ws="settings"] #check-app-update { color: var(--ws-accent); border-color: var(--ws-accent-line); }
-html[data-ws="settings"] #check-app-update:disabled { opacity: .6; }
-html[data-ws="settings"] :is(#account-group, #backup-group) { scroll-margin-top: calc(var(--ws-header-h) + 18px); }
-@media (hover: hover) { html[data-ws="settings"] :is(.recommend-action, .quick-links button, #check-app-update):hover { background: var(--ws-accent-soft); border-color: var(--ws-accent); } }
-
 .ws-update {
   position: fixed; z-index: 200; left: 50%; bottom: calc(var(--ws-nav-h) + 18px + env(safe-area-inset-bottom, 0px));
   transform: translate(-50%, 20px); opacity: 0; pointer-events: none;

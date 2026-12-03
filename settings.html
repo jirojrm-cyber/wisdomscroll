@@ -78,52 +78,47 @@ button,a,summary{-webkit-tap-highlight-color:transparent}.item{transition:backgr
 .account-summary:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 @media(max-width:520px){.account-group .panel{padding:14px}.account-summary{gap:11px}.account-summary .iconbox{width:35px;height:35px;flex-basis:35px}}
 
-/* Settings information architecture: four calm groups, one expanded item per group. */
-.group-label{margin:25px 3px 10px;color:var(--accent);font-size:9px;letter-spacing:.19em}
-.account-group{margin-bottom:4px}
-.settings-section{margin-bottom:5px;border-radius:18px}
-.settings-section>details+details{border-top:1px solid #2C2C2C}
-.settings-section>details>.item{min-height:68px;padding:13px 15px;border-bottom:0}
-.settings-section>details[open]>.item{background:#EAEAEA05}
-.settings-section>details>.panel{border-bottom:0;padding:15px 16px 17px}
-.settings-section>details:last-child>.item{border-bottom:0}
-.settings-section .item-copy b{font-size:13px}
-.settings-section .item-copy small{font-size:10px}
-.settings-section .chev{font-size:21px}
-.intro{padding:25px 0 16px}
-.intro p{max-width:500px}
-.stats{display:none}
-@media(max-width:520px){
- .group-label{margin-top:22px}
- .settings-section>details>.item{min-height:66px;padding:12px 13px}
- .settings-section>details>.panel{padding:14px}
-}
+
+/* Compact Settings: consistent rows, essentials first, details on demand. */
+.wrap{max-width:640px}
+.intro{padding:24px 2px 18px}.intro h1{font-size:32px;margin:0 0 8px}.intro p{font-size:12px}
+.profile-card{min-height:82px;padding:16px;gap:12px;background:var(--panel);border-radius:16px;box-shadow:none}
+.profile-card:after{display:none}.avatar{width:46px;height:46px;flex-basis:46px;font-size:21px;box-shadow:none}
+.profile-copy h2{font-size:17px;margin-bottom:5px}.profile-copy p{overflow-wrap:anywhere;line-height:1.4}
+.local-pill{font-size:9px;letter-spacing:0;text-transform:none;color:var(--muted);background:none;padding:5px 7px}
+.settings-category{margin-top:24px}.group-label{margin:0 2px 9px;color:var(--muted);font:500 12px/1.4 Manrope,system-ui,sans-serif;letter-spacing:0;text-transform:none}
+.settings-section{border-radius:16px}.settings-section>details+details,.settings-section>.settings-share+details{border-top:1px solid var(--ws-line)}
+.settings-section .item{min-height:64px;padding:12px 14px;gap:12px;border-bottom:0}
+.settings-section .iconbox{width:30px;height:30px;flex-basis:30px;background:none;border-radius:0}
+.settings-section .item-copy b{font-size:13px}.settings-section .item-copy small{font-size:11px;margin-top:3px;line-height:1.4}
+.settings-section .panel{padding:4px 16px 18px;border-bottom:0}.settings-section .panel p{font-size:12px}
+.settings-section details[open]>.item{background:none}.settings-section details[open]>.item .iconbox{color:var(--accent)}
+.settings-share{width:100%;border:0;background:none;color:var(--cream);text-align:left;font:inherit;appearance:none}
+.settings-share .chev{font-size:17px}.settings-section .chev{margin-left:auto}
+.settings-update{padding:14px 0;margin:4px 0 12px;border-block:1px solid var(--ws-line)}
+.settings-update .row{margin-bottom:8px;font-size:12px}.settings-update .version{font-size:12px;color:var(--accent);margin:0}
+.settings-update #check-app-update{min-height:44px}
+.foot{font-size:11px;letter-spacing:0;margin:24px 0 8px}.stats{display:none}
+.action.danger{color:#e09b91;border-color:#2C2C2C;background:transparent}
+details{scroll-margin-top:calc(var(--ws-header-h) + 16px)}
+@media(max-width:360px){.profile-card{padding:12px;gap:9px}.local-pill{max-width:62px}.settings-section .item{padding-inline:12px}}
 </style>
 <link rel="stylesheet" href="ws-ui.css"></head>
 <body>
 <main class="wrap">
 <header class="topbar"><a class="back" href="./index.html" aria-label="Back to Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><div class="brand">WisdomScroll</div><span style="flex:0 0 40px"></span></header>
-<section class="intro"><div class="eyebrow">YOUR PERSONAL SPACE</div><h1>Profile & Settings</h1><p>One place to manage your identity, preferences, connected experiences and personal data.</p></section>
+<section class="intro"><h1>Settings</h1><p>Your profile, preferences and app essentials.</p></section>
 <section class="profile-card" aria-label="Local profile">
   <button class="avatar" id="avatar-trigger" type="button" aria-label="Change profile picture" title="Change profile picture"><span id="avatar-initials">W</span><img id="avatar-image" alt="" hidden><span class="avatar-camera" aria-hidden="true">＋</span></button>
   <input id="avatar-file" type="file" accept="image/*" hidden>
-  <div class="profile-copy"><h2 id="profile-name">Your profile</h2><p id="profile-email">Personal growth workspace · This device</p></div>
-  <span class="local-pill" id="account-pill">LOCAL PROFILE</span>
+  <div class="profile-copy"><h2 id="profile-name">Your profile</h2><p id="profile-email">Saved on this device</p></div>
+  <span class="local-pill" id="account-pill">On device</span>
 </section>
-<section class="quick-access" aria-label="Quick actions">
-  <div class="group-label">Quick actions</div>
-  <button class="recommend-action" id="share-app" type="button">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
-    <span><b>Recommend to a friend</b><small>Share the app link. Your personal data stays private.</small></span><span aria-hidden="true">↗</span>
-  </button>
-  <div class="quick-links"><button type="button" data-open-section="account-group">Account &amp; sync</button><button type="button" data-open-section="backup-group">Data &amp; backup</button></div>
-  <div class="update-card"><div><b>WisdomScroll <span>v3.1.0</span></b><p id="app-update-status" role="status" aria-live="polite">This is the version installed on this device.</p></div><button id="check-app-update" type="button">Check for updates</button></div>
-</section>
-<div class="group-label">Account &amp; sync</div>
-<details class="group account-group" id="account-group">
+<section class="settings-category" aria-labelledby="account-heading"><h2 class="group-label" id="account-heading">Account</h2><div class="group settings-section">
+<details class="account-group" id="account-group">
   <summary class="item account-summary" aria-controls="account-signed-out account-signed-in">
     <span class="iconbox"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.4 3-5 7-5s6.3 1.6 7 5"/></svg></span>
-    <span class="item-copy"><b>Manage account</b><small id="account-summary-copy">Sign in to sync your identity across devices</small></span>
+    <span class="item-copy"><b>Account &amp; sync</b><small id="account-summary-copy">Sign in to sync your identity across devices</small></span>
     <span class="chev" aria-hidden="true">›</span>
   </summary>
   <div class="panel" id="account-signed-out">
@@ -141,23 +136,23 @@ button,a,summary{-webkit-tap-highlight-color:transparent}.item{transition:backgr
     <p class="auth-message" id="account-message-in" role="status" aria-live="polite"></p>
   </div>
 </details>
-
-<div class="group-label">Personalise</div>
-<section class="group settings-section">
 <details>
-  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.4 3-5 7-5s6.3 1.6 7 5"/></svg></span><span class="item-copy"><b>Personal information</b><small>Your shared WisdomScroll identity</small></span><span class="chev">›</span></summary>
+  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.4 3-5 7-5s6.3 1.6 7 5"/></svg></span><span class="item-copy"><b>Edit profile</b><small>Name and profile picture</small></span><span class="chev">›</span></summary>
   <div class="panel">
     <p>This is your shared local WisdomScroll profile. Your display name and picture appear across the main hub and connected experiences on this device. When signed in, they sync with your WisdomScroll account.</p>
     <div class="field"><label for="display-name">Display name</label><input id="display-name" maxlength="40" autocomplete="nickname" placeholder="What should WisdomScroll call you?"></div>
     <div class="actions"><button class="action" id="save-profile" type="button">Save profile</button></div>
   </div>
 </details>
+</div></section>
+
+<section class="settings-category" aria-labelledby="app-heading"><h2 class="group-label" id="app-heading">App & experiences</h2><div class="group settings-section">
 <details>
-  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="#17253a"/><circle cx="15" cy="12" r="2" fill="#17253a"/><circle cx="10" cy="18" r="2" fill="#17253a"/></svg></span><span class="item-copy"><b>App preferences</b><small>Language, appearance and measurement system</small></span><span class="chev">›</span></summary>
+  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="#1E1E1E"/><circle cx="15" cy="12" r="2" fill="#1E1E1E"/><circle cx="10" cy="18" r="2" fill="#1E1E1E"/></svg></span><span class="item-copy"><b>App preferences</b><small>Appearance, language and units</small></span><span class="chev">›</span></summary>
   <div class="panel">
     <div class="field"><label for="language">App language</label><select id="language"><option value="en">English</option><option value="km" disabled>Khmer · Coming soon</option></select><span class="tiny">English is available now. Khmer localization is planned; this selector will not change module content yet.</span></div>
     <div class="field"><label for="units">Measurement system</label><select id="units"><option value="metric">Metric · kg, cm, km</option></select><span class="tiny">Metric is the current supported system across Body Growth.</span></div>
-    <div class="field"><label>Appearance</label><div class="row"><span class="tiny">Midnight navy · Warm gold</span><span class="status good">Current theme</span></div></div>
+    <div class="field"><label>Appearance</label><div class="row"><span class="tiny">Charcoal · Blue accents</span><span class="status good">Current theme</span></div></div>
     <div class="actions"><button class="action" id="save-preferences" type="button">Save preferences</button></div>
   </div>
 </details>
@@ -169,38 +164,18 @@ button,a,summary{-webkit-tap-highlight-color:transparent}.item{transition:backgr
   <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><path d="m6 4 4 4-4 4-4-4zM18 12l4 4-4 4-4-4z"/><path d="m10 8 4 8M14 8l-4 8"/></svg></span><span class="item-copy"><b>Body Growth</b><small>Fitness goals, nutrition, workouts and measurements</small></span><span class="chev">›</span></summary>
   <div class="panel"><p>Body measurements, fat-loss goals, workouts, meals and activity records remain managed inside Body Growth.</p><div class="actions"><a class="action" href="./body-growth.html">Open Body Growth ↗</a></div></div>
 </details>
-</section>
-
-<div class="group-label">Connected services</div>
-<section class="group settings-section"><details>
-  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 9h8M8 13h5"/></svg></span><span class="item-copy"><b>Connections &amp; integrations</b><small>AI providers, wearables and external platforms</small></span><span class="chev">›</span></summary>
-  <div class="panel"><p>Connections are managed centrally here. Some provider-specific controls open the experience that currently uses them.</p><div class="service"><span><b>AI provider connection</b><small>Manage the provider and API key used for AI-generated reading ideas</small></span><a class="action" href="./reading.html?open=ai">Manage ↗</a></div>
+<details>
+  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 9h8M8 13h5"/></svg></span><span class="item-copy"><b>Connections &amp; integrations</b><small>AI provider, library sync and file imports</small></span><span class="chev">›</span></summary>
+  <div class="panel"><p>Manage the services available in your experiences.</p><div class="service"><span><b>AI provider connection</b><small>Manage the provider and API key used for AI-generated reading ideas</small></span><a class="action" href="./reading.html?open=ai">Manage ↗</a></div>
     <div class="service"><span><b>Reading library sync</b><small>Uses your central WisdomScroll sign-in for Reading library sync</small></span><a class="action secondary" href="./reading.html?open=account">Manage ↗</a></div>
     
     <div class="service"><span><b>Wearable data imports</b><small>Apple Health exports and compatible activity files</small></span><span class="status good">File import</span></div>
-    <div class="service"><span><b>Live Apple Health / Health Connect sync</b><small>Requires a native integration</small></span><span class="status soon">Not connected</span></div>
-    <div class="service"><span><b>Garmin / Fitbit live sync</b><small>Provider authorization is not configured</small></span><span class="status soon">Not connected</span></div>
-    <div class="service"><span><b>Spotify playlist playback</b><small>Not part of the current connected-services build</small></span><span class="status soon">Unavailable</span></div>
-    <p class="notice">A status label is not a live connection. File-based wearable imports are available in Body Growth; direct account synchronization is not yet implemented.</p>
+<p class="tiny">Live wearable sync is not available. Import activity files in Body Growth.</p>
   </div>
 </details>
-<details>
-  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="item-copy"><b>Notifications</b><small>Reminders and personal growth check-ins</small></span><span class="chev">›</span></summary>
-  <div class="panel"><p>Scheduled reminders and a unified notification centre are planned. No reminders are being sent by this version.</p><span class="status soon">Coming in a future update</span></div>
-</details>
-</section>
+</div></section>
 
-<div class="group-label">Privacy & data</div>
-<section class="group settings-section">
-<details>
-  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg></span><span class="item-copy"><b>Privacy & security</b><small>Understand where your information is stored</small></span><span class="chev">›</span></summary>
-  <div class="panel">
-    <p><b>WisdomScroll account.</b> Account sign-in is handled by Supabase. Your email is used for authentication and password recovery; your display name and compressed profile picture are stored in account metadata so they can appear on other devices. The browser stores the active sign-in session locally. Reading library data can sync through the same account. Body Growth records are currently stored locally on each device and are not yet cloud-synced.</p>
-    <p><b>AI providers.</b> When you use AI features, the relevant prompt or content is sent to the AI provider configured in Reading. Review that provider's privacy terms before sending sensitive information.</p>
-    <p><b>API credentials.</b> Reading's current browser-based AI connection stores provider credentials in browser storage. This is not equivalent to encrypted credential storage. Avoid using personal API keys on shared devices, and remove them in Reading settings when no longer needed.</p>
-    <p><b>Backups.</b> Export files can contain personal and health-related records. Keep them somewhere private.</p>
-  </div>
-</details>
+<section class="settings-category" aria-labelledby="data-heading"><h2 class="group-label" id="data-heading">Privacy & data</h2><div class="group settings-section">
 <details id="backup-group">
   <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg></span><span class="item-copy"><b>Data & backup</b><small>Export, restore or clear your local information</small></span><span class="chev">›</span></summary>
   <div class="panel">
@@ -216,21 +191,28 @@ button,a,summary{-webkit-tap-highlight-color:transparent}.item{transition:backgr
     <div class="actions"><button class="action danger" id="clear-data" type="button">Delete all local WisdomScroll data</button></div>
   </div>
 </details>
-</section>
-
-<div class="group-label">About & support</div>
-<section class="group settings-section">
 <details>
-  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><span class="item-copy"><b>About WisdomScroll</b><small>Product information and version</small></span><span class="chev">›</span></summary>
-  <div class="panel"><p><b>WisdomScroll</b> is a personal growth hub for learning, fitness and everyday progress.</p><div class="service"><span><b>App version</b><small>Current WisdomScroll release</small></span><span class="tiny" style="font-weight:800;letter-spacing:.04em;color:var(--accent)">v3.1.0</span></div><div class="service"><span><b>Application</b><small>WisdomScroll Web App</small></span><span class="tiny">Phase 3.0 · Unified platform</span></div><div class="service"><span><b>Architecture</b><small>Installable browser application</small></span><span class="tiny">PWA</span></div><p class="notice"><b>Offline use.</b> After the app has finished loading online once, saved Reading ideas and local Body Growth records work without a connection. AI generation, cloud sync, book covers and Spotify need internet. Keep backups of records stored on this device.</p><div class="actions"><a class="action secondary" href="https://github.com/jirojrm-cyber/wisdomscroll" target="_blank" rel="noopener">GitHub repository ↗</a></div></div>
+  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg></span><span class="item-copy"><b>Privacy & security</b><small>Understand where your information is stored</small></span><span class="chev">›</span></summary>
+  <div class="panel">
+    <p><b>WisdomScroll account.</b> Account sign-in is handled by Supabase. Your email is used for authentication and password recovery; your display name and compressed profile picture are stored in account metadata so they can appear on other devices. The browser stores the active sign-in session locally. Reading library data can sync through the same account. Body Growth records are currently stored locally on each device and are not yet cloud-synced.</p>
+    <p><b>AI providers.</b> When you use AI features, the relevant prompt or content is sent to the AI provider configured in Reading. Review that provider's privacy terms before sending sensitive information.</p>
+    <p><b>API credentials.</b> Reading's current browser-based AI connection stores provider credentials in browser storage. This is not equivalent to encrypted credential storage. Avoid using personal API keys on shared devices, and remove them in Reading settings when no longer needed.</p>
+    <p><b>Backups.</b> Export files can contain personal and health-related records. Keep them somewhere private.</p>
+  </div>
 </details>
+</div></section>
+
+<section class="settings-category" aria-labelledby="support-heading"><h2 class="group-label" id="support-heading">Help & about</h2><div class="group settings-section">
+<button class="item settings-share" id="share-app" type="button"><span class="iconbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></span><span class="item-copy"><b>Recommend to a friend</b><small>Share the app link</small></span><span class="chev" aria-hidden="true">↗</span></button>
 <details>
   <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.2 1.8c-1.1 1-1.7 1.3-1.7 2.7M12 17h.01"/></svg></span><span class="item-copy"><b>Help & feedback</b><small>Report a problem or suggest an improvement</small></span><span class="chev">›</span></summary>
   <div class="panel"><p>For issues and feature requests, use the project's GitHub repository. Include your browser and device details, but do not post API keys or personal health records.</p><div class="actions"><a class="action" href="https://github.com/jirojrm-cyber/wisdomscroll/issues" target="_blank" rel="noopener">Open feedback page ↗</a></div></div>
 </details>
-
-</section>
-
+<details>
+  <summary class="item"><span class="iconbox"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><span class="item-copy"><b>About WisdomScroll</b><small>Version, updates and offline use</small></span><span class="chev">›</span></summary>
+  <div class="panel"><p><b>WisdomScroll</b> is a personal growth hub for learning, fitness and everyday progress.</p><div class="settings-update"><div class="row"><b>Installed version</b><span class="version">v3.1.1</span></div><p id="app-update-status" role="status" aria-live="polite">Check whether a newer version is available.</p><button class="action" id="check-app-update" type="button">Check for updates</button></div><p class="notice"><b>Offline use.</b> After the app has finished loading online once, saved Reading ideas and local Body Growth records work without a connection. AI generation, cloud sync, book covers and Spotify need internet. Keep backups of records stored on this device.</p><p class="tiny">Scheduled reminders and live wearable sync are planned; this version does not send reminders.</p><div class="actions"><a class="action secondary" href="https://github.com/jirojrm-cyber/wisdomscroll" target="_blank" rel="noopener">GitHub repository ↗</a></div></div>
+</details>
+</div></section>
 <div class="contact-section" aria-label="Contact WisdomScroll">
   <div class="contact-title">Contact us</div>
   <div class="contact-icons">
@@ -244,7 +226,7 @@ button,a,summary{-webkit-tap-highlight-color:transparent}.item{transition:backgr
     </a>
   </div>
 </div>
-<p class="foot">ONE APP · MANY WAYS TO GROW · v3.1.0</p>
+<p class="foot">WisdomScroll · v3.1.1</p>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -267,8 +249,8 @@ function initials(name){var words=String(name||'').trim().split(' ').filter(Bool
 function renderProfile(){
  var name=settings.profile.displayName||'Your profile',img=$('avatar-image'),fallback=$('avatar-initials');
  $('profile-name').textContent=name;$('display-name').value=settings.profile.displayName||'';
- $('profile-email').textContent=accountUser&&accountUser.email?accountUser.email:'Personal growth workspace · Sign in to sync across devices';
- $('account-pill').textContent=accountSession?'ACCOUNT CONNECTED':'LOCAL PROFILE';
+ $('profile-email').textContent=accountUser&&accountUser.email?accountUser.email:'Saved on this device';
+ $('account-pill').textContent=accountSession?'Connected':'On device';
  if(settings.profile.avatarData){img.src=settings.profile.avatarData;img.hidden=false;fallback.hidden=true;}
  else{img.removeAttribute('src');img.hidden=true;fallback.hidden=false;fallback.textContent=initials(settings.profile.displayName);}
  $('language').value=settings.preferences.language||'en';$('units').value='metric';
@@ -459,22 +441,11 @@ $('clear-data').addEventListener('click',async function(){
  try{if(window.indexedDB)indexedDB.deleteDatabase('wisdomscroll-audio');}catch(e){}
  toast('Local app data cleared. Returning home…');setTimeout(function(){location.href='./index.html';},900);
 });
-document.querySelectorAll('.settings-section').forEach(function(section){
- var menus=Array.from(section.children).filter(function(el){return el.tagName==='DETAILS';});
- menus.forEach(function(detail){detail.addEventListener('toggle',function(){
-  if(!detail.open)return;
-  menus.forEach(function(other){if(other!==detail)other.open=false;});
- });});
-});
-document.querySelectorAll('[data-open-section]').forEach(function(button){
- button.addEventListener('click',function(){
-  var section=document.getElementById(button.getAttribute('data-open-section'));
-  if(!section)return;
-  section.open=true;
-  section.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
-  var summary=section.querySelector('summary');if(summary)summary.focus({preventScroll:true});
- });
-});
+// Keep the list compact without resetting values in a closed form.
+var menus=Array.from(document.querySelectorAll('.settings-section > details'));
+menus.forEach(function(detail){detail.addEventListener('toggle',function(){
+ if(detail.open)menus.forEach(function(other){if(other!==detail)other.open=false;});
+});});
 $('share-app').addEventListener('click',function(){
  var url=/github\.io$/.test(location.hostname)?location.origin+location.pathname.replace(/[^/]*$/,''):'https://jirojrm-cyber.github.io/wisdomscroll/';
  var text='WisdomScroll: grow your mind and body. Ideas from great books, read aloud, plus a tracker for training, food and habits.';
