@@ -12,8 +12,18 @@
   function net() { root.classList.toggle("ws-offline", navigator.onLine === false); }
   window.addEventListener("online", net); window.addEventListener("offline", net); net();
 
-  if (!("serviceWorker" in navigator) || !window.isSecureContext) return;
+  var checkButton = document.getElementById("check-app-update");
+  function updateStatus(message) {
+    var status = document.getElementById("app-update-status");
+    if (status) status.textContent = message;
+  }
+  if (!("serviceWorker" in navigator) || !window.isSecureContext) {
+    if (checkButton) checkButton.disabled = true;
+    updateStatus("Update checks require a supported browser and a secure connection.");
+    return;
+  }
   var hadController = !!navigator.serviceWorker.controller;
+  var registrationPromise;
   var waiting = null, requested = false, reloading = false, retryTimer = null;
   function reloadOnce() {
     if (reloading) return;
@@ -23,6 +33,7 @@
   }
   function notice(worker) {
     waiting = worker || null;
+    updateStatus(waiting ? "New version ready. Save edits, then choose Update." : "New version active. Save edits, then choose Reload.");
     var box = document.querySelector(".ws-update");
     if (!box) {
       box = document.createElement("div");
@@ -56,7 +67,8 @@
     notice(null);
   });
   function register() {
-    navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).then(function (reg) {
+    if (registrationPromise) return registrationPromise;
+    registrationPromise = navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).then(function (reg) {
       function showWaiting() {
         if (reg.waiting && navigator.serviceWorker.controller) notice(reg.waiting);
       }
@@ -73,8 +85,37 @@
       check();
       document.addEventListener("visibilitychange", function () { if (!document.hidden) check(); });
       window.addEventListener("online", check);
-    }).catch(function () {});
+      return reg;
+    }).catch(function () { registrationPromise = null; return null; });
+    return registrationPromise;
   }
+  function settledWorker(worker) {
+    return new Promise(function (resolve) {
+      if (!worker || worker.state === "installed" || worker.state === "activated" || worker.state === "redundant") { resolve(); return; }
+      var timer = setTimeout(done, 15000);
+      function done() { clearTimeout(timer); worker.removeEventListener("statechange", changed); resolve(); }
+      function changed() { if (["installed", "activated", "redundant"].includes(worker.state)) done(); }
+      worker.addEventListener("statechange", changed);
+    });
+  }
+  if (checkButton) checkButton.addEventListener("click", async function () {
+    if (navigator.onLine === false) { updateStatus("You’re offline. Connect to the internet to check for updates."); return; }
+    checkButton.disabled = true;
+    updateStatus("Checking for updates…");
+    try {
+      var reg = await register();
+      if (!reg) throw new Error("Registration unavailable");
+      await reg.update();
+      var installing = reg.installing;
+      await settledWorker(installing);
+      if (reg.waiting && navigator.serviceWorker.controller) notice(reg.waiting);
+      else if (reg.installing) updateStatus("Update is still downloading. You can keep using the app.");
+      else if (installing && installing.state === "redundant") updateStatus("The update could not finish. Please try again.");
+      else if (document.querySelector(".ws-update")) notice(waiting);
+      else updateStatus("You’re up to date. No newer version was found.");
+    } catch (error) { updateStatus("Could not check for updates. Check your connection and try again."); }
+    finally { checkButton.disabled = false; }
+  });
   if (document.readyState === "complete") register();
   else window.addEventListener("load", register);
 })();
