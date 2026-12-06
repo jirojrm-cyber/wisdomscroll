@@ -8,7 +8,7 @@
    - Training: WHO guidance of muscle-strengthening on 2+ days a week; 4+ days counted as excellent */
 (function () {
   "use strict";
-  var BG = window.BG;
+  var BG = window.BG, M = window.BGMetrics;
   if (!BG) return;
   var $ = function (id) { return document.getElementById(id); };
   var n = BG.n, fmt = BG.fmt, esc = BG.esc;
@@ -46,11 +46,10 @@
   /* ---------- numbers ---------- */
   function dayKey(offset) { var d = new Date(); d.setDate(d.getDate() - offset); return BG.localDate(d); }
   function last7() { var a = []; for (var i = 6; i >= 0; i--) a.push(dayKey(i)); return a; }
-  function stepsOn(d) { return BG.data.activities.filter(function (x) { return x.date === d; }).reduce(function (s, x) { return s + n(x.steps); }, 0); }
+  function stepsOn(d) { return M.activity(BG.data.activities, d).steps; }
   function foodOn(d) {
-    return BG.data.nutrition.filter(function (x) { return x.date === d; }).reduce(function (s, x) {
-      s.kcal += n(x.calories); s.p += n(x.protein); s.count++; return s;
-    }, { kcal: 0, p: 0, count: 0 });
+    var f = M.food(BG.data.nutrition, d);
+    return { kcal: f.calories, p: f.protein, count: f.count, proteinKnown: f.known.protein };
   }
   function trainedOn(d) { return BG.data.workouts.some(function (x) { return x.date === d; }); }
   function weekDays() { // Monday to Sunday of this week
@@ -60,7 +59,7 @@
   }
   // weekly change as % of body weight (positive = losing), from a straight-line fit over the last 3 weeks
   function pace() {
-    var since = dayKey(21), pts = BG.data.weights.filter(function (x) { return x.date >= since; }).map(function (x) {
+    var since = dayKey(21), pts = BG.data.weights.filter(function (x) { return x.date >= since && x.date <= BG.today() && n(x.value) > 0; }).map(function (x) {
       var p = x.date.split("-"); return [new Date(+p[0], +p[1] - 1, +p[2]).getTime() / 864e5, n(x.value)];
     });
     if (pts.length < 2) return null;
@@ -88,9 +87,11 @@
     var W = 300, H = 110, top = 8, base = 88, max = Math.max(goal || 0, Math.max.apply(null, values)) * 1.12 || 1, bw = 26, gap = (W - 7 * bw) / 8, out = "";
     values.forEach(function (v, i) {
       var h = v ? Math.max(3, (base - top) * v / max) : 0, x = gap + i * (bw + gap);
+      out += '<g><title>' + esc(labels[i] + ": " + (v == null ? "Not logged" : fmt(v) + " " + unit)) + '</title>';
       out += '<rect x="' + x.toFixed(1) + '" y="' + (base - h).toFixed(1) + '" width="' + bw + '" height="' + h.toFixed(1) + '" rx="5" fill="' + (v ? colorOf(v) : "transparent") + '"/>';
-      if (!v) out += '<rect x="' + x.toFixed(1) + '" y="' + (base - 3) + '" width="' + bw + '" height="3" rx="1.5" fill="rgba(234,234,234,.14)"/>';
-      out += '<text x="' + (x + bw / 2).toFixed(1) + '" y="104" text-anchor="middle">' + labels[i] + "</text>";
+      if (v === 0) out += '<text x="' + (x + bw / 2).toFixed(1) + '" y="82" text-anchor="middle">0</text>';
+      if (v == null) out += '<rect x="' + x.toFixed(1) + '" y="' + (base - 3) + '" width="' + bw + '" height="3" rx="1.5" fill="rgba(234,234,234,.14)"/>';
+      out += '<text x="' + (x + bw / 2).toFixed(1) + '" y="104" text-anchor="middle">' + labels[i] + "</text></g>";
     });
     if (goal) {
       var gy = base - (base - top) * goal / max;
@@ -101,7 +102,7 @@
 
   /* ---------- dashboard ---------- */
   function render() {
-    var root = $("bd-dash");
+    var root = $("bd-dash"), previousRanges = $("bd-ranges"), rangesOpen = previousRanges && previousRanges.open;
     if (!root) return;
     var d = BG.data, p = d.profile, today = BG.today(), e = BG.energyEstimate(), cw = BG.currentWeight(), b = BG.bmi();
     var ws = BG.sortedWeights(), loggedToday = ws.some(function (x) { return x.date === today; });
@@ -110,9 +111,6 @@
     var steps = stepsOn(today), food = foodOn(today), wk = weekDays(), trainedWeek = wk.filter(trainedOn).length;
     var down = goalType() === "fat-loss" || goalType() === "recomposition";
     var good = function (x) { return goalType() === "maintenance" ? Math.abs(x) < 0.3 : down ? x < 0 : x > 0; };
-    var stepLv = level(steps, [5000, 7500, 10000], [0, 1, 2, 3]);
-    var kcalPct = e && food.kcal ? food.kcal / e.target * 100 : 0;
-    var kcalLv = level(kcalPct, [70, 85, 95, 105, 115, 130], [0, 1, 2, 3, 2, 1, 0]);
     var setup = !(n(p.height) && n(p.target) && n(p.age));
 
     var html = "";
@@ -126,37 +124,36 @@
         '<span class="bd-sub" style="color:' + (delta == null ? "var(--muted)" : good(delta) ? ZONE[2].color : ZONE[1].color) + '">' +
         (delta == null ? (loggedToday ? "Logged today" : "Tap to weigh in") : (delta > 0 ? "+" : "") + delta.toFixed(1) + " kg vs last week") + "</span></button>" +
       '<button type="button" class="bd-tile" data-ql="steps"><span class="bd-tile-h">Steps</span>' +
-        ring(steps, stepGoal(), steps >= stepGoal() ? ZONE[2].color : "#64B5F6", steps >= 1000 ? (steps / 1000).toFixed(1) + "k" : fmt(steps), "of " + fmt(stepGoal() / 1000, 1) + "k") + "</button>" +
+        ring(steps, stepGoal(), steps >= stepGoal() ? ZONE[2].color : "#64B5F6", steps == null ? "—" : steps >= 1000 ? (steps / 1000).toFixed(1) + "k" : fmt(steps), steps == null ? "Tap to log" : "of " + fmt(stepGoal() / 1000, 1) + "k") + "</button>" +
       '<button type="button" class="bd-tile" data-ql="gym"><span class="bd-tile-h">Gym</span>' +
         '<span class="bd-big">' + trainedWeek + '<small> / ' + trainGoal() + " days</small></span>" +
         '<span class="bd-week">' + wk.map(function (x, i) {
           return '<i class="' + (trainedOn(x) ? "on" : "") + (x === today ? " today" : "") + '" title="' + x + '">' + "MTWTFSS"[i] + "</i>";
         }).join("") + "</span></button>" +
       '<button type="button" class="bd-tile" data-ql="food"><span class="bd-tile-h">Food</span>' +
-        ring(food.kcal, e ? e.target : 0, e && food.kcal > e.target * 1.1 ? ZONE[1].color : "#64B5F6", fmt(food.kcal), e ? "of " + fmt(e.target) : "kcal") +
-        '<span class="bd-mini"><span>Protein ' + fmt(food.p) + (e ? " / " + fmt(e.protein) : "") + ' g</span><i><b style="width:' + (e ? Math.min(100, food.p / e.protein * 100) : 0) + '%"></b></i></span></button>' +
+        ring(food.kcal, e ? e.target : 0, "#64B5F6", food.count ? fmt(food.kcal) : "—", food.count ? "kcal logged" : "Log a meal") +
+        '<span class="bd-mini"><span>Protein ' + (food.count && food.proteinKnown ? fmt(food.p) : food.p > 0 ? "≥" + fmt(food.p) : "—") + (e ? " / " + fmt(e.protein) : "") + ' g</span><i><b style="width:' + (e ? Math.min(100, food.p / e.protein * 100) : 0) + '%"></b></i></span></button>' +
       "</div>";
 
     // goal journey
     var start = n(p.start), target = n(p.target), pc = pace();
     if (start && target && cw && start !== target) {
       var prog = Math.max(0, Math.min(100, (cw - start) / (target - start) * 100)), left = Math.abs(cw - target);
-      var eta = "";
-      if (pc && pc.kg && ((target < cw && pc.kg < 0) || (target > cw && pc.kg > 0))) {
+      var reached = (target < start && cw <= target) || (target > start && cw >= target);
+      var eta = reached ? "Target reached · review your goal when ready" : "";
+      if (!reached && pc && pc.kg && ((target < cw && pc.kg < 0) || (target > cw && pc.kg > 0))) {
         var weeks = left / Math.abs(pc.kg), dt = new Date(Date.now() + weeks * 7 * 864e5);
         eta = "At this pace: " + dt.toLocaleDateString(undefined, { month: "short", year: "numeric" });
-      } else if (pc) eta = "Not moving toward the goal yet";
-      html += '<div class="bd-card bd-journey"><div class="bd-card-h"><h3>Goal</h3><span>' + prog.toFixed(0) + "% · " + left.toFixed(1) + " kg to go</span></div>" +
+      } else if (!reached && pc) eta = "Not moving toward the goal yet";
+      html += '<div class="bd-card bd-journey"><div class="bd-card-h"><h3>Goal</h3><span>' + prog.toFixed(0) + "% · " + (reached ? "Target reached" : left.toFixed(1) + " kg to go") + "</span></div>" +
         '<div class="bd-track"><i style="width:' + prog + '%"></i></div>' +
         '<div class="bd-ends"><span>' + start.toFixed(1) + '<small> start</small></span><span class="now">' + cw.toFixed(1) + '<small> now</small></span><span>' + target.toFixed(1) + '<small> goal</small></span></div>' +
         (eta ? '<div class="bd-eta">' + esc(eta) + "</div>" : "") + "</div>";
     }
 
     // you vs the standard
-    var days = last7(), stepVals = days.map(stepsOn), stepAvgDays = stepVals.filter(Boolean), stepAvg = stepAvgDays.length ? stepAvgDays.reduce(function (s, x) { return s + x; }, 0) / stepAvgDays.length : null;
-    var foodDays = days.map(foodOn).filter(function (x) { return x.count; });
-    var kcalAvg = foodDays.length ? foodDays.reduce(function (s, x) { return s + x.kcal; }, 0) / foodDays.length : null;
-    var protAvg = foodDays.length ? foodDays.reduce(function (s, x) { return s + x.p; }, 0) / foodDays.length : null;
+    var days = last7(), summary = M.week(d, days), stepVals = summary.steps, stepAvg = summary.stepAverage;
+    var kcalAvg = summary.calorieAverage, protAvg = summary.proteinAverage;
     var trained7 = days.filter(trainedOn).length;
     var rows = "";
     rows += row({ label: "BMI", value: b ? b.toFixed(1) : "—", you: b || null, goal: n(p.height) && target ? target / Math.pow(n(p.height) / 100, 2) : null,
@@ -171,32 +168,33 @@
       rows += row({ label: "Weekly loss", value: pc ? (pc.kg <= 0 ? Math.abs(pc.kg).toFixed(2) + " kg/wk" : "+" + pc.kg.toFixed(2) + " kg/wk gain") : "Need 2 weigh-ins", you: pc ? pc.pct : null,
         domain: [-0.5, 1.5], cuts: [0, 0.25, 0.5, 1], levels: [0, 1, 2, 3, 1], names: ["Gaining", "Slow", "Steady", "Ideal", "Too fast"] });
     }
-    rows += row({ label: "Steps · 7-day avg", value: stepAvg == null ? "No steps yet" : fmt(stepAvg), you: stepAvg, goal: stepGoal(),
+    rows += row({ label: "Steps · logged-day avg", foot: summary.stepDays + "/7 days logged · zero-step days included", value: stepAvg == null ? "No steps yet" : fmt(stepAvg), you: stepAvg, goal: stepGoal(),
       domain: [0, 14000], cuts: [5000, 7500, 10000], levels: [0, 1, 2, 3], names: ["Sedentary", "Low", "Active", "Very active"] });
     rows += row({ label: "Training · last 7 days", value: trained7 + (trained7 === 1 ? " day" : " days"), you: trained7, goal: trainGoal(),
       domain: [0, 7], cuts: [1, 2, 4], levels: [0, 1, 2, 3], names: ["None", "Low", "Good", "Excellent"] });
     if (e) {
-      rows += row({ label: "Calories · daily avg", value: kcalAvg == null ? "No meals yet" : fmt(kcalAvg) + " / " + fmt(e.target), you: kcalAvg == null ? null : kcalAvg / e.target * 100, goal: 100,
+      rows += row({ label: "Calories · complete days", foot: summary.calorieDays + "/7 complete days · mark in Nutrition", value: kcalAvg == null ? "No complete days" : fmt(kcalAvg) + " / " + fmt(e.target), you: kcalAvg == null ? null : kcalAvg / e.target * 100, goal: 100,
         domain: [50, 150], cuts: [70, 85, 95, 105, 115, 130], levels: [0, 1, 2, 3, 2, 1, 0], names: ["Far under", "Under", "Slightly under", "On target", "Slightly over", "Over", "Far over"] });
     }
     if (cw) {
-      rows += row({ label: "Protein · g per kg", value: protAvg == null ? "No meals yet" : (protAvg / cw).toFixed(1) + " g/kg", you: protAvg == null ? null : protAvg / cw, goal: e ? e.protein / cw : 1.6,
+      rows += row({ label: "Protein · complete days", foot: summary.proteinDays + "/7 complete days with protein values", value: protAvg == null ? "No complete days" : (protAvg / cw).toFixed(1) + " g/kg", you: protAvg == null ? null : protAvg / cw, goal: e ? e.protein / cw : 1.6,
         domain: [0, 2.4], cuts: [0.8, 1.2, 1.6], levels: [0, 1, 2, 3], names: ["Low", "Fair", "Good", "Optimal"] });
     }
-    html += '<div class="bd-card"><div class="bd-card-h"><h3>You vs the standard</h3><span class="bd-legend">' +
-      '<i style="--z:' + ZONE[0].color + '"></i>Poor<i style="--z:' + ZONE[1].color + '"></i>Fair<i style="--z:' + ZONE[2].color + '"></i>Good<i style="--z:' + ZONE[3].color + '"></i>Best</span></div>' +
-      rows + '<div class="bd-key"><b class="bd-you"></b> You <b class="bd-goal"></b> Goal</div></div>';
+    var ranges = '<details id="bd-ranges" class="bd-card bd-ranges"' + (rangesOpen ? ' open' : '') + '><summary>Reference ranges<span>View details</span></summary>' +
+      rows + '<div class="bd-key"><b class="bd-you"></b> You <b class="bd-goal"></b> Goal</div></details>';
 
     // last 7 days
     var labels = days.map(function (x) { var q = x.split("-"); return "SMTWTFS"[new Date(+q[0], +q[1] - 1, +q[2]).getDay()]; });
-    var kcals = days.map(function (x) { return foodOn(x).kcal; });
-    html += '<div class="bd-card"><div class="bd-card-h"><h3>Last 7 days</h3><span>Bars coloured by range</span></div>' +
+    var kcals = summary.foods.map(function (x) { return x.count ? x.calories : null; });
+    html += '<div class="bd-card"><div class="bd-card-h"><h3>Last 7 days</h3><span>Recorded progress</span></div>' +
       '<div class="bd-chart-h">Steps <span>goal ' + fmt(stepGoal()) + "</span></div>" +
-      bars(stepVals, stepGoal(), function (v) { return ZONE[level(v, [5000, 7500, 10000], [0, 1, 2, 3])].color; }, labels, "steps") +
+      bars(stepVals, stepGoal(), function () { return "#64B5F6"; }, labels, "steps") +
+      '<p class="bd-row-foot">' + summary.stepDays + '/7 days logged · average ' + (stepAvg == null ? "—" : fmt(stepAvg)) + ' steps</p>' +
       '<div class="bd-chart-h">Calories <span>' + (e ? "target " + fmt(e.target) : "set your goal for a target") + "</span></div>" +
-      bars(kcals, e ? e.target : 0, function (v) { return e ? ZONE[level(v / e.target * 100, [70, 85, 95, 105, 115, 130], [0, 1, 2, 3, 2, 1, 0])].color : "#64B5F6"; }, labels, "calories") +
+      bars(kcals, e ? e.target : 0, function () { return "#64B5F6"; }, labels, "logged calories") +
+      '<p class="bd-row-foot">Logged food only · ' + summary.calorieDays + '/7 complete days. <button type="button" class="bd-text-button" data-go="nutrition">Review food log</button></p>' +
       "</div>";
-    root.innerHTML = html;
+    root.innerHTML = html + ranges;
   }
 
   /* ---------- quick log ---------- */
@@ -275,7 +273,7 @@
   }
   function picked(name) { var b = document.querySelector('[data-chips="' + name + '"] .on'); return b ? b.getAttribute("data-v") : ""; }
   function mealNow() { var h = new Date().getHours(); return h < 10 ? "Breakfast" : h < 15 ? "Lunch" : h < 21 ? "Dinner" : "Snack"; }
-  function saved(msg) { BG.persist(); BG.render(); BG.toast(msg); close(); }
+  function saved(msg) { if (BG.persist() === false) return; BG.render(); BG.toast(msg); close(); }
 
   function panel(kind) {
     var body = $("ql-body"), today = BG.today();
@@ -308,9 +306,9 @@
     }
     if (kind === "steps") {
       title("Steps", true);
-      var cur = BG.data.activities.filter(function (x) { return x.date === today && x.source === "Manual"; }).reduce(function (s, x) { return s + n(x.steps); }, 0);
-      body.innerHTML = '<p class="ql-hint">Type today\'s total from your watch or phone.</p>' +
-        '<label class="ql-num wide"><input id="ql-steps" type="number" inputmode="numeric" min="0" max="100000" step="1" placeholder="0" value="' + (cur || "") + '" aria-label="Steps today"><span>steps</span></label>' +
+      var cur = stepsOn(today);
+      body.innerHTML = '<p class="ql-hint">Enter the daily total from your watch or phone. This replaces the displayed step total for that date.</p>' +
+        '<label class="ql-num wide"><input id="ql-steps" type="number" inputmode="numeric" min="0" max="100000" step="1" placeholder="0" value="' + (cur == null ? "" : cur) + '" aria-label="Steps today"><span>steps</span></label>' +
         chips("sday", [["0", "Today"], ["1", "Yesterday"]], "0") +
         '<button type="button" class="ql-save" id="ql-save-steps">Save steps</button>';
       setTimeout(function () { var i = $("ql-steps"); if (i) i.focus(); }, 300);
@@ -431,6 +429,7 @@
       if (name === "fmode") { ql.mode = v; foodArea(); }
       if (name === "fgroup") { ql.group = v; foodArea(); }
       if (name === "fmeal") ql.meal = v;
+      if (name === "sday") { var recorded = stepsOn(dayKey(+v)); $("ql-steps").value = recorded == null ? "" : recorded; }
       return;
     }
     var step = t.closest("[data-step]");
@@ -464,13 +463,14 @@
       saved("Session saved · " + what + ", " + mins + " min"); return;
     }
     if (t.closest("#ql-save-steps")) {
-      var s = Math.round(n($("ql-steps").value)), sd = dayOf("sday");
-      if (s < 0 || s > 100000) { BG.toast("Enter a step count up to 100,000."); return; }
-      var old = BG.data.activities.filter(function (x) { return x.date === sd && x.source === "Manual"; })[0];
-      if (old) old.steps = s; else BG.data.activities.push({ id: BG.uid(), date: sd, source: "Manual", steps: s, distance: 0, calories: 0 });
+      var s = M.number($("ql-steps").value), sd = dayOf("sday");
+      if (s == null || !Number.isInteger(s) || s > 100000) { BG.toast("Enter a whole step count from 0 to 100,000."); return; }
+      BG.upsertActivity({ date: sd, source: "Manual", steps: s, stepTotal: true });
       saved("Steps saved · " + fmt(s)); return;
     }
     if (t.closest("#ql-save-food")) {
+      if (!ql.tray.length) return;
+      delete BG.data.foodComplete[today];
       var meal = ql.meal || mealNow(), now = Date.now(), rec = recentFoods();
       ql.tray.forEach(function (x, k) {
         var m = x.mult;

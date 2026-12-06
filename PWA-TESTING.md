@@ -19,7 +19,7 @@ Set `PWA_BROWSER_CHANNEL=msedge` to use installed Edge instead of Chrome. The sc
 ## Deployment rules
 
 - Deploy the entire repository together over HTTPS, preserving the relative file layout. Localhost is supported for development.
-- Increment `shell-v19` in `sw.js` whenever a shipped HTML, JS, CSS or precached asset changes. Shell responses are intentionally immutable: an old worker must not combine newer HTML with older scripts/styles.
+- Increment the `shell-v…` revision in `sw.js` whenever a shipped HTML, JS, CSS or precached asset changes. Shell responses are intentionally immutable: an old worker must not combine newer HTML with older scripts/styles.
 - A failed precache must leave the old worker active. A successful update waits until the user chooses Update, or until all old app windows are closed and the browser activates it naturally.
 - Update reloads only the page that requested activation. Other open pages keep their unfinished edits and offer Reload. Save unfinished forms before accepting either action.
 - When upgrading from v18, its old interface does not understand waiting-worker notices. After visiting online to download the update, close all WisdomScroll tabs/windows and reopen once. Subsequent releases use the new Update notice.

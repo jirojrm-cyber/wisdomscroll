@@ -1,11 +1,11 @@
 /* Bump the shell version whenever a shipped page, script, style or asset changes.
    A release is precached together and stays unchanged until the user updates. */
 const PREFIX = "wisdomscroll:" + encodeURIComponent(self.registration.scope) + ":";
-const SHELL = PREFIX + "shell-v25";
+const SHELL = PREFIX + "shell-v26";
 const FONTS = PREFIX + "fonts-v1";
 const FILES = [
   "./", "index.html", "settings.html", "reading.html", "body-growth.html", "home.html",
-  "manifest.webmanifest", "ws-ui.css", "ws-ui.js", "body-dash.css", "body-dash.js",
+  "manifest.webmanifest", "ws-ui.css", "ws-ui.js", "body-dash.css", "body-dash.js", "body-metrics.js",
   "assets/photo-reading.webp", "assets/photo-body.webp", "assets/photo-ai.webp",
   "assets/photo-daily-life.webp", "assets/photo-goals-habits.webp", "assets/photo-my-growth.webp",
   "icon-180.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"

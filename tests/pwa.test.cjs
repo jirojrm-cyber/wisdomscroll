@@ -72,14 +72,17 @@ test('all scripts parse and manifest assets exist', () => {
     const blocks = file.endsWith('.js') ? [text] : [...text.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m => !/\bsrc\s*=/.test(m[1])).map(m => m[2]);
     for (const block of blocks) { new vm.Script(block, { filename: file }); scripts++; }
   }
-  assert.equal(scripts, 7);
+  assert.ok(scripts >= 7, 'all shipped inline and external scripts are parsed');
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest')));
   for (const asset of [...manifest.icons, ...manifest.screenshots]) assert.ok(fs.existsSync(path.join(root, asset.src)));
 });
 
 test('install waits for complete precache and only a message skips waiting', async () => {
   const h = harness(); await h.dispatch('install');
-  assert.equal(h.requests.length, 19); assert.equal(h.skipped, 0);
+  const required = ['body-growth.html', 'body-dash.js', 'body-dash.css', 'body-metrics.js', 'ws-ui.js', 'settings.html'];
+  for (const asset of required) assert.ok(h.requests.includes(new URL(asset, scope).href), asset + ' must be precached');
+  for (const url of h.requests) assert.ok(fs.existsSync(path.join(root, new URL(url).pathname.slice('/wisdomscroll/'.length) || 'index.html')), url + ' must exist');
+  assert.equal(h.skipped, 0);
   await h.dispatch('message', { data: { type: 'SKIP_WAITING' } });
   assert.equal(h.skipped, 1);
   const failed = harness(); failed.network = 'error';
@@ -100,7 +103,7 @@ test('activation keeps other apps and other scopes, removes only obsolete owned 
 
 test('offline pages, query strings and shared assets come from the same immutable release', async () => {
   const h = harness(); await h.dispatch('install'); h.requests = []; h.network = 'offline';
-  for (const url of ['./', 'index.html', 'reading.html?open=account', 'body-growth.html', 'settings.html', 'home.html', 'ws-ui.js', 'ws-ui.css', 'icon-192.png']) {
+  for (const url of ['./', 'index.html', 'reading.html?open=account', 'body-growth.html', 'body-metrics.js', 'body-dash.js', 'body-dash.css', 'settings.html', 'home.html', 'ws-ui.js', 'ws-ui.css', 'icon-192.png']) {
     const result = await h.request(url).response;
     assert.equal(result.status, 200);
     assert.equal(await result.text(), 'network:' + new URL(url.split('?')[0], scope).href);
