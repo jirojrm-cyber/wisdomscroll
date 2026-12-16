@@ -190,12 +190,12 @@
     // last 7 days
     var labels = days.map(function (x) { var q = x.split("-"); return "SMTWTFS"[new Date(+q[0], +q[1] - 1, +q[2]).getDay()]; });
     var kcals = days.map(function (x) { return foodOn(x).kcal; });
-    html += '<details class="fitness-details bd-advanced"><summary>Weekly trends <span>View charts</span></summary><div class="bd-card"><div class="bd-card-h"><h3>Last 7 days</h3><span>Bars coloured by range</span></div>' +
+    html += '<div class="bd-card fitness-progress"><div class="bd-card-h"><h3>Progress</h3><span>Last 7 days</span></div>' +
       '<div class="bd-chart-h">Steps <span>goal ' + fmt(stepGoal()) + "</span></div>" +
       bars(stepVals, stepGoal(), function (v) { return ZONE[level(v, [5000, 7500, 10000], [0, 1, 2, 3])].color; }, labels, "steps") +
       '<div class="bd-chart-h">Calories <span>' + (e ? "target " + fmt(e.target) : "set your goal for a target") + "</span></div>" +
       bars(kcals, e ? e.target : 0, function (v) { return e ? ZONE[level(v / e.target * 100, [70, 85, 95, 105, 115, 130], [0, 1, 2, 3, 2, 1, 0])].color : "#64B5F6"; }, labels, "calories") +
-      "</div></details>";
+      "</div>";
     root.innerHTML = html;
   }
 
