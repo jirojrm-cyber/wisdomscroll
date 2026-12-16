@@ -221,3 +221,30 @@ html[data-ws="body"] .fitness-progress .bd-bars {max-height:122px}
  html[data-ws="body"] .fitness-photo-mark {width:43px;height:43px;flex-basis:43px}
  html[data-ws="body"] .fitness-shortcuts-grid button {min-height:69px}
 }
+
+
+/* Fitness v32 — reference-based four-destination dashboard */
+html[data-ws="body"] .fitness-main-nav { justify-content:space-around; }
+html[data-ws="body"] .fitness-main-nav button { flex:1 1 25%; max-width:120px; }
+html[data-ws="body"] .fitness-photo-hero { min-height:116px; }
+html[data-ws="body"] .bd-today .bd-tile { min-height:136px; border-radius:19px; }
+html[data-ws="body"] .bd-today .bd-tile::after { display:none; }
+html[data-ws="body"] .bd-today .bd-big { font-size:28px; }
+html[data-ws="body"] .fitness-progress { padding:17px; border-radius:19px; }
+html[data-ws="body"] .fitness-progress-link { color:#9acafa; background:transparent; border:0; padding:6px 0 6px 10px; font:600 12px Manrope,system-ui,sans-serif; cursor:pointer; }
+html[data-ws="body"] .fitness-page-heading { padding:23px 1px 18px; }
+html[data-ws="body"] .fitness-page-heading h2 { font-size:29px; margin:4px 0 6px; letter-spacing:-.035em; }
+html[data-ws="body"] .fitness-page-heading p { font-size:12px; color:var(--muted); margin:0; }
+html[data-ws="body"] .fitness-menu-stack { border:1px solid #30343a; background:#1b1d20; border-radius:17px; overflow:hidden; }
+html[data-ws="body"] .fitness-menu-row { width:100%; min-height:72px; display:flex; align-items:center; gap:13px; padding:13px 15px; border:0; border-bottom:1px solid #30343a; background:transparent; color:var(--cream); text-align:left; font:inherit; }
+html[data-ws="body"] .fitness-menu-row:last-child { border-bottom:0; }
+html[data-ws="body"] .fitness-menu-row:focus-visible { outline:2px solid var(--accent); outline-offset:-3px; }
+html[data-ws="body"] .fitness-menu-icon { flex:none; width:35px; height:35px; border-radius:12px; display:grid; place-items:center; background:#273440; color:#64b5f6; font-size:19px; font-weight:700; }
+html[data-ws="body"] .fitness-menu-row > span:nth-child(2) { flex:1; }
+html[data-ws="body"] .fitness-menu-row b { display:block; font-size:14px; font-weight:700; }
+html[data-ws="body"] .fitness-menu-row small { display:block; margin-top:4px; font-size:11px; color:var(--muted); }
+html[data-ws="body"] .fitness-menu-row > span:last-child { font-size:23px; color:#aaa; }
+html[data-ws="body"] #fitness-trends-panels { margin-top:13px; }
+html[data-ws="body"] #fitness-trends .fitness-habits { margin-top:13px; }
+html[data-ws="body"] .fitness-log-cta { display:block; margin:17px auto 0; width:100%; min-height:49px; border:0; border-radius:13px; background:#64b5f6; color:#111; font:800 14px Manrope,system-ui,sans-serif; }
+@media(max-width:380px){html[data-ws="body"] .bd-today .bd-tile{min-height:124px;}html[data-ws="body"] .fitness-menu-row{min-height:66px;}}
