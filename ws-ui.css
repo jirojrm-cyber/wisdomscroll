@@ -172,10 +172,11 @@ html.ws-offline::after {
 }
 
 /* the sticky header spans the full width, past the page's side padding */
-html[data-ws="home"] .topbar, html[data-ws="settings"] .topbar, html[data-ws="body"] #app > header {
+html[data-ws="settings"] .topbar, html[data-ws="body"] #app > header {
   margin-left: -18px; margin-right: -18px; padding-left: 18px; padding-right: 18px;
 }
-@media (max-width: 390px) { html[data-ws="home"] .topbar { margin-left: -14px; margin-right: -14px; padding-left: 14px; padding-right: 14px; } }
+/* Home pads the page by 12px, so its header reaches out by exactly 12px */
+html[data-ws="home"] .topbar { margin-left: -12px; margin-right: -12px; padding-left: 12px; padding-right: 12px; }
 @media (max-width: 420px) { html[data-ws="settings"] .topbar { margin-left: -14px; margin-right: -14px; padding-left: 14px; padding-right: 14px; } }
 
 /* small finishing touches */

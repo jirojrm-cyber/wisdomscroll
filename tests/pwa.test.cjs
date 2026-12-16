@@ -72,14 +72,14 @@ test('all scripts parse and manifest assets exist', () => {
     const blocks = file.endsWith('.js') ? [text] : [...text.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m => !/\bsrc\s*=/.test(m[1])).map(m => m[2]);
     for (const block of blocks) { new vm.Script(block, { filename: file }); scripts++; }
   }
-  assert.equal(scripts, 7);
+  assert.equal(scripts, 8);
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest')));
   for (const asset of [...manifest.icons, ...manifest.screenshots]) assert.ok(fs.existsSync(path.join(root, asset.src)));
 });
 
 test('install waits for complete precache and only a message skips waiting', async () => {
   const h = harness(); await h.dispatch('install');
-  assert.equal(h.requests.length, 19); assert.equal(h.skipped, 0);
+  assert.equal(h.requests.length, 21); assert.equal(h.skipped, 0);
   await h.dispatch('message', { data: { type: 'SKIP_WAITING' } });
   assert.equal(h.skipped, 1);
   const failed = harness(); failed.network = 'error';
