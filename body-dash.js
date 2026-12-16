@@ -183,19 +183,19 @@
       rows += row({ label: "Protein · g per kg", value: protAvg == null ? "No meals yet" : (protAvg / cw).toFixed(1) + " g/kg", you: protAvg == null ? null : protAvg / cw, goal: e ? e.protein / cw : 1.6,
         domain: [0, 2.4], cuts: [0.8, 1.2, 1.6], levels: [0, 1, 2, 3], names: ["Low", "Fair", "Good", "Optimal"] });
     }
-    html += '<div class="bd-card"><div class="bd-card-h"><h3>You vs the standard</h3><span class="bd-legend">' +
+    html += '<details class="fitness-details bd-advanced"><summary>Health ranges <span>View comparison</span></summary><div class="bd-card"><div class="bd-card-h"><h3>You vs the standard</h3><span class="bd-legend">' +
       '<i style="--z:' + ZONE[0].color + '"></i>Poor<i style="--z:' + ZONE[1].color + '"></i>Fair<i style="--z:' + ZONE[2].color + '"></i>Good<i style="--z:' + ZONE[3].color + '"></i>Best</span></div>' +
-      rows + '<div class="bd-key"><b class="bd-you"></b> You <b class="bd-goal"></b> Goal</div></div>';
+      rows + '<div class="bd-key"><b class="bd-you"></b> You <b class="bd-goal"></b> Goal</div></div></details>';
 
     // last 7 days
     var labels = days.map(function (x) { var q = x.split("-"); return "SMTWTFS"[new Date(+q[0], +q[1] - 1, +q[2]).getDay()]; });
     var kcals = days.map(function (x) { return foodOn(x).kcal; });
-    html += '<div class="bd-card"><div class="bd-card-h"><h3>Last 7 days</h3><span>Bars coloured by range</span></div>' +
+    html += '<details class="fitness-details bd-advanced"><summary>Weekly trends <span>View charts</span></summary><div class="bd-card"><div class="bd-card-h"><h3>Last 7 days</h3><span>Bars coloured by range</span></div>' +
       '<div class="bd-chart-h">Steps <span>goal ' + fmt(stepGoal()) + "</span></div>" +
       bars(stepVals, stepGoal(), function (v) { return ZONE[level(v, [5000, 7500, 10000], [0, 1, 2, 3])].color; }, labels, "steps") +
       '<div class="bd-chart-h">Calories <span>' + (e ? "target " + fmt(e.target) : "set your goal for a target") + "</span></div>" +
       bars(kcals, e ? e.target : 0, function (v) { return e ? ZONE[level(v / e.target * 100, [70, 85, 95, 105, 115, 130], [0, 1, 2, 3, 2, 1, 0])].color : "#64B5F6"; }, labels, "calories") +
-      "</div>";
+      "</div></details>";
     root.innerHTML = html;
   }
 
