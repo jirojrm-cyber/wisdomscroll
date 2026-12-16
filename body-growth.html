@@ -53,10 +53,14 @@ header{min-width:0}
 <header><button class="back" id="back" aria-label="Back to WisdomScroll home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><div class="brand"><small>WisdomScroll</small><h1>Fitness</h1></div><a class="head-action" href="./settings.html" aria-label="Open main WisdomScroll settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3h5l.6 2 1.7.9 2-.4 2.5 4.2-1.5 1.5v1.8l1.5 1.5-2.5 4.2-2-.4-1.7.9-.6 2h-5l-.6-2-1.7-.9-2 .4-2.5-4.2 1.5-1.5v-1.8l-1.5-1.5L5.2 5.5l2 .4 1.7-.9z"/><circle cx="12" cy="12" r="3"/></svg></a><button class="head-action" id="export" aria-label="Export Body Growth data" title="Export"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button></header>
 <main>
 <section class="view active" id="overview">
+<div class="fitness-photo-hero" aria-label="Fitness">
+  <div class="fitness-photo-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/></svg></div>
+  <div><strong>Fitness</strong><span>Track. Train. Improve.</span></div>
+</div>
 <div class="section-head fitness-today-head"><div><span class="fitness-eyebrow">TODAY</span><h3>Overview</h3></div><span class="subtle" id="overview-date"></span></div>
 <div id="bd-dash"></div>
 <div class="fitness-shortcuts" aria-label="Quick logging"><div class="fitness-shortcuts-head"><h3>Quick Log</h3></div><div class="fitness-shortcuts-grid">
-<button type="button" data-ql="weight">Weight</button><button type="button" data-ql="gym">Workout</button><button type="button" data-ql="food">Food</button><button type="button" data-ql="steps">Steps</button>
+<button type="button" data-ql="weight"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="4"/><path d="M8 10a5 5 0 0 1 8 0m-4 0 2-2"/></svg><span>Weight</span></button><button type="button" data-ql="gym"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/></svg><span>Workout</span></button><button type="button" data-ql="food"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v8m4-8v8m-4 0c0 3 4 3 4 0m-2 0v10M17 3c-4 2-4 10 0 11h2V3m-2 11v7"/></svg><span>Food</span></button><button type="button" data-ql="steps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13c0-3 1-7 4-7 2 0 3 2 3 4s-1 6-4 6c-2 0-3-1-3-3zm9 5c0-3 1-7 4-7 2 0 3 2 3 4s-1 6-4 6c-2 0-3-1-3-3z"/></svg><span>Steps</span></button>
 </div></div>
 <details class="fitness-details fitness-habits"><summary>Daily habits <span>View habits</span></summary><div class="panel"><div class="section-head" style="margin-top:0"><h3>Daily habits</h3><span class="subtle" id="habit-summary">0/5 complete</span></div><div class="track"><i id="habit-bar"></i></div><div id="habit-list" class="habit-list"></div><p class="notice" id="habit-week">Weekly consistency will appear here.</p></div>
 </details>
