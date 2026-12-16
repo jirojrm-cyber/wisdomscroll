@@ -74,6 +74,46 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 @media(max-width:520px){.progress-grid,.module-list{grid-template-columns:1fr}.metric-card.wide{grid-column:auto}.hero{min-height:250px}.module-list .tile{min-height:178px}}
 @media(prefers-reduced-motion:reduce){.nav-item,.text-link{transition:none!important}}
 
+
+/* Compact, photo-led home dashboard */
+body{min-height:100svh;padding:env(safe-area-inset-top) 12px calc(72px + env(safe-area-inset-bottom))}
+.topbar{height:50px}
+.brandname{font-size:13px;letter-spacing:.12em}
+.profile-link{width:36px;height:36px}
+.home-hero{height:clamp(72px,10svh,94px);min-height:0;margin:12px 0;padding:8px 14px;border-radius:17px;display:grid;place-items:center;background-image:linear-gradient(90deg,rgba(12,16,20,.52),rgba(12,16,20,.24)),url("./assets/photo-my-growth.webp");background-position:center 48%;box-shadow:none}
+.home-hero:before,.home-hero:after,.home-hero .eyebrow,.home-hero p,.home-hero .hero-foot{display:none}
+.home-hero h1{margin:0;max-width:none;text-align:center;font:700 clamp(23px,6vw,32px)/1 Manrope,system-ui,sans-serif;letter-spacing:.18em;color:#fff;text-shadow:0 2px 12px #0009}
+.home-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.home-grid .tile{height:clamp(76px,10.5svh,96px);min-height:0;padding:10px 11px;border-radius:15px;display:flex;flex-direction:row;align-items:flex-end;justify-content:flex-start;gap:9px;box-shadow:none;background-position:center;background-size:cover}
+.home-grid .symbol{width:29px;height:29px;flex:0 0 29px;border-radius:9px}
+.home-grid .symbol svg{width:17px;height:17px}
+.home-grid .tile-copy{display:flex;align-items:center;min-width:0;min-height:29px}
+.home-grid .tile b{font:700 14px/1.2 Manrope,system-ui,sans-serif;letter-spacing:0;margin:0;color:#fff;text-shadow:0 1px 8px #000}
+.home-grid .tile small,.home-grid .tile .status{display:none}
+.home-grid .disabled{opacity:.82}
+.module-list .compact-tile{min-height:108px;height:108px;padding:13px;display:flex;flex-direction:row;align-items:flex-end;justify-content:flex-start;gap:10px}
+.module-list .compact-tile .tile-copy{display:flex;align-items:center;min-width:0}
+.module-list .compact-tile .tile b{font-size:15px;margin:0}
+.module-list .compact-tile .tile small,.module-list .compact-tile .status{display:none}
+.bottom-nav{padding:5px 8px calc(5px + env(safe-area-inset-bottom));border-radius:16px 16px 0 0;gap:4px}
+.nav-item{min-height:50px;gap:2px;font-size:9px;border-radius:11px}
+.nav-item svg{width:18px;height:18px}
+@media(max-height:740px){
+  .topbar{height:44px}
+  .home-hero{height:68px;margin:8px 0}
+  .home-grid{gap:7px}
+  .home-grid .tile{height:clamp(68px,10svh,78px);padding:8px 9px}
+  .home-grid .symbol{width:26px;height:26px;flex-basis:26px}
+  .home-grid .tile b{font-size:13px}
+}
+@media(min-width:700px){
+  .home-hero{height:104px}
+  .home-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+  .home-grid .tile{height:132px;padding:15px}
+  .home-grid .tile b{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.home-grid .tile{transition:none!important}}
+
 </style>
 <link rel="stylesheet" href="ws-ui.css"></head>
 
@@ -85,32 +125,15 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 </header>
 
 <section class="app-view" id="home-view" aria-label="Home">
-  <section class="hero">
-    <div class="eyebrow" id="welcome-eyebrow">A PERSONAL GROWTH COMPANION</div>
-    <h1 id="welcome-title">Build better habits.<br>Compound your growth.</h1>
-    <p>A personal platform for learning, health, discipline and intentional living. Small choices, repeated daily, shape who you become.</p>
-    <div class="hero-foot">Your next chapter starts here</div>
+  <section class="hero home-hero" aria-label="Growth"><h1 id="welcome-title">GROWTH</h1></section>
+  <section class="grid home-grid" aria-label="WisdomScroll modules">
+    <a class="tile active reading compact-tile" href="./reading.html" aria-label="Reading"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H20v17H7.5A3.5 3.5 0 0 0 4 22z"/><path d="M4 5.5v13A3.5 3.5 0 0 1 7.5 15H20"/></svg></span><span class="tile-copy"><b>Reading</b></span></a>
+    <a class="tile active body compact-tile" href="./body-growth.html" aria-label="Fitness"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/></svg></span><span class="tile-copy"><b>Fitness</b></span></a>
+    <button class="tile disabled ai compact-tile" type="button" disabled aria-disabled="true" aria-label="AI coming soon"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.5a3 3 0 0 0-5.5 1.7A3.5 3.5 0 0 0 4 13a3 3 0 0 0 5 2.2M15 4.5a3 3 0 0 1 5.5 1.7A3.5 3.5 0 0 1 20 13a3 3 0 0 1-5 2.2M9 4.5a3 3 0 0 1 6 0M9 4.5v14a3 3 0 0 0 6 0v-14"/></svg></span><span class="tile-copy"><b>AI</b></span></button>
+    <button class="tile disabled daily compact-tile" type="button" disabled aria-disabled="true" aria-label="Routine coming soon"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h7"/></svg></span><span class="tile-copy"><b>Routine</b></span></button>
+    <button class="tile disabled goals compact-tile" type="button" disabled aria-disabled="true" aria-label="Goals coming soon"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2"/></svg></span><span class="tile-copy"><b>Goals</b></span></button>
+    <button class="tile active growth compact-tile" type="button" data-go="progress-view" aria-label="Progress"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 16v-5M11 16V7M16 16V4M21 16V2"/></svg></span><span class="tile-copy"><b>Progress</b></span></button>
   </section>
-  <div class="home-actions"><div class="section">Your experiences</div><button class="text-link" type="button" data-go="modules-view">See all →</button></div>
-  <section class="grid" aria-label="Active experiences">
-    <a class="tile active reading" href="./reading.html">
-      <span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H20v17H7.5A3.5 3.5 0 0 0 4 22z"/><path d="M4 5.5v13A3.5 3.5 0 0 1 7.5 15H20"/></svg></span>
-      <span class="tile-copy"><b>Reading & Learning</b><small>Discover ideas from great books. Read, listen, save and reflect.</small><span class="status">Available · Open experience</span></span>
-    </a>
-    <a class="tile active body" href="./body-growth.html">
-      <span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/></svg></span>
-      <span class="tile-copy"><b>Body Growth</b><small>Track fat loss, weight, nutrition, workouts and daily activity.</small><span class="status">Available · Open experience</span></span>
-    </a>
-    <button class="tile disabled ai" type="button" disabled aria-disabled="true">
-      <span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.5a3 3 0 0 0-5.5 1.7A3.5 3.5 0 0 0 4 13a3 3 0 0 0 5 2.2M15 4.5a3 3 0 0 1 5.5 1.7A3.5 3.5 0 0 1 20 13a3 3 0 0 1-5 2.2M9 4.5a3 3 0 0 1 6 0M9 4.5v14a3 3 0 0 0 6 0v-14"/></svg></span>
-      <span class="tile-copy"><b>AI Assistant</b><small>Your personal thinking partner for reflection, decisions and learning.</small><span class="status">Coming soon</span></span>
-    </button>
-    <button class="tile disabled daily" type="button" disabled aria-disabled="true">
-      <span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h7"/></svg></span>
-      <span class="tile-copy"><b>Daily Life</b><small>Plan your day, organize priorities and build consistent routines.</small><span class="status">Coming soon</span></span>
-    </button>
-  </section>
-  <div class="metric-bottom" style="margin:22px 2px 0"><span class="metric-note">Your progress is built from the records you add inside each experience.</span><button class="text-link" type="button" data-go="progress-view">View progress →</button></div>
 </section>
 
 <section class="app-view" id="progress-view" aria-label="Growth overview" hidden>
@@ -154,14 +177,15 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
   <p class="module-note" id="progress-updated" aria-live="polite">Progress is calculated from your locally stored module records.</p>
 </section>
 
-<section class="app-view" id="modules-view" aria-label="All modules" hidden>
-  <div class="view-intro"><div class="section">The WisdomScroll ecosystem</div><h1>Your experiences</h1><p>Choose an area to work on. Each experience has its own tools and preferences while sharing your main WisdomScroll profile and platform settings.</p></div>
-  <section class="module-list" aria-label="All WisdomScroll modules">
-    <a class="tile active reading" href="./reading.html"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H20v17H7.5A3.5 3.5 0 0 0 4 22z"/><path d="M4 5.5v13A3.5 3.5 0 0 1 7.5 15H20"/></svg></span><span class="tile-copy"><b>Reading & Learning</b><small>Discover ideas from great books. Read, listen, save and reflect.</small><span class="status">Available · Open experience</span></span></a>
-    <a class="tile active body" href="./body-growth.html"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/></svg></span><span class="tile-copy"><b>Body Growth</b><small>Track fat loss, weight, nutrition, workouts and daily activity.</small><span class="status">Available · Open experience</span></span></a>
-    <button class="tile disabled ai" type="button" disabled aria-disabled="true"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.5a3 3 0 0 0-5.5 1.7A3.5 3.5 0 0 0 4 13a3 3 0 0 0 5 2.2M15 4.5a3 3 0 0 1 5.5 1.7A3.5 3.5 0 0 1 20 13a3 3 0 0 1-5 2.2M9 4.5a3 3 0 0 1 6 0M9 4.5v14a3 3 0 0 0 6 0v-14"/></svg></span><span class="tile-copy"><b>AI Assistant</b><small>A personal thinking partner for decisions, reflection and learning.</small><span class="status">Coming soon</span></span></button>
-    <button class="tile disabled daily" type="button" disabled aria-disabled="true"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h7"/></svg></span><span class="tile-copy"><b>Daily Life</b><small>Plan your day, manage tasks and build consistent routines.</small><span class="status">Coming soon</span></span></button>
-    <button class="tile disabled goals" type="button" disabled aria-disabled="true"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2"/></svg></span><span class="tile-copy"><b>Goals & Habits</b><small>Turn long-term ambitions into measurable daily actions.</small><span class="status">Coming soon</span></span></button>
+<section class="app-view" id="modules-view" aria-label="Modules" hidden>
+  <div class="view-intro"><div class="section">WisdomScroll</div><h1>Modules</h1></div>
+  <section class="module-list" aria-label="All modules">
+    <a class="tile active reading compact-tile" href="./reading.html"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H20v17H7.5A3.5 3.5 0 0 0 4 22z"/><path d="M4 5.5v13A3.5 3.5 0 0 1 7.5 15H20"/></svg></span><span class="tile-copy"><b>Reading</b></span></a>
+    <a class="tile active body compact-tile" href="./body-growth.html"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/></svg></span><span class="tile-copy"><b>Fitness</b></span></a>
+    <button class="tile disabled ai compact-tile" type="button" disabled aria-disabled="true"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4.5a3 3 0 0 0-5.5 1.7A3.5 3.5 0 0 0 4 13a3 3 0 0 0 5 2.2M15 4.5a3 3 0 0 1 5.5 1.7A3.5 3.5 0 0 1 20 13a3 3 0 0 1-5 2.2M9 4.5a3 3 0 0 1 6 0M9 4.5v14a3 3 0 0 0 6 0v-14"/></svg></span><span class="tile-copy"><b>AI</b></span></button>
+    <button class="tile disabled daily compact-tile" type="button" disabled aria-disabled="true"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h7"/></svg></span><span class="tile-copy"><b>Routine</b></span></button>
+    <button class="tile disabled goals compact-tile" type="button" disabled aria-disabled="true"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2"/></svg></span><span class="tile-copy"><b>Goals</b></span></button>
+    <button class="tile active growth compact-tile" type="button" data-go="progress-view"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 16v-5M11 16V7M16 16V4M21 16V2"/></svg></span><span class="tile-copy"><b>Progress</b></span></button>
   </section>
 </section>
 </main>
@@ -206,7 +230,7 @@ function renderProgress(){
 }
 function renderProfile(){
  var s=read('wisdomscroll.settings.v1'),p=s&&s.profile||{},name=p.displayName||'';
- $('welcome-eyebrow').textContent=name?'WELCOME BACK, '+String(name).toUpperCase():'A PERSONAL GROWTH COMPANION';
+ 
  var img=$('home-avatar-image'),fallback=$('home-avatar-fallback'),link=$('home-profile-link');
  if(p.avatarData){img.src=p.avatarData;img.hidden=false;fallback.hidden=true;link.classList.add('has-photo');}
  else{img.removeAttribute('src');img.hidden=true;fallback.hidden=false;link.classList.remove('has-photo');}
