@@ -62,11 +62,31 @@ header{min-width:0}
 <div class="fitness-shortcuts" aria-label="Quick logging"><div class="fitness-shortcuts-head"><h3>Quick Log</h3></div><div class="fitness-shortcuts-grid">
 <button type="button" data-ql="weight"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="4"/><path d="M8 10a5 5 0 0 1 8 0m-4 0 2-2"/></svg><span>Weight</span></button><button type="button" data-ql="gym"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/></svg><span>Workout</span></button><button type="button" data-ql="food"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v8m4-8v8m-4 0c0 3 4 3 4 0m-2 0v10M17 3c-4 2-4 10 0 11h2V3m-2 11v7"/></svg><span>Food</span></button><button type="button" data-ql="steps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13c0-3 1-7 4-7 2 0 3 2 3 4s-1 6-4 6c-2 0-3-1-3-3zm9 5c0-3 1-7 4-7 2 0 3 2 3 4s-1 6-4 6c-2 0-3-1-3-3z"/></svg><span>Steps</span></button>
 </div></div>
-<details class="fitness-details fitness-habits"><summary>Daily habits <span>View habits</span></summary><div class="panel"><div class="section-head" style="margin-top:0"><h3>Daily habits</h3><span class="subtle" id="habit-summary">0/5 complete</span></div><div class="track"><i id="habit-bar"></i></div><div id="habit-list" class="habit-list"></div><p class="notice" id="habit-week">Weekly consistency will appear here.</p></div>
-</details>
+
 <p class="notice bd-foot">Ranges: BMI China adult standard · steps Tudor-Locke · protein ISSN. Estimates, not medical advice.</p>
 </section>
 
+<section class="view" id="fitness-trends" aria-label="Fitness trends">
+<div class="fitness-page-heading"><span class="fitness-eyebrow">FITNESS</span><h2>Trends</h2><p>See your recorded progress over time.</p></div>
+<div class="fitness-menu-stack">
+  <button type="button" class="fitness-menu-row" data-go="weight"><span class="fitness-menu-icon">↗</span><span><b>Weight trend</b><small>Measurements and history</small></span><span aria-hidden="true">›</span></button>
+  <button type="button" class="fitness-menu-row" data-go="activity"><span class="fitness-menu-icon">▥</span><span><b>Activity</b><small>Steps and distance</small></span><span aria-hidden="true">›</span></button>
+  <button type="button" class="fitness-menu-row" data-go="nutrition"><span class="fitness-menu-icon">◉</span><span><b>Nutrition</b><small>Calories and protein</small></span><span aria-hidden="true">›</span></button>
+</div>
+<div id="fitness-trends-panels"></div>
+<details class="fitness-details fitness-habits"><summary>Daily habits <span>View habits</span></summary><div class="panel"><div class="section-head" style="margin-top:0"><h3>Daily habits</h3><span class="subtle" id="habit-summary">0/5 complete</span></div><div class="track"><i id="habit-bar"></i></div><div id="habit-list" class="habit-list"></div><p class="notice" id="habit-week">Weekly consistency will appear here.</p></div>
+</details>
+</section>
+<section class="view" id="fitness-logs" aria-label="Fitness records">
+<div class="fitness-page-heading"><span class="fitness-eyebrow">FITNESS</span><h2>Logs</h2><p>Record and manage your activity.</p></div>
+<div class="fitness-menu-stack">
+  <button type="button" class="fitness-menu-row" data-go="weight"><span class="fitness-menu-icon">⚖</span><span><b>Weight</b><small>Measurements and history</small></span><span aria-hidden="true">›</span></button>
+  <button type="button" class="fitness-menu-row" data-go="training"><span class="fitness-menu-icon">▥</span><span><b>Workouts</b><small>Training and exercise history</small></span><span aria-hidden="true">›</span></button>
+  <button type="button" class="fitness-menu-row" data-go="nutrition"><span class="fitness-menu-icon">◉</span><span><b>Food</b><small>Meals and nutrition</small></span><span aria-hidden="true">›</span></button>
+  <button type="button" class="fitness-menu-row" data-go="activity"><span class="fitness-menu-icon">↗</span><span><b>Steps and imports</b><small>Activity files and wearable exports</small></span><span aria-hidden="true">›</span></button>
+</div>
+<button type="button" class="fitness-log-cta" id="fitness-open-quicklog">+ Quick Log</button>
+</section>
 <section class="view" id="profile">
 <div class="section-head"><h3>Body profile &amp; goals</h3><span class="subtle">Fitness profile · Metric</span></div>
 <div class="panel"><form id="profile-form">
@@ -124,8 +144,11 @@ header{min-width:0}
 <div class="panel"><h3>Imported &amp; manual activity</h3><div id="activity-records" class="records"><div class="empty">No activity records yet.</div></div></div>
 </section>
 </main></div>
-<nav aria-label="Fitness navigation">
-<button class="active" data-tab="overview" aria-current="page" aria-controls="overview"><svg class="ws-outline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-6h6v6"/></svg><svg class="ws-solid-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1 11h4v10h5v-6h4v6h5V11h4Z"/></svg><span>Today</span></button><button data-tab="weight" aria-controls="weight"><svg class="ws-outline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M7 6h10M6 7l-3 6h6L6 7zm12 0-3 6h6l-3-6zM8 21h8"/></svg><svg class="ws-solid-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v3h6v2h-6v11h4v2H7v-2h4V8H5V6h6zM6 8l4 7H2zm12 0 4 7h-8z"/></svg><span>Weight</span></button><button data-tab="training" aria-controls="training"><svg class="ws-outline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/></svg><svg class="ws-solid-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h2V6h4v5h8V6h4v3h2v6h-2v3h-4v-5H8v5H4v-3H2z"/></svg><span>Workout</span></button><button data-tab="nutrition" aria-controls="nutrition"><svg class="ws-outline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c-2-3-7-2-7 3 0 4 3 9 6 9 1 0 1-1 2-1s1 1 2 1c3 0 6-5 6-9 0-5-5-6-7-3-1 1-1 1-2 0zM12 8c0-3 2-5 5-5"/></svg><svg class="ws-solid-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7C8 3 2 6 3 12c1 6 4 9 7 9l2-1 2 1c3 0 6-3 7-9 1-6-5-9-9-5zm0-1c0-3 2-5 6-5-1 4-3 5-6 5z"/></svg><span>Food</span></button><button data-tab="activity" aria-controls="activity"><svg class="ws-outline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 3 8-9M15 5h6v6"/></svg><svg class="ws-solid-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 17 7-7 4 3 5-6h-4V4h8v8h-3V9l-6 8-4-3-5 5z"/></svg><span>Steps</span></button><button data-tab="profile" aria-controls="profile"><svg class="ws-outline-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.4 3-5 7-5s6.3 1.6 7 5"/></svg><svg class="ws-solid-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-3c0-7 16-7 16 0v3z"/></svg><span>Goals</span></button>
+<nav aria-label="Fitness navigation" class="fitness-main-nav">
+<button class="active" data-tab="overview" aria-current="page" aria-controls="overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-6h6v6"/></svg><span>Today</span></button>
+<button data-tab="fitness-trends" aria-controls="fitness-trends"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h17M8 16v-4M13 16V8M18 16V3"/></svg><span>Trends</span></button>
+<button data-tab="fitness-logs" aria-controls="fitness-logs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M8 3v3h8V3M5 6h14v15H5zM8 11h8M8 15h8"/></svg><span>Logs</span></button>
+<button data-tab="profile" aria-controls="profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2"/></svg><span>Goals</span></button>
 </nav><div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 <script>
 (function(){
@@ -214,9 +237,10 @@ function renderProgress(){var a=sortedWeights(),canvas=$('weight-chart');if(!can
  ctx.textAlign='left';ctx.fillText(short(a[0].date),L,ch-6);if(a.length>1){ctx.textAlign='right';ctx.fillText(short(a[a.length-1].date),cw-Rm,ch-6);}
 }
 window.addEventListener('resize',function(){renderProgress();});
-function show(tab){document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('active',x.id===tab);});document.querySelectorAll('nav button').forEach(function(x){var active=x.getAttribute('data-tab')===tab;x.classList.toggle('active',active);if(active)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');});window.scrollTo(0,0);if(tab==='weight'||tab==='progress')renderProgress();}
+function show(tab){document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('active',x.id===tab);});var selected=['weight','training','nutrition','activity'].includes(tab)?'fitness-logs':tab;document.querySelectorAll('nav button').forEach(function(x){var active=x.getAttribute('data-tab')===selected;x.classList.toggle('active',active);if(active)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');});window.scrollTo(0,0);if(tab==='weight'||tab==='progress')renderProgress();}
 document.querySelectorAll('[data-tab]').forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-tab'));});});
 document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-go'));});});
+$('fitness-open-quicklog').addEventListener('click',function(){if(window.BGDash)BGDash.open('menu');});
 $('back').addEventListener('click',function(){location.href='./index.html';});
 $('profile-form').addEventListener('submit',function(e){e.preventDefault();var p={age:val('age'),sex:val('sex'),height:val('height'),start:val('start'),target:val('target'),stepGoal:val('step-goal')||8000,trainGoal:Math.max(1,Math.min(7,n(val('train-goal'))||3)),goalType:val('goal-type'),activityLevel:val('activity-level'),deficit:val('deficit'),waist:val('waist')};if(p.age&&(n(p.age)<18||n(p.age)>120)){toast('Please enter an adult age between 18 and 120.');return;}if(p.height&&(n(p.height)<100||n(p.height)>230)){toast('Please check your height in centimetres.');return;}if((p.start&&(n(p.start)<25||n(p.start)>400))||(p.target&&(n(p.target)<25||n(p.target)>400))){toast('Please check the weight values.');return;}data.profile=p;persist();render();toast('Body profile saved.');});
 window.BG={get data(){return data;},n:n,fmt:fmt,esc:esc,uid:uid,localDate:localDate,today:function(){return TODAY;},persist:persist,render:render,toast:toast,show:show,energyEstimate:energyEstimate,currentWeight:currentWeight,bmi:bmi,sortedWeights:sortedWeights};
