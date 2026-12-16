@@ -190,3 +190,34 @@ html[data-ws="body"] .fitness-habits>.panel .section-head h3 {display:none}
 html[data-ws="body"] .fitness-habits>.panel .section-head {justify-content:flex-end}
 html[data-ws="body"] .bd-foot {font-size:10px}
 @media(max-width:370px){html[data-ws="body"] .fitness-shortcuts-grid{gap:5px}html[data-ws="body"] .fitness-shortcuts-grid button{font-size:10px}html[data-ws="body"] .bd-tile{padding:10px}}
+
+
+/* Fitness v31: real visual parity with the agreed photo-led dashboard */
+html[data-ws="body"] .fitness-photo-hero {
+  min-height: 116px; display:flex; align-items:center; gap:14px;
+  padding:18px; margin:10px 0 18px; border-radius:19px;
+  background:linear-gradient(90deg,rgba(12,17,23,.84),rgba(12,17,23,.24)),url("./assets/photo-body.webp") center 43%/cover;
+  border:1px solid #30343c; overflow:hidden;
+}
+html[data-ws="body"] .fitness-photo-mark {
+  flex:0 0 50px;width:50px;height:50px;border:1px solid #77bfff88;
+  border-radius:50%;background:#152b3ab8;display:grid;place-items:center;color:#8ac9ff
+}
+html[data-ws="body"] .fitness-photo-mark svg {width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+html[data-ws="body"] .fitness-photo-hero strong {display:block;font-size:23px;line-height:1.2;font-weight:750;color:#fff}
+html[data-ws="body"] .fitness-photo-hero span {display:block;margin-top:5px;font-size:12px;color:#e0e4e9}
+html[data-ws="body"] .fitness-progress {order:3;border-radius:18px;padding:15px;background:#1b1d20}
+html[data-ws="body"] .bd-journey {order:2}
+html[data-ws="body"] .bd-advanced {order:4}
+html[data-ws="body"] .fitness-shortcuts-grid button {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:79px;background:#202226}
+html[data-ws="body"] .fitness-shortcuts-grid button svg {width:24px;height:24px;stroke:#64B5F6;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html[data-ws="body"] .fitness-shortcuts-grid button span {font-size:11px}
+html[data-ws="body"] .bd-tile {background:#1b1d20;border-color:#30343c}
+html[data-ws="body"] .bd-card-h h3 {font-weight:750}
+html[data-ws="body"] .fitness-progress .bd-chart-h {margin-top:12px}
+html[data-ws="body"] .fitness-progress .bd-bars {max-height:122px}
+@media(max-width:380px) {
+ html[data-ws="body"] .fitness-photo-hero {min-height:98px;padding:13px;margin-bottom:12px}
+ html[data-ws="body"] .fitness-photo-mark {width:43px;height:43px;flex-basis:43px}
+ html[data-ws="body"] .fitness-shortcuts-grid button {min-height:69px}
+}
