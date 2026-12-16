@@ -329,3 +329,39 @@ html[data-ws="home"] #home-view .home-grid .tile-copy { min-height: 30px; }
   html[data-ws="home"] #home-view .home-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   html[data-ws="home"] #home-view .home-grid .tile { height: 132px; }
 }
+
+
+/* Settings v28: native-style grouped mobile preferences (functional panels unchanged) */
+html[data-ws="settings"] body { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+html[data-ws="settings"] .wrap { max-width: 680px; }
+html[data-ws="settings"] .intro { padding: 24px 2px 15px; }
+html[data-ws="settings"] .intro h1 { margin: 0; font-size: clamp(27px, 7.2vw, 38px); line-height: 1.18; font-weight: 800; letter-spacing: -.035em; }
+html[data-ws="settings"] .profile-card {
+  min-height: 76px; padding: 12px 14px; gap: 12px;
+  border-radius: 13px; border-color: #303030; background: #1d1d1d;
+  box-shadow: none;
+}
+html[data-ws="settings"] .profile-card::after { display:none; }
+html[data-ws="settings"] .profile-card .avatar { width: 48px; height: 48px; flex-basis: 48px; }
+html[data-ws="settings"] .profile-copy h2 { font-size: 16px; font-weight: 700; margin-bottom: 3px; }
+html[data-ws="settings"] .profile-copy p { font-size: 11px; }
+html[data-ws="settings"] .profile-card .local-pill { font-size: 10px; border: 0; background: #2a2a2a; padding: 5px 8px; border-radius: 12px; }
+html[data-ws="settings"] .settings-category { margin-top: 24px; }
+html[data-ws="settings"] .group-label { margin: 0 5px 9px; font-size: 13px; font-weight: 700; color: #a5a5a5; }
+html[data-ws="settings"] .settings-section { border-radius: 12px; background: #1d1d1d; border: 1px solid #2d2d2d; }
+html[data-ws="settings"] .settings-section .item { min-height: 62px; padding: 12px 14px; gap: 14px; }
+html[data-ws="settings"] .settings-section .item-copy b { font-size: 14px; font-weight: 650; }
+html[data-ws="settings"] .settings-section .item-copy small { display: none; }
+html[data-ws="settings"] .settings-section .iconbox { color: #a1a1a6; width: 26px; height: 26px; flex-basis: 26px; }
+html[data-ws="settings"] .settings-section .iconbox svg { width: 21px; height: 21px; }
+html[data-ws="settings"] .settings-section .chev { font-size: 22px; color: #a1a1a6; }
+html[data-ws="settings"] .settings-section > details + details,
+html[data-ws="settings"] .settings-section > .settings-share + details { border-top: 1px solid #303030; }
+html[data-ws="settings"] .settings-section details[open] > .item { background: #252525; }
+html[data-ws="settings"] .settings-section .panel { padding: 14px; }
+html[data-ws="settings"] .settings-section .panel p { font-size: 12px; }
+@media (max-width: 370px) {
+  html[data-ws="settings"] .profile-card { gap: 9px; padding: 10px; }
+  html[data-ws="settings"] .profile-card .local-pill { max-width: 75px; overflow-wrap: anywhere; }
+  html[data-ws="settings"] .settings-section .item { padding-inline: 11px; }
+}
