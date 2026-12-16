@@ -271,3 +271,61 @@ html[data-ws="body"] .file-row .btn { display: flex; align-items: center; justif
 html[data-ws="body"] .file-row .btn:disabled { opacity: .45; }
 html[data-ws="body"] .file-hidden:focus-visible + .file-row label { outline: 2px solid var(--accent); outline-offset: 3px; }
 html[data-ws="body"] .file-status { margin: 10px 2px 0; color: var(--muted); font-size: 12.5px; line-height: 1.45; overflow-wrap: anywhere; }
+
+
+/* Home phone balance — photo dashboard v27 */
+html[data-ws="home"] #home-view {
+  min-height: calc(100svh - var(--ws-header-h) - var(--ws-nav-h) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 18px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(13px, 2svh, 19px);
+  padding: clamp(12px, 1.8svh, 20px) 0;
+}
+html[data-ws="home"] #home-view .home-hero {
+  flex: 0 0 auto;
+  height: clamp(88px, 12svh, 112px);
+  min-height: 0;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 18px;
+}
+html[data-ws="home"] #home-view .home-hero h1 {
+  font-size: clamp(25px, 6.1vw, 33px);
+  font-weight: 600;
+  letter-spacing: .13em;
+  text-align: center;
+}
+html[data-ws="home"] #home-view .home-grid {
+  flex: 0 0 auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.5svh, 14px);
+}
+html[data-ws="home"] #home-view .home-grid .tile {
+  height: clamp(92px, 13.2svh, 132px);
+  min-height: 0;
+  padding: 12px;
+  border-radius: 17px;
+  gap: 9px;
+}
+html[data-ws="home"] #home-view .home-grid .tile b {
+  font-size: clamp(13px, 3.65vw, 16px);
+  font-weight: 600;
+}
+html[data-ws="home"] #home-view .home-grid .symbol {
+  width: 30px;
+  height: 30px;
+  flex-basis: 30px;
+}
+html[data-ws="home"] #home-view .home-grid .tile-copy { min-height: 30px; }
+@media (max-height: 690px) {
+  html[data-ws="home"] #home-view { gap: 9px; padding: 10px 0; justify-content: flex-start; }
+  html[data-ws="home"] #home-view .home-hero { height: 76px; }
+  html[data-ws="home"] #home-view .home-grid { gap: 8px; }
+  html[data-ws="home"] #home-view .home-grid .tile { height: clamp(75px, 12svh, 93px); padding: 9px; }
+}
+@media (min-width: 700px) {
+  html[data-ws="home"] #home-view { min-height: auto; padding: 22px 0; gap: 18px; }
+  html[data-ws="home"] #home-view .home-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  html[data-ws="home"] #home-view .home-grid .tile { height: 132px; }
+}
